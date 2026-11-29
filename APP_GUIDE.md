@@ -310,7 +310,7 @@ Connecting the same hub over the other protocol (plain vs secure) replaces the o
   The `FileLists` folder is never shared.
 - Your share is rebuilt each time the app opens; hashes are cached so only new/changed files are hashed. Use
   ⋮ → **Refresh File List (Share)** to do it now.
-- The app has **5 upload slots and 5 download slots** (maximum 5 upload, 5 download). Settings → Upload slots: maximum 5, minimum 3.
+- The app has **5 upload slots and 5 download slots** (maximum 5 upload, 5 download). Settings → Upload slots: maximum 5.
 - Manage running uploads from **Transfers** (stop, stop all to a user, block a user until restart).
 - With **WiFi Only** on, uploads stop on mobile data (status shows "UL paused: Wi-Fi only, on mobile data").
 
