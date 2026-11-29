@@ -222,7 +222,7 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 |---|---|
 | **Public Hub's** | Opens the public hub list ([4.1](#41-public-hubs)) |
 | **Refresh File List (Share)** | Rescans your shared folders now and hashes new/changed files |
-| **WiFi Only** (tick) | When ticked, downloads **and** uploads run only on Wi-Fi/Ethernet; on mobile data they wait ("Waiting for Wi-Fi") |
+| **WiFi Only** (tick), also called the **Wi-Fi lock** | This is the app's Wi-Fi lock. When ticked, downloads **and** uploads run only on Wi-Fi/Ethernet; on mobile data they wait ("Waiting for Wi-Fi") |
 | **Settings** | Opens the Settings screen ([section 5](#5-settings-screen)) |
 | **About** | Version and build date, credits, **APK download link** (green ⬇ arrow: tap it to download the latest APK), **your ADC CID** and **your TLS keyprint**; **Copy CID & keyprint** button |
 | **License (GNU GPLv3)** | Shows the licence summary |
@@ -434,6 +434,8 @@ nick. Operators can see its status; **only Master class can change it**.
 **How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
 
 **Is there an APK download link in the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK.
+
+**Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
 
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
