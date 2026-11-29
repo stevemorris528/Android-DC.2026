@@ -2998,6 +2998,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					+ " text=" + dcMessage.pm_text + (session == null ? " (no session: dropped)" : ""));
 			if (session != null) {
 				dcMessage.hubname_s = session.hubIp;
+				aiBot.onPrivateMessage(session.hubIp, dcMessage.pm_from, dcMessage.pm_text); // only watched
 				// Verlihub admin panel: a hub bot's PM answering one of its commands stays out of the PM tabs.
 				if (verlihubAdmin.onPrivateMessage(session.hubIp, dcMessage.pm_from, dcMessage.pm_text)) return;
 				handleIncomingPrivateMessage(session, dcMessage);
@@ -3015,6 +3016,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			// or replaced by its secure/plain twin), and that other hub would then be "reconnected".
 			HubSession session = sessions.get(hubKey);
 			if (session != null) verlihubAdmin.onDisconnected(session.hubIp); // admin panel: drop waiting commands
+			if (session != null) aiBot.onDisconnected(session.hubIp);
 			if (session != null && session.status != DCClientStatus.DISCONNECTED) {
 				handleConnectionFailure(hubKey, session, dcMessage.quit_s);
 			}
@@ -4953,6 +4955,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		}
 		if (session != null) {
 			verlihubAdmin.onDisconnected(session.hubIp); // admin panel: drop waiting commands
+			aiBot.onDisconnected(session.hubIp);
 			session.shutdown();
 		}
 		manageWakeLock();
@@ -5091,6 +5094,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 
 	public VerlihubAdmin getVerlihubAdmin() {
 		return verlihubAdmin;
+	}
+
+	/** The hub's AI bot (admin panel "AI bot" page): botctl PMs on their own queue. */
+	final AiBot aiBot = new AiBot(this);
+
+	public AiBot getAiBot() {
+		return aiBot;
 	}
 
 	private final java.util.concurrent.ExecutorService userCommandExecutor =
