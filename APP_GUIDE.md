@@ -431,6 +431,8 @@ nick. Operators can see its status; **only Master class can change it**.
 
 ## 16. FAQ and troubleshooting
 
+**How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
+
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
 
