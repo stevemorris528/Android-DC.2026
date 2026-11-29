@@ -251,7 +251,7 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 | Appearance | **Accent colour** | Teal (default), Blue, Green, Orange, Purple |
 | Transfers | **Downloads folder** | Type a new path. Default `Download/Android-DC++` |
 | Transfers | **Shared folders** | The download folder is always shared. **Add folder** shares more folders (each appears as a folder inside your share); tap one to **Stop sharing**. New files are hashed, which can take a while |
-| Transfers | **Upload slots** | How many uploads at the same time. **Maximum 5, default 5, minimum 3** (many hubs refuse fewer). Downloads also have 5 slots |
+| Transfers | **Upload slots** | How many uploads at the same time. **Maximum 5, default 5,  Downloads also have 5 slots |
 | Connection | **VPN forwarded port** | If your VPN forwards a port to the phone, enter it (1024–65535). While the VPN is on, the app listens on it and goes active. Some VPNs change the port on each reconnect |
 | Connection | **PiA port forwarding** | Off / On. With Private Internet Access, the app gets a forwarded port automatically |
 | Connection | **PiA login** | PIA username (p1234567) and password; used only to get a PIA port-forwarding token, stored privately on the phone, sent only to PIA. Checked right after saving |
