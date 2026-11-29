@@ -249,7 +249,7 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 | Appearance | **Accent colour** | Teal (default), Blue, Green, Orange, Purple |
 | Transfers | **Downloads folder** | Type a new path. Default `Download/Android-DC++` |
 | Transfers | **Shared folders** | The download folder is always shared. **Add folder** shares more folders (each appears as a folder inside your share); tap one to **Stop sharing**. New files are hashed, which can take a while |
-| Transfers | **Upload slots** | How many uploads at the same time. **Minimum 3** (many hubs refuse fewer); default 5 |
+| Transfers | **Upload slots** | How many uploads at the same time. **Default 5** (the app has 5 upload and 5 download slots); can be lowered to a minimum of 3 (many hubs refuse fewer) |
 | Connection | **VPN forwarded port** | If your VPN forwards a port to the phone, enter it (1024–65535). While the VPN is on, the app listens on it and goes active. Some VPNs change the port on each reconnect |
 | Connection | **PiA port forwarding** | Off / On. With Private Internet Access, the app gets a forwarded port automatically |
 | Connection | **PiA login** | PIA username (p1234567) and password; used only to get a PIA port-forwarding token, stored privately on the phone, sent only to PIA. Checked right after saving |
@@ -308,7 +308,7 @@ Connecting the same hub over the other protocol (plain vs secure) replaces the o
   The `FileLists` folder is never shared.
 - Your share is rebuilt each time the app opens; hashes are cached so only new/changed files are hashed. Use
   ⋮ → **Refresh File List (Share)** to do it now.
-- Upload slots: Settings → Upload slots (min 3).
+- The app has **5 upload slots and 5 download slots** by default. Upload slots: Settings → Upload slots (default 5, lowest allowed 3).
 - Manage running uploads from **Transfers** (stop, stop all to a user, block a user until restart).
 - With **WiFi Only** on, uploads stop on mobile data (status shows "UL paused: Wi-Fi only, on mobile data").
 
@@ -444,7 +444,7 @@ Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
 **"Invalid Address"** — check the format; `adc://` and `adcs://` need a port.
 
 **Hub shows `⚠ REFUSED: …`** — the hub refused you (wrong password, nick taken, too few slots, share too small,
-banned, not allowed to search/download). Fix the cause (e.g. Settings → Upload slots ≥ 3, set the password in
+banned, not allowed to search/download). Fix the cause (e.g. Settings → Upload slots: keep the default 5, never below 3, set the password in
 Edit Nick & Password) and Reconnect. The app does not retry endlessly on refusals.
 
 **Keyprint changed / wrong keyprint** — see [section 7](#7-secure-hubs-and-keyprints).

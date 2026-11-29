@@ -31,10 +31,10 @@ the address (`?kp=`) must match, or the app refuses to connect. Hub details (Hub
 **Your identity:** About shows your ADC client ID (CID) and your TLS keyprint. Both, like your settings and
 saved hubs, survive a reinstall through the settings backup in `Download/Android-DC++`.
 
-**Upload slots:** at least 3 (many hubs refuse users with fewer).
+**Slots:** 5 upload slots and 5 download slots by default. Upload slots can be changed in Settings (minimum 3, because many hubs refuse users with fewer).
 
 ### Features and improvements
-- 5 upload slots , 5 download slots
+- 5 upload slots and 5 download slots (tested with over 400 GB of transfers).
 - Modernized the project as an Android Studio Gradle application.
 - Connect to DC++ hubs, log in, chat, and manage connected users.
 - Browse public hubs, choose or add hub-list sources, and save favourite hubs.
