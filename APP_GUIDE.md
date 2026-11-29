@@ -1,0 +1,508 @@
+# Android DC++ (2026) — App Functions & User Guide
+
+Reference for users, and for a help bot that answers questions about the app.
+Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>`).
+
+- **What it is:** an Android Direct Connect (DC++) client. You connect to hubs, chat, see other users, browse
+  their shared files, download and upload, and send private messages.
+- **Based on:** the original open-source AnDCpp project (Anish Shankar, Lakshminarayanan Srinivasan,
+  Madhavan Malolan). Further development by stevemorris528 (PuffingMad).
+- **Licence:** GNU GPL v3.0.
+- **Download (APK and source):** https://github.com/stevemorris528/Android-DC.2026
+- **Needs:** Android 4.1 or newer. Encrypted transfers between users need Android 5 or newer.
+
+---
+
+## Contents
+
+1. [Quick start](#1-quick-start)
+2. [Screen layout: tabs and the ⋮ menu](#2-screen-layout-tabs-and-the--menu)
+3. [The tabs, one by one](#3-the-tabs-one-by-one)
+4. [The ⋮ (overflow) menu](#4-the--overflow-menu)
+5. [Settings screen](#5-settings-screen)
+6. [Hub addresses and protocols](#6-hub-addresses-and-protocols)
+7. [Secure hubs and keyprints](#7-secure-hubs-and-keyprints)
+8. [Downloads](#8-downloads)
+9. [Uploads and your share](#9-uploads-and-your-share)
+10. [Active and passive mode, VPN and PIA](#10-active-and-passive-mode-vpn-and-pia)
+11. [Background running, notifications and shutdown](#11-background-running-notifications-and-shutdown)
+12. [Backup, reinstall and updates](#12-backup-reinstall-and-updates)
+13. [Verlihub add-on and the Hub admin panel (operators)](#13-verlihub-add-on-and-the-hub-admin-panel-operators)
+14. [AI bot page (hub admin)](#14-ai-bot-page-hub-admin)
+15. [Files and folders the app uses](#15-files-and-folders-the-app-uses)
+16. [FAQ and troubleshooting](#16-faq-and-troubleshooting)
+17. [Status words you may see](#17-status-words-you-may-see)
+
+---
+
+## 1. Quick start
+
+1. Open the app. Allow **storage permission** (needed to download and to restore your settings) and allow it to
+   **ignore battery optimisation** (keeps hub connections alive in the background).
+2. Go to the **Login** tab. Enter a **Nickname** (no spaces) and a **Hub Address**, e.g. `hub.example.com:411`
+   or `adcs://hub.example.com:2780`.
+3. Tap **Connect**. A "Connecting..." box appears; when the hub is up the button briefly shows **Connected** and
+   the hub's **Chat** opens.
+4. Use **Users** to see who is online, tap a user → **Get file list** to browse their files, long-press a file →
+   **Download**.
+5. Follow progress in **Transfers**. Finished files are in `Download/Android-DC++` (changeable in Settings).
+6. To find hubs: ⋮ menu → **Public Hub's**. To search files on all connected hubs: the **🔍 search icon** in
+   the top bar (shown while at least one hub is connected).
+7. To close the app fully: ⋮ menu → **Shutdown App** (pressing Back does not stop the background connection).
+
+A default saved hub is added on first start (`nmdcs://bigbuds.servebeer.com:1069`).
+
+---
+
+## 2. Screen layout: tabs and the ⋮ menu
+
+The top bar shows the app title, the **search icon** (only while a hub is connected) and the **⋮ menu**.
+Below it is a row of **tabs**; swipe left/right or tap a tab name.
+
+Tabs, in order (some appear only when needed):
+
+| Tab | When it shows | What it is for |
+|---|---|---|
+| **Welcome** | Always | Status summary and shortcut buttons |
+| **Login** | Always | Enter nick + hub address, connect |
+| **Hubs** | Always | Your saved and connected hubs, per-hub options |
+| **Chat** | When a hub is connected/connecting | The hub's main chat |
+| **Users** | When a hub is connected/connecting | Users online on that hub |
+| **Search Results** | After you search | Results from all connected hubs |
+| **Transfers** | Always | Downloads and uploads with speed and progress |
+| **Network Stats** | Always | Totals downloaded/uploaded, connection mode |
+| **File Lists** | Always | Saved file lists of users (browse offline) |
+| **My Share** | Always | Browse / delete the files you share |
+| **<nick>'s FileList** / **<nick> (Offline)** | When you open a file list | Browse a user's files; each folder opens as a new page |
+| **PM: <nick>** | When a private chat is open | Private messages (one page per person) |
+
+**Back button:** moves one tab to the left. On the first tab, press Back twice to leave the screen
+("Please press back again to exit"). Leaving the screen does **not** disconnect hubs; use **Shutdown App**.
+
+---
+
+## 3. The tabs, one by one
+
+### 3.1 Welcome
+Shows one of:
+- "Connected to <hub>" / "Connected to N hubs" with buttons **Open <hub>/Open Hubs** and **Connect to another Hub**.
+- "You have N saved hubs." with **View Saved Hubs** and **Connect to new Hub**.
+- "No hubs added yet." with **Add and Connect to a Hub**.
+
+The buttons jump to the Hubs tab or the Login tab.
+
+### 3.2 Login
+Fields:
+- **Nickname** — must not be empty and must not contain spaces.
+- **Hub Address (IP:Port)** — any form in [section 6](#6-hub-addresses-and-protocols).
+- **Active Mode (Requires Open Port)** checkbox — allows active mode; the app still auto-detects whether it can
+  really be active and falls back to passive ([section 10](#10-active-and-passive-mode-vpn-and-pia)).
+- **Download Folder** — shows where files are saved (change it in Settings).
+- **Connect** button.
+
+The nick and address you enter are remembered. You can connect several hubs at once: enter another address and
+tap Connect again. Errors: "Invalid Nickname", "Invalid Address", "Please connect to the internet!".
+
+### 3.3 Hubs
+Lists every **saved** hub and every **connected** hub, sorted A–Z by address.
+
+Each row shows:
+- Hub name (or address) with a green **✓** if it is a saved/favourite hub.
+- Address, protocol (🔒 for secure), and status: `CONNECTED`, `CONNECTING`, `RECONNECTING`, `OFFLINE`,
+  `⚠ REFUSED: <reason>`, `⚠ KEYPRINT CHANGED`, `⚠ WRONG KEYPRINT`.
+- `Users: N | Tag: <your client tag>` while connected, or `Protocol: …` while offline.
+- **Auto-connect** checkbox (saved hubs only) — tick to connect this hub automatically when the app starts.
+  New saved hubs start unticked.
+- **Open** button (while connected/connecting) — opens that hub's Chat.
+
+**Tap or long-press a hub** for the options menu:
+
+| Option | Shown when | What it does |
+|---|---|---|
+| Keyprint warning… | The secure hub had a keyprint problem | Shows the warning again with Trust new / Cancel |
+| Connect | Not connected | Connects using the nick saved for this hub, else the Login nick |
+| Reconnect | Connected / connecting | Drops and re-opens the connection |
+| Disconnect Hub | Connected / connecting | Leaves the hub; it stays in the list |
+| Delete Hub | Always | Disconnects and removes it from saved hubs |
+| Add to Favorite Hubs | Not saved yet | Saves the hub |
+| Edit Nick & Password | Always | Edit **address**, **nickname for this hub**, **hub password** (registered nicks) and **description** (shown next to your nick). Save also saves the hub. |
+| Hub details | Always | Address, protocol, name, status, hub software, keyprints. **Copy** button. |
+
+If no nick is set for a hub (here or on Login), Connect opens Edit Nick & Password first.
+
+### 3.4 Chat (hub main chat)
+- Shows the main chat of the hub you picked (with several hubs connected, it stays on the hub you chose).
+- Type in **Type a message...** and tap **Send** (or the keyboard's Send/Enter). `/me` works on ADC hubs.
+- A **Hub admin ›** button appears above the chat **only on Verlihub hubs where you are Operator or higher**
+  ([section 13](#13-verlihub-add-on-and-the-hub-admin-panel-operators)).
+
+### 3.5 Users
+Header "Connected Users: N". Each row: nick (operators marked), share size, email, description (comment) and tag.
+
+**Tap or long-press a user** for the menu:
+1. **Get file list** — downloads and opens their file list (falls back to a saved copy if it fails).
+2. **Send private message** — opens a PM tab.
+3. **Hub commands** — only if the hub sent right-click commands (and Verlihub add-on commands for your rank).
+   Submenus are shown with `›`; commands that need input ask for each value (**Next** / **Send**).
+4. **Copy** → Nick, Comment, Ip, Share, Tag, Email, or **All**.
+
+### 3.6 Search (top-bar 🔍) and Search Results
+- Tap 🔍, type, submit. The search goes to **every connected hub**. ("Connect to a hub to search" if none.)
+- The **Search Results (N)** tab opens: each line is `nick: filename` with size; folders show as `[Folder] name`.
+- **Tap a file** → confirm dialog (size, from, to) → **Download**. If you already have the complete file, it
+  opens instead.
+- **Tap a folder result** → opens that user's file list so you can download the folder from there.
+- **Clear** button empties the results.
+
+### 3.7 File list (a user's files)
+Opens as **<nick>'s FileList** (user online) or **<nick> (Offline)** (saved copy, user not online).
+- **Tap a folder** → opens it as a new page to the right (swipe back to go up).
+- **Tap a file** → download confirm (or opens it if you already have it complete).
+- **Long-press a file** → "Download File" dialog: **Download** (into your download folder),
+  **Download to...** (pick a folder), **Cancel**.
+- **Long-press a folder** → "Download Folder": downloads the whole folder and everything inside
+  (**Download** / **Download to...** / **Cancel**).
+- File icons follow the type (video, music, image, documents, pdf, exe, iso, web, text, archives).
+
+**Download to... folder picker:** choose a storage (Internal storage / SD card / USB), open folders, `.. (up)`,
+**New folder**, then **Download here**.
+
+### 3.8 File Lists (saved lists)
+- Every file list you have opened is saved here, A–Z, with its size. Your own list shows as "My File List".
+- **Tap** to browse it (works offline; to download, the user must be online on a connected hub).
+- **Long-press** → **Delete Saved List**.
+
+### 3.9 My Share
+Browse what you share: the download folder plus any extra shared folders (`[name] shared folder`).
+Folders show their size and file count.
+- **Tap a folder** to open it, `.. (up)` to go back.
+- **Long-press a file/folder** → **Delete** (deletes it from the phone; downloads saving into it are removed from
+  Transfers and your share is updated).
+- **Long-press an extra shared folder** → **Stop sharing** (files are not deleted).
+
+### 3.10 Transfers
+Top: total **⬇ download speed**, **⬆ upload speed**, `DL: session (all-time)`, `UL: session (all-time)`,
+**Mode: Active/Passive (…)**, and a summary `Active | Queued | Total | Done | Failed`. **Clear Finished** removes
+completed items.
+
+**Downloads list** (fastest first). Each row: file name (or "(Folder)"), `From: nick | status | % (done / size)`,
+speed and time left. **Tap a completed download** to open the file. **Long-press** for options:
+
+| Option | What it does |
+|---|---|
+| Pause | Pauses the download |
+| Resume | Resumes a paused/failed download (resume continues where it stopped) |
+| Force attempt | Retries a waiting download right now instead of after the retry delay |
+| Open File | Opens a finished file |
+| Open hub (<hub>) | Opens the hub chat the download goes through |
+| Remove Download | Removes it from the list (file kept) |
+| Delete File | Removes it and deletes the file(s) (asks to confirm) |
+
+**Uploads list** ("No uploads running" when empty). Each row: file, `To: nick | status | progress`, speed, time
+left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
+**Block <nick> (until app restart)** / **Unblock**, **Stop All Uploads**, **Open hub**.
+
+### 3.11 Network Stats
+- **Connection:** your current mode, e.g. `Active (UPnP, 1.2.3.4)` or `Passive (reason)`.
+- **All Time** and **This Session:** DL and UL totals (all-time totals are kept across restarts).
+- **Uploads / Downloads (This Session):** completed, failed, active, queued, paused, handshake failures,
+  connection errors.
+
+### 3.12 PM: <nick> (private chat)
+- One page per person; swipe between them. Shows the hub it belongs to.
+- **Send**, **Get File List** (that user's files), **Close** (closes the tab; messages are kept if you reopen it).
+- Incoming PMs add a tab quietly without switching screen. When the app is in the background you get a
+  notification "PM from <nick>"; tap it to open the chat.
+
+---
+
+## 4. The ⋮ (overflow) menu
+
+| Item | What it does |
+|---|---|
+| **Public Hub's** | Opens the public hub list ([4.1](#41-public-hubs)) |
+| **Refresh File List (Share)** | Rescans your shared folders now and hashes new/changed files |
+| **WiFi Only** (tick) | When ticked, downloads **and** uploads run only on Wi-Fi/Ethernet; on mobile data they wait ("Waiting for Wi-Fi") |
+| **Settings** | Opens the Settings screen ([section 5](#5-settings-screen)) |
+| **About** | Version and build date, credits, GitHub download link (green ⬇ arrow), **your ADC CID** and **your TLS keyprint**; **Copy CID & keyprint** button |
+| **License (GNU GPLv3)** | Shows the licence summary |
+| **Shutdown App** | Pauses transfers, saves state, disconnects all hubs and ends the app completely ("Closing transfers please wait :-)") |
+
+### 4.1 Public Hubs
+- Downloads a public hub list (default `http://hublist.pwiam.com/hublist.xml.bz2`; also `dchublist.org`).
+  Compressed `.bz2` lists are supported.
+- Choose the list **Source**, **Add URL**, **Edit URLs** (edit or delete; the last URL can't be deleted),
+  **Refresh**.
+- Each hub shows name, description, address (🔒 for secure, and a second secure address if the hub has one),
+  users, total shared and country.
+- **Tap a hub:** **Connect to Hub**, **Add to Favorite Hubs**, **Copy Address**; if the hub has a secure address
+  also **Connect (Secure)**, **Add Secure to Favorite Hubs**, **Copy Secure Address**.
+- Connecting from here needs a nick on the Login tab first.
+
+---
+
+## 5. Settings screen
+
+| Section | Setting | Notes |
+|---|---|---|
+| Appearance | **Theme** | Light mode / Dark mode (dark is default) |
+| Appearance | **Accent colour** | Teal (default), Blue, Green, Orange, Purple |
+| Transfers | **Downloads folder** | Type a new path. Default `Download/Android-DC++` |
+| Transfers | **Shared folders** | The download folder is always shared. **Add folder** shares more folders (each appears as a folder inside your share); tap one to **Stop sharing**. New files are hashed, which can take a while |
+| Transfers | **Upload slots** | How many uploads at the same time. **Minimum 3** (many hubs refuse fewer); default 5 |
+| Connection | **VPN forwarded port** | If your VPN forwards a port to the phone, enter it (1024–65535). While the VPN is on, the app listens on it and goes active. Some VPNs change the port on each reconnect |
+| Connection | **PiA port forwarding** | Off / On. With Private Internet Access, the app gets a forwarded port automatically |
+| Connection | **PiA login** | PIA username (p1234567) and password; used only to get a PIA port-forwarding token, stored privately on the phone, sent only to PIA. Checked right after saving |
+| About | **Check for updates** | Shows the installed build; checks GitHub for a newer APK |
+
+---
+
+## 6. Hub addresses and protocols
+
+| You type | Protocol | Notes |
+|---|---|---|
+| `host` or `host:port` or `dchub://host:port` | NMDC | Classic DC. Port 411 if none given |
+| `nmdcs://host:port` | NMDC over TLS | Encrypted hub link |
+| `adc://host:port` | ADC | Newer DC protocol. **Port required** |
+| `adcs://host:port` | ADC over TLS | Encrypted. Optional `/?kp=SHA256/<base32>` pins the hub's keyprint |
+
+On ADC/ADCS hubs the app supports: login (incl. registered nick + password), user list, main chat and `/me`,
+PMs, searching and answering searches, file lists, downloads by TTH with resume, uploads, active and passive,
+encrypted transfers (ADCS/0.10, TLS 1.2/1.3), the BLOM extension, hub right-click menus, readable refusal messages.
+
+Connecting the same hub over the other protocol (plain vs secure) replaces the old connection.
+
+---
+
+## 7. Secure hubs and keyprints
+
+- The first time you connect to an `nmdcs://` or `adcs://` hub, its **keyprint** (certificate fingerprint) is
+  remembered.
+- If it changes later, the app shows **"Keyprint changed: <hub>"** with **Trust new** (remember new one and
+  reconnect) or **Cancel** (stay disconnected). Only trust it if you know the hub changed its certificate.
+- If the address contains `?kp=` and the hub's keyprint does not match, you get **"Wrong keyprint"** and the app
+  refuses to connect. Fix or remove the `?kp=` part of the address.
+- Hubs tab → hub → **Hub details** shows the keyprint of this connection, the one in the address and the trusted one.
+- Your own identity: **About** shows your **ADC CID** and **TLS keyprint**; both survive a reinstall via the
+  settings backup.
+
+---
+
+## 8. Downloads
+
+- Start from a file list (tap/long-press), from Search Results, or download whole folders.
+- Files go to the download folder unless you used **Download to...**. If a name exists, ` (1)`, ` (2)` is added.
+- Downloads **resume** after interruptions, reconnects, network changes and app restarts (the queue is saved and
+  restored paused after a Shutdown or reinstall).
+- If the user has no free slot the download waits and retries ("Queued: Waiting for slot..." / "Waiting for peer").
+  Use **Force attempt** to try now.
+- If the user no longer has the file: "Failed: file not available on <nick>" (not retried until you tap Resume).
+- Folder downloads show one notification "Downloading Folder: <name>" with `Downloaded x/y files`.
+- With **WiFi Only** on, downloads on mobile data wait ("Waiting for Wi-Fi").
+
+---
+
+## 9. Uploads and your share
+
+- Others can download what you share: your download folder plus extra shared folders (Settings → Shared folders).
+  The `FileLists` folder is never shared.
+- Your share is rebuilt each time the app opens; hashes are cached so only new/changed files are hashed. Use
+  ⋮ → **Refresh File List (Share)** to do it now.
+- Upload slots: Settings → Upload slots (min 3).
+- Manage running uploads from **Transfers** (stop, stop all to a user, block a user until restart).
+- With **WiFi Only** on, uploads stop on mobile data (status shows "UL paused: Wi-Fi only, on mobile data").
+
+---
+
+## 10. Active and passive mode, VPN and PIA
+
+- **Active** = other users can connect to you (faster, works with passive users). **Passive** = you can only
+  connect out; two passive users cannot transfer with each other.
+- The app works it out automatically (when "Active Mode" on Login is ticked):
+  1. A public IP on the phone → active ("public IP").
+  2. On Wi-Fi behind a router → asks the router for a port mapping (UPnP / NAT-PMP) → active ("UPnP").
+  3. Otherwise passive (mobile carrier NAT, UPnP off, double NAT…).
+- On a VPN: set **VPN forwarded port**, or turn on **PiA port forwarding** + **PiA login** for Private Internet
+  Access.
+- The mode is re-checked on every network change; hubs reconnect and get the new mode. At startup, auto-connect
+  waits (max 30 s) until the mode is known ("Checking connection mode before reconnecting hubs…").
+- Current mode: **Transfers** (Mode: …) and **Network Stats** (Connection).
+
+---
+
+## 11. Background running, notifications and shutdown
+
+- Hub connections run in a background service with a permanent notification
+  "Android DC++ Client — N active hub connections" and a **Stop DC++** button.
+- Automatic reconnect after drops and network changes. If a hub says not to come back (e.g. too few slots,
+  banned) the app does **not** keep reconnecting and shows `⚠ REFUSED: <reason>`.
+- Other notifications: download progress/complete/paused, upload complete, PM from <nick>, app update available.
+- **Shutdown App** (⋮) is the proper way to stop everything; it pauses and saves downloads and removes router
+  port mappings.
+
+---
+
+## 12. Backup, reinstall and updates
+
+- **Settings backup:** saved hubs, nicks, hub passwords, ports, download folder, shared folders, auto-connect
+  ticks and your ADC identity are copied to `Download/Android-DC++/.settings_backup`. After uninstall + reinstall,
+  once you grant storage permission they are restored ("Restored saved hubs and settings") and the screen restarts.
+  PIA login has its own backup (`.pia_settings`). Unfinished downloads are also restored.
+  (Passwords in the backup are scrambled, not strongly encrypted.)
+- **Self-update:** on start and every 30 minutes the app checks the GitHub releases of
+  `stevemorris528/Android-DC.2026` for a newer APK. If found you are asked to install it (dialog in the app, or a
+  notification). After installing, the app restarts itself. Manual check: Settings → **Check for updates**.
+
+---
+
+## 13. Verlihub add-on and the Hub admin panel (operators)
+
+For **Verlihub** NMDC hubs (detected from the hub's software). Everything is sent over the app's own hub
+connection as normal operator commands; nothing is sent to other hubs.
+
+### 13.1 Your rank
+On connect the app quietly sends `+myinfo` and reads your class. Classes: Guest, Registered, VIP, Operator,
+Cheef, Admin, Master. If unknown it uses Operator when you are in the op list, else Guest. Add-on mode per hub:
+**Auto (only on Verlihub hubs)**, **Always on**, **Off**. You can also set your rank by hand (only your own level
+or lower).
+
+### 13.2 Hub commands (Users tab → user → Hub commands)
+Commands your rank allows appear under **Verlihub ›**, for example:
+- Everyone: Help, My info, My IP, About this hub, Register me; Registered: Change my password.
+- VIP+: Kick. Operator+: Get IP / host / info, Kick, Drop, Gag/Ungag, Ban, Temp ban, Unban, Set topic, Hide me.
+- Cheef+: Temporary class, messages to classes/everyone. Admin+: Register user, Change class, Delete registration,
+  Hub name/description, Max users, Min share, Hub owner, Show/Change a setting, Reload config, Hub stats.
+- Master: Register on hublists, **Restart hub**, **Stop hub** (both ask to confirm; a stopped hub can't be
+  started from the app).
+
+### 13.3 Hub admin panel
+Open with the **Hub admin ›** button above the Chat (Operator or higher on a Verlihub hub). A full-screen
+"Verlihub Admin" panel with a **☰** drawer, a status dot (Online / Connecting… / Offline / Error) and
+**⟳ Reload hub**. Pages:
+
+| Page | What you can do |
+|---|---|
+| **Dashboard** | Users online, operators online, total share, hub info, last hub reply; quick actions: Broadcast, Change topic, Kick/ban, Unban, Edit MOTD, Edit rules, Welcome PM, Reload hub, Restart hub, Broadcast to hublists, AI bot status |
+| **MOTD & docs** | List hub docs (MOTD, rules, help…); **+ New doc**; edit text, who receives it (class from/to), send as PM, send on login, list in +help, sender nick; **Save**, **Reload from hub**, **Delete** |
+| **Welcome PM** | Turn the PM sent on every connect on/off, write it (e.g. `Welcome %[NICK]!`), **Save welcome PM**; see other messages sent on login |
+| **Users** | Online users with filter (nick, description, IP); Info, PM, Kick, Ban (1 hour / 1 day / 1 week / 30 days / Permanent, with reason), Copy |
+| **Registered users** | Accounts on the hub, filter by nick/class; **Register user** (nick, class, password with **Generate**); change class, set password, rename, enable/disable, delete account |
+| **Hublists** | Hublist addresses the hub registers on; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; Manual or Automatic registration with interval; options (port, send min share, send hub address). Admin+ |
+| **Hub settings** | Read and change hub settings (common ones first, search for others). Admin+ (class 5) |
+| **Chat & console** | Main chat, PMs and hub replies in one place; send to main chat, a PM, or a hub command |
+| **Connection** | Address/nick/password come from the app's Hubs tab; **Connect**, **Disconnect**; Advanced: operator nick, hub bot nick, command prefix, encoding, TLS (nmdcs) |
+| **AI bot** | See [section 14](#14-ai-bot-page-hub-admin) |
+
+---
+
+## 14. AI bot page (hub admin)
+
+Controls a hub's AI chat bot (a hub-side script) by private message commands `botctl <command>` sent to the bot's
+nick. Operators can see its status; **only Master class can change it**.
+
+- **Bot nick** (e.g. `AIBot`) → **Load bot**. Status: Running / Running, switched off / Not running / Not reachable.
+- **Switches:** Bot on, Welcome message, Timed notice, TLS reminder.
+- **Identity:** nick, description (shown in user list).
+- **Who can chat with the bot:** minimum class; cooldown per user (seconds).
+- **Messages & personality:** welcome text, timed notice text, TLS reminder text, secure address
+  (`nmdcs://…`), personality.
+- **Timing:** notice interval, TLS reminder interval (minutes).
+- **Spend limits:** daily and monthly cap (0 = no cap; at the cap the bot turns itself off and tells Masters);
+  spend today / this month.
+- **API key:** **Replace key** — only allowed over an encrypted (nmdcs/TLS) connection; the key is stored on the hub
+  and never shown again (only its last characters).
+- **Test chat:** ask the bot something; only you see the answer, nothing is posted.
+- **Recent replies:** **Refresh log** shows recent questions and answers.
+- Errors such as "<nick> is not in the hub's user list" or "answered, but not with the control commands" mean the
+  bot isn't online or its script doesn't support control commands.
+
+---
+
+## 15. Files and folders the app uses
+
+| Path | Content |
+|---|---|
+| `Download/Android-DC++/` | Default download folder (also shared) |
+| `…/Android-DC++/FileLists/<nick>.xml` | Saved file lists (File Lists tab); not shared |
+| `Download/Android-DC++/.settings_backup` | Settings backup for reinstalls |
+| `Download/Android-DC++/.pia_settings` | PIA login backup |
+
+---
+
+## 16. FAQ and troubleshooting
+
+**How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
+Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
+
+**How do I save a hub / connect automatically at start?** Hubs tab → tap hub → Add to Favorite Hubs (or Edit Nick
+& Password → Save). Then tick its **Auto-connect** box.
+
+**How do I use a different nick or a password on one hub?** Hubs tab → tap hub → **Edit Nick & Password**.
+
+**"Invalid Nickname"** — nick is empty or has a space.
+
+**"Invalid Address"** — check the format; `adc://` and `adcs://` need a port.
+
+**Hub shows `⚠ REFUSED: …`** — the hub refused you (wrong password, nick taken, too few slots, share too small,
+banned, not allowed to search/download). Fix the cause (e.g. Settings → Upload slots ≥ 3, set the password in
+Edit Nick & Password) and Reconnect. The app does not retry endlessly on refusals.
+
+**Keyprint changed / wrong keyprint** — see [section 7](#7-secure-hubs-and-keyprints).
+
+**Search icon missing** — it shows only while at least one hub is connected.
+
+**Download stuck on "Waiting for peer" / "Queued"** — the other user has no free slot or is offline/passive.
+It retries automatically; long-press → **Force attempt** to try now. Two passive users can't transfer.
+
+**"Waiting for Wi-Fi"** — ⋮ → **WiFi Only** is ticked and you are on mobile data. Untick it or join Wi-Fi.
+
+**"Slot not available and no cached list found."** — couldn't get the user's file list and there is no saved copy.
+Try again later.
+
+**I'm always Passive** — normal on mobile data. On Wi-Fi, enable UPnP on the router. On a VPN, set
+VPN forwarded port or PIA port forwarding.
+
+**Where are my downloads?** `Download/Android-DC++` unless changed in Settings → Downloads folder. Tap a
+completed download in Transfers to open it.
+
+**How do I share more folders?** Settings → Shared folders → Add folder. Then ⋮ → Refresh File List (Share).
+
+**How do I delete a downloaded file?** My Share → long-press → Delete, or Transfers → long-press → Delete File.
+
+**How do I stop someone downloading from me?** Transfers → long-press their upload → Stop / Block <nick>.
+
+**The app keeps running after I leave it.** That's the background service keeping hubs connected. Use
+⋮ → Shutdown App, or the notification's **Stop DC++**.
+
+**I reinstalled and lost my hubs.** Grant storage permission; the app restores from
+`Download/Android-DC++/.settings_backup` if it exists.
+
+**How do I update?** Automatic (asks you), or Settings → Check for updates. Latest APK:
+https://github.com/stevemorris528/Android-DC.2026
+
+**Where do I find my CID / keyprint?** ⋮ → About → Copy CID & keyprint.
+
+**Hub admin button not shown** — only on Verlihub hubs where you are Operator or higher.
+
+**Change theme / colour?** Settings → Theme / Accent colour.
+
+---
+
+## 17. Status words you may see
+
+**Hubs:** CONNECTED, CONNECTING, RECONNECTING, OFFLINE, OFFLINE (Favorite), ⚠ REFUSED, ⚠ KEYPRINT CHANGED,
+⚠ WRONG KEYPRINT.
+
+**Downloads:** Connecting, Queued, Downloading, Waiting for peer (reason), Waiting for Wi-Fi, Paused, Completed,
+Failed.
+
+**Uploads:** Connecting, Waiting for request, Queued, Uploading, Completed, Failed.
+
+**Notifications:** "Queued: Waiting for slot...", "Connection lost, re-queuing...",
+"Connection interrupted, auto-resuming...", "Download Paused", "Download Complete",
+"Folder Download Complete", "Upload Complete", "PM from <nick>".
+
+---
+
+*Developer note:* the source also contains a minimal NMDC "Hub Test" connection probe (`HubTestFragment`,
+`TestActivity`), but it is not reachable from the current app menus.
