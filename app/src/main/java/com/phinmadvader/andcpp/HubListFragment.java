@@ -48,7 +48,7 @@ public class HubListFragment extends Fragment {
             if (saved.port == addr.port) return false;
         }
         favorites.add(hubId);
-        HubAutoConnect.set(c, hubId, true); // a newly saved hub connects at start (untick to change)
+        HubAutoConnect.set(c, hubId, false); // a newly saved hub starts unticked: auto-connect is the user's choice
         prefs.edit().putStringSet(FAVORITE_HUBS_PREF, favorites).apply();
         android.util.Log.i("andcpp", "Saved hub " + hubId);
         return true;
@@ -552,6 +552,15 @@ public class HubListFragment extends Fragment {
                     List<DCUser> nicks = hubLink.users();
                     if (nicks != null) userCount = nicks.size();
                     if (entry.session.myuser != null && entry.session.myuser.tag != null) tag = entry.session.myuser.tag;
+                    // Our tag as the hub broadcasts it (our own entry in its user list): has the real H: and S:.
+                    if (nicks != null && entry.session.myuser != null && entry.session.myuser.nick != null) {
+                        for (DCUser u : nicks) {
+                            if (u != null && entry.session.myuser.nick.equals(u.nick) && u.tag != null && !u.tag.isEmpty()) {
+                                tag = u.tag;
+                                break;
+                            }
+                        }
+                    }
                 }
                 info.setText("Users: " + userCount + " | Tag: " + tag);
             } else {
@@ -621,7 +630,7 @@ public class HubListFragment extends Fragment {
                 nowSaved = true;
             }
             prefs.edit().putStringSet(FAVORITE_HUBS_PREF, favorites).apply();
-            HubAutoConnect.set(mainActivity, hubIp, nowSaved); // saved: on by default; removed: off
+            HubAutoConnect.set(mainActivity, hubIp, false); // saved: unticked until the user ticks it; removed: off
         }
     }
 }

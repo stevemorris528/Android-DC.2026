@@ -3471,6 +3471,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	public void onCreate() {
 		super.onCreate();
 		runningInstance = this;
+		com.phinvader.libjdcpp.DCPreferences.clientInfo = adcMyInfo; // real H: / S: in our NMDC $MyINFO tag
 		ensureForeground("");
 		// Make our TLS certificate now (first start only: RSA key generation takes a moment on old phones),
 		// so the first secure hub doesn't wait for it and About can show our keyprint.

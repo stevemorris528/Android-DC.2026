@@ -380,8 +380,19 @@ public class MessageHandler {
 		// Client tag: <Android-DC++ V:<build>,M:A,H:1/0/0,S:3>
 		// M:A for Active, M:P for Passive
 		if (myuser.tag == null) {
+			int[] hubs = {1, 0, 0};
+			int slots = 3;
+			com.phinvader.libjdcpp.adc.AdcHubConnection.MyInfo info = DCPreferences.clientInfo;
+			if (info != null) {
+				try {
+					int[] h = info.hubCounts();
+					if (h != null && h.length >= 3) hubs = h;
+					slots = info.slots();
+				} catch (Exception ignored) {}
+			}
 			myuser.tag = "<Android-DC++ V:" + com.phinmadvader.andcpp.BuildConfig.BUILD_NUMBER + ","
-					+ (isActive ? "M:A" : "M:P") + "," + "H:1/0/0,S:3>";
+					+ (isActive ? "M:A" : "M:P") + ",H:" + hubs[0] + "/" + hubs[1] + "/" + hubs[2]
+					+ ",S:" + slots + ">";
 		}
 		if (myuser.connection_speed == null || myuser.connection_speed.equals("1")) {
 			myuser.connection_speed = "Cable";

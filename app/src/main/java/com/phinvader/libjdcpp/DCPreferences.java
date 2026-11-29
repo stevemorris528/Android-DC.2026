@@ -12,6 +12,8 @@ public class DCPreferences {
 	public String self_ip;
 	public static boolean nat_mapped = false;
 	public static String external_ip_detected = null;
+	/** Our upload slots and hub counts, for the H: and S: fields of the $MyINFO tag. Set by the service. */
+	public static com.phinvader.libjdcpp.adc.AdcHubConnection.MyInfo clientInfo = null;
 
 	public DCPreferences(String nick, long share_size, String server_ip) {
 		super();
