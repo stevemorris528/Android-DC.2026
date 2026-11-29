@@ -19,7 +19,7 @@ import urllib.request
 GUIDE_URL = "https://raw.githubusercontent.com/stevemorris528/Android-DC.2026/master/APP_GUIDE.md"
 # Human-readable page, given to users when the guide doesn't cover their question.
 GUIDE_PAGE = "https://github.com/stevemorris528/Android-DC.2026/blob/master/APP_GUIDE.md"
-PROJECT_PAGE = "https://github.com/stevemorris528/Android-DC.2026"
+PROJECT_PAGE = "https://tinyurl.com/489d5c2v"
 # Download link for the app (APK). Always give this one when someone asks where to download the app.
 DOWNLOAD_LINK = "https://tinyurl.com/489d5c2v"
 
