@@ -28,7 +28,7 @@ Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>
 11. [Background running, notifications and shutdown](#11-background-running-notifications-and-shutdown)
 12. [Backup, reinstall and updates](#12-backup-reinstall-and-updates)
 13. [Verlihub add-on and the Hub admin panel (operators)](#13-verlihub-add-on-and-the-hub-admin-panel-operators)
-14. [AI bot page (hub admin)](#14-ai-bot-page-hub-admin)
+14. [AI bot page (hub admin)](#14-ai-bot-page-hub-admin--ai-bot-control)
 15. [Files and folders the app uses](#15-files-and-folders-the-app-uses)
 16. [FAQ and troubleshooting](#16-faq-and-troubleshooting)
 17. [Status words you may see](#17-status-words-you-may-see)
@@ -378,7 +378,7 @@ Commands your rank allows appear under **Verlihub ›**, for example:
 ### 13.3 Hub admin panel
 Open with the **Hub admin ›** button above the Chat (Operator or higher on a Verlihub hub). A full-screen
 "Verlihub Admin" panel with a **☰** drawer, a status dot (Online / Connecting… / Offline / Error) and
-**⟳ Reload hub**. Pages:
+**⟳ Reload hub**. It includes **AI bot control** (the AI bot page, section 14). Pages:
 
 | Page | What you can do |
 |---|---|
@@ -391,11 +391,11 @@ Open with the **Hub admin ›** button above the Chat (Operator or higher on a V
 | **Hub settings** | Read and change hub settings (common ones first, search for others). Admin+ (class 5) |
 | **Chat & console** | Main chat, PMs and hub replies in one place; send to main chat, a PM, or a hub command |
 | **Connection** | Address/nick/password come from the app's Hubs tab; **Connect**, **Disconnect**; Advanced: operator nick, hub bot nick, command prefix, encoding, TLS (nmdcs) |
-| **AI bot** | See [section 14](#14-ai-bot-page-hub-admin) |
+| **AI bot** | **AI bot control:** turn the hub AI bot on/off, set its nick, personality, messages, who can chat with it, spend limits and API key, test chat and see recent replies. See [section 14](#14-ai-bot-page-hub-admin--ai-bot-control) |
 
 ---
 
-## 14. AI bot page (hub admin)
+## 14. AI bot page (hub admin) — AI bot control
 
 Controls a hub's AI chat bot (a hub-side script) by private message commands `botctl <command>` sent to the bot's
 nick. Operators can see its status; **only Master class can change it**.
@@ -436,6 +436,8 @@ nick. Operators can see its status; **only Master class can change it**.
 **Is there an APK download link in the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK.
 
 **Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
+
+**Does the app have a Hub admin panel?** Yes, on Verlihub hubs for Operator or higher: **Hub admin ›** button above the Chat. It covers the dashboard, MOTD and docs, welcome PM, users and bans, registered accounts, hublists, hub settings, chat console, and **AI bot control** (turn the hub AI bot on/off and set it up; changes need Master class).
 
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
