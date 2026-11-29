@@ -20,6 +20,8 @@ GUIDE_URL = "https://raw.githubusercontent.com/stevemorris528/Android-DC.2026/ma
 # Human-readable page, given to users when the guide doesn't cover their question.
 GUIDE_PAGE = "https://github.com/stevemorris528/Android-DC.2026/blob/master/APP_GUIDE.md"
 PROJECT_PAGE = "https://github.com/stevemorris528/Android-DC.2026"
+# Download link for the app (APK). Always give this one when someone asks where to download the app.
+DOWNLOAD_LINK = "https://tinyurl.com/489d5c2v"
 
 REFRESH_SECONDS = 6 * 3600  # re-download every 6 hours
 CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "APP_GUIDE.cache.md")
@@ -73,7 +75,8 @@ def build_system_prompt(personality):
         "Give short step-by-step answers that use the app's own tab and button names "
         "(e.g. 'Hubs tab > tap the hub > Edit Nick & Password'). "
         "If the guide does not cover it, say so and point to " + GUIDE_PAGE + " or " + PROJECT_PAGE + ". "
-        "When someone asks where the guide is, give them " + GUIDE_PAGE + "."
+        "When someone asks where the guide is, give them " + GUIDE_PAGE + ". "
+        "When someone asks for a download link or where to get the app or APK, give ONLY " + DOWNLOAD_LINK + "."
     )
     if not guide:
         return personality + rules + "\n\n(The app guide could not be loaded right now.)"
