@@ -224,7 +224,7 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 | **Refresh File List (Share)** | Rescans your shared folders now and hashes new/changed files |
 | **WiFi Only** (tick) | When ticked, downloads **and** uploads run only on Wi-Fi/Ethernet; on mobile data they wait ("Waiting for Wi-Fi") |
 | **Settings** | Opens the Settings screen ([section 5](#5-settings-screen)) |
-| **About** | Version and build date, credits, GitHub download link (green ⬇ arrow), **your ADC CID** and **your TLS keyprint**; **Copy CID & keyprint** button |
+| **About** | Version and build date, credits, **APK download link** (green ⬇ arrow: tap it to download the latest APK), **your ADC CID** and **your TLS keyprint**; **Copy CID & keyprint** button |
 | **License (GNU GPLv3)** | Shows the licence summary |
 | **Shutdown App** | Pauses transfers, saves state, disconnects all hubs and ends the app completely ("Closing transfers please wait :-)") |
 
@@ -432,6 +432,8 @@ nick. Operators can see its status; **only Master class can change it**.
 ## 16. FAQ and troubleshooting
 
 **How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
+
+**Is there an APK download link in the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK.
 
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
