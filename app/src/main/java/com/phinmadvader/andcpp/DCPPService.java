@@ -3579,16 +3579,17 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	 * (nothing can download anyway, and the reconnect logic takes over).
 	 */
 	boolean refreshDownloadsBlockedByNetwork() {
-		boolean blocked = false;
-		if (Settings.getWifiOnlyDownloads(this)) {
-			ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-			NetworkInfo active = cm != null ? cm.getActiveNetworkInfo() : null;
-			if (active != null && active.isConnected()) {
-				blocked = !isUnmeteredLink(cm, active);
-			}
-		}
+		boolean blocked = currentNetworkBlocksTransfers();
 		downloadsBlockedByNetwork = blocked;
 		return blocked;
+	}
+
+	/** True when "Wi-Fi only" is on and the active network right now is not Wi-Fi/Ethernet. */
+	private boolean currentNetworkBlocksTransfers() {
+		if (!Settings.getWifiOnlyDownloads(this)) return false;
+		ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+		NetworkInfo active = cm != null ? cm.getActiveNetworkInfo() : null;
+		return active != null && active.isConnected() && !isUnmeteredLink(cm, active);
 	}
 
 	private static boolean isUnmeteredLink(ConnectivityManager cm, NetworkInfo active) {
@@ -3661,6 +3662,8 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	private static final long UPLOAD_STALL_CHECK_MS = 30000L;
 	/** When Wi-Fi only started blocking (we went onto mobile data), or 0. */
 	private volatile long uploadBlockedSince = 0L;
+	/** Last time {@link #isUploadBlockedByNetwork} looked at the network itself. */
+	private volatile long lastUploadNetworkCheckAt = 0L;
 
 	private final Runnable stopUploadsOnMobileData = () -> {
 		if (!downloadsBlockedByNetwork || uploadManager == null) return;
@@ -3693,6 +3696,15 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 
 	/** True while "Wi-Fi only" is on and the active link is mobile data: no uploads are served. */
 	public boolean isUploadBlockedByNetwork() {
+		// Don't rely only on network-change events (they can be missed, e.g. behind the VPN): look at the
+		// network itself every few seconds while uploads ask, and apply the Wi-Fi only rule if it changed.
+		long now = System.currentTimeMillis();
+		if (now - lastUploadNetworkCheckAt >= 2000L) {
+			lastUploadNetworkCheckAt = now;
+			if (currentNetworkBlocksTransfers() != downloadsBlockedByNetwork) {
+				networkEventHandler.post(this::onWifiOnlyConditionChanged);
+			}
+		}
 		long since = uploadBlockedSince;
 		return downloadsBlockedByNetwork
 				&& (since == 0L || System.currentTimeMillis() - since >= WIFI_ONLY_UPLOAD_GRACE_MS);
