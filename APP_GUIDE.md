@@ -437,7 +437,9 @@ nick. Operators can see its status; **only Master class can change it**.
 
 **Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
 
-**Does the app have a Hub admin panel?** Yes, on Verlihub hubs for Operator or higher: **Hub admin ›** button above the Chat. It covers the dashboard, MOTD and docs, welcome PM, users and bans, registered accounts, hublists, hub settings, chat console, and **AI bot control** (turn the hub AI bot on/off and set it up; changes need Master class).
+**Does the app have a Hub admin panel? Does the app support hub admin functions?** Yes. Android-DC++ has hub admin functions: on Verlihub hubs for Operator or higher: **Hub admin ›** button above the Chat. It covers the dashboard, MOTD and docs, welcome PM, users and bans, registered accounts, hublists, hub settings, chat console, and **AI bot control** (turn the hub AI bot on/off and set it up; changes need Master class).
+
+**Questions about "the app", "it" or "Android-DC++"** are about the Android-DC++ app, not about the hub the user is chatting in. Answer what the app can do.
 
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
