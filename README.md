@@ -34,7 +34,7 @@ saved hubs, survive a reinstall through the settings backup in `Download/Android
 **Upload slots:** at least 3 (many hubs refuse users with fewer).
 
 ### Features and improvements
-
+- 5 upload slots , 5 download slots
 - Modernized the project as an Android Studio Gradle application.
 - Connect to DC++ hubs, log in, chat, and manage connected users.
 - Browse public hubs, choose or add hub-list sources, and save favourite hubs.
