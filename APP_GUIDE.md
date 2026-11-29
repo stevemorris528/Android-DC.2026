@@ -9,6 +9,8 @@ Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>
   Madhavan Malolan). Further development by stevemorris528 (PuffingMad).
 - **Licence:** GNU GPL v3.0.
 - **Download (APK and source):** https://github.com/stevemorris528/Android-DC.2026
+- **Slots:** the app has **5 upload slots and 5 download slots**. The maximum is **5 upload and 5 download**.
+  Upload slots can be lowered in Settings, to no fewer than 3.
 - **Needs:** Android 4.1 or newer. Encrypted transfers between users need Android 5 or newer.
 
 ---
@@ -249,7 +251,7 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 | Appearance | **Accent colour** | Teal (default), Blue, Green, Orange, Purple |
 | Transfers | **Downloads folder** | Type a new path. Default `Download/Android-DC++` |
 | Transfers | **Shared folders** | The download folder is always shared. **Add folder** shares more folders (each appears as a folder inside your share); tap one to **Stop sharing**. New files are hashed, which can take a while |
-| Transfers | **Upload slots** | How many uploads at the same time. **Default 5** (the app has 5 upload and 5 download slots); can be lowered to a minimum of 3 (many hubs refuse fewer) |
+| Transfers | **Upload slots** | How many uploads at the same time. **Maximum 5, default 5, minimum 3** (many hubs refuse fewer). Downloads also have 5 slots |
 | Connection | **VPN forwarded port** | If your VPN forwards a port to the phone, enter it (1024–65535). While the VPN is on, the app listens on it and goes active. Some VPNs change the port on each reconnect |
 | Connection | **PiA port forwarding** | Off / On. With Private Internet Access, the app gets a forwarded port automatically |
 | Connection | **PiA login** | PIA username (p1234567) and password; used only to get a PIA port-forwarding token, stored privately on the phone, sent only to PIA. Checked right after saving |
@@ -308,7 +310,7 @@ Connecting the same hub over the other protocol (plain vs secure) replaces the o
   The `FileLists` folder is never shared.
 - Your share is rebuilt each time the app opens; hashes are cached so only new/changed files are hashed. Use
   ⋮ → **Refresh File List (Share)** to do it now.
-- The app has **5 upload slots and 5 download slots** by default. Upload slots: Settings → Upload slots (default 5, lowest allowed 3).
+- The app has **5 upload slots and 5 download slots** (maximum 5 upload, 5 download). Settings → Upload slots: maximum 5, minimum 3.
 - Manage running uploads from **Transfers** (stop, stop all to a user, block a user until restart).
 - With **WiFi Only** on, uploads stop on mobile data (status shows "UL paused: Wi-Fi only, on mobile data").
 
@@ -430,6 +432,9 @@ nick. Operators can see its status; **only Master class can change it**.
 ---
 
 ## 16. FAQ and troubleshooting
+
+**How many slots does the app have? What is the maximum number of slots?** 5 upload slots and 5 download slots.
+The maximum is 5 upload and 5 download. Upload slots can be lowered in Settings → Upload slots, but not below 3.
 
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
