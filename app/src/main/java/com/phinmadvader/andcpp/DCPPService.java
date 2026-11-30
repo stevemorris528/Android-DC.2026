@@ -2977,6 +2977,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			HubSession session = getSession(hubKey);
 			if (session != null) {
 				dcMessage.hubname_s = session.hubIp;
+				aiBot.onMainChat(session.hubIp, dcMessage.msg_s); // only watched (AI bot page: Refresh docs)
 				// Verlihub admin panel: replies to its commands are kept out of the chat (they show in its console).
 				if (verlihubAdmin.onMainChat(session.hubIp, dcMessage.msg_s)) return;
 				// Verlihub add-on: its own quiet requests (+myinfo, hub stats) are answered here, not in the chat.
