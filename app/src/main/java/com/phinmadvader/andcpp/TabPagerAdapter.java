@@ -308,6 +308,9 @@ public class TabPagerAdapter extends FragmentStatePagerAdapter implements
 	public void onPageSelected(int position) {
 		if (structuralChange) return; // pager settling after tabs changed, not the user moving
 		rememberShownPage(position);
+		if (get_tabid(position) == TAB_PRIVATECHAT && privatechat_manager != null) {
+			privatechat_manager.markRead(position - firstPageOf(TAB_PRIVATECHAT)); // envelope badge
+		}
 		// Pager pages and action bar tabs differ once a file list has several folders open (one tab,
 		// many pages): map through the tab id instead of using the page number as the tab index.
 		syncActionBarToPage();
@@ -386,6 +389,22 @@ public class TabPagerAdapter extends FragmentStatePagerAdapter implements
 		} else {
 			move_to_last_page();
 		}
+	}
+
+	/** Shows PM number {@code index} (its chat_stack position) without reordering anything. */
+	public void select_private_chat(int index) {
+		if (viewpager == null || !tab_is_visible[TAB_PRIVATECHAT] || privatechat_manager == null) return;
+		if (index < 0 || index >= privatechat_manager.getStackSize()) return;
+		int pos = firstPageOf(TAB_PRIVATECHAT) + index;
+		if (pos < getCount()) viewpager.setCurrentItem(pos, false);
+		privatechat_manager.markRead(index);
+	}
+
+	/** True if PM number {@code index}'s page is the one in view. */
+	public boolean is_private_chat_showing(int index) {
+		if (viewpager == null || !tab_is_visible[TAB_PRIVATECHAT]) return false;
+		int pos = viewpager.getCurrentItem();
+		return get_tabid(pos) == TAB_PRIVATECHAT && pos - firstPageOf(TAB_PRIVATECHAT) == index;
 	}
 
 	@Override

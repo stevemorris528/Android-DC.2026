@@ -4615,6 +4615,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			DCMessage m = new DCMessage();
 			m.command = "To:";
 			m.pm_from = conversationNick;
+			m.pm_sender = fromNick;
 			m.pm_text = fromNick.equals(conversationNick) ? text : "<" + fromNick + "> " + text; // chat rooms
 			m.to_user = session.myuser != null ? session.myuser.nick : null;
 			new MyPrivateMessageHandler(hubKey).onCommand(m);

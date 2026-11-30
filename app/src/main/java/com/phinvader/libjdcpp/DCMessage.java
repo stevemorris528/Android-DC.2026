@@ -89,6 +89,7 @@ public class DCMessage {
 	public String to_user; // $To: PM recipient
 	public String pm_from; // $To: PM sender nick
 	public String pm_text; // $To: PM message body
+	public String pm_sender; // $To: the <nick> inside the message (differs from pm_from in a chat room)
 
 	/**
 	 * Parses a byte[] array to produce a DCMessage Object.
@@ -473,6 +474,7 @@ public class DCMessage {
 							// Payload often starts with <SenderNick> text
 							if (payload.startsWith("<") && payload.indexOf('>') != -1) {
 								int closeBracket = payload.indexOf('>');
+								pm_sender = payload.substring(1, closeBracket).trim();
 								pm_text = payload.substring(closeBracket + 1).trim();
 							} else {
 								pm_text = payload;

@@ -10,6 +10,13 @@ public class PrivateChatManager {
     public static class PrivateChatEntry {
         public String hubIp;
         public String nick;
+        // PM envelope drop-down
+        public int unreadCount = 0;
+        public String lastPreview;
+        public boolean isRoom = false;
+        public int memberCount = 0;
+        /** Senders seen in a chat room (lower case), for memberCount. */
+        public final java.util.Set<String> roomSenders = new java.util.HashSet<>();
 
         public PrivateChatEntry(String hubIp, String nick) {
             this.hubIp = hubIp;
@@ -60,7 +67,8 @@ public class PrivateChatManager {
         if (nick == null || nick.trim().isEmpty()) return;
         PrivateChatEntry entry = new PrivateChatEntry(hubIp, nick);
         // If already exists in stack, remove old instance so it moves to end (most recent tab)
-        chat_stack.remove(entry);
+        int existing = chat_stack.indexOf(entry);
+        if (existing >= 0) entry = chat_stack.remove(existing); // keep its unread count and preview
         chat_stack.add(entry);
 
         if (mainActivity != null && mainActivity.tab_page_adapter != null) {
@@ -87,5 +95,29 @@ public class PrivateChatManager {
             return chat_stack.get(index);
         }
         return null;
+    }
+
+    public int indexOf(String hubIp, String nick) {
+        return chat_stack.indexOf(new PrivateChatEntry(hubIp, nick));
+    }
+
+    /** Total unread messages across all PMs (envelope badge). */
+    public int getTotalUnread() {
+        int total = 0;
+        for (PrivateChatEntry e : chat_stack) total += e.unreadCount;
+        return total;
+    }
+
+    /** The PM's page is showing: clear its unread count. */
+    public void markRead(int index) {
+        PrivateChatEntry e = getEntry(index);
+        if (e == null || e.unreadCount == 0) return;
+        e.unreadCount = 0;
+        if (mainActivity != null) mainActivity.onPmUnreadChanged();
+    }
+
+    public void markAllRead() {
+        for (PrivateChatEntry e : chat_stack) e.unreadCount = 0;
+        if (mainActivity != null) mainActivity.onPmUnreadChanged();
     }
 }

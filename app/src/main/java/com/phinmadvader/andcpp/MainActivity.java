@@ -22,6 +22,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.widget.ProgressBar;
@@ -57,6 +58,7 @@ public class MainActivity extends FragmentActivity implements
 	private Poller poller;
 	private SearchView searchview;
 	private MenuItem searchmenuitem;
+	private PmDropdown pmDropdown; // PM envelope drop-down
 	
 	private Intent serviceIntent;
 	private AlertDialog myProgressDialog;
@@ -257,7 +259,7 @@ public class MainActivity extends FragmentActivity implements
 					break;
 				case "To:":
 					if (msg.pm_from != null) {
-						show_incoming_private_chat(msg.hubname_s, msg.pm_from, msg.pm_text);
+						show_incoming_private_chat(msg.hubname_s, msg.pm_from, msg.pm_text, msg.pm_sender);
 					}
 					break;
 				case "CLOSE_UI":
@@ -452,7 +454,21 @@ public class MainActivity extends FragmentActivity implements
 			}
 			updateSearchMenuVisibility();
 		}
+		MenuItem pmItem = menu.findItem(R.id.action_pm);
+		if (pmItem != null && pmItem.getActionView() != null) {
+			final View envelope = pmItem.getActionView();
+			envelope.setOnClickListener(v -> {
+				if (pmDropdown == null) pmDropdown = new PmDropdown(this);
+				pmDropdown.show(envelope);
+			});
+		}
 		return true;
+	}
+
+	/** PM opened/closed or unread counts changed: update the envelope, its badge and an open drop-down. */
+	public void onPmUnreadChanged() {
+		invalidateOptionsMenu();
+		if (pmDropdown != null && pmDropdown.isShowing()) pmDropdown.refresh();
 	}
 
 	private boolean isAnyHubConnected() {
@@ -475,6 +491,18 @@ public class MainActivity extends FragmentActivity implements
 		MenuItem wifiOnly = menu.findItem(R.id.action_wifi_only);
 		if (wifiOnly != null) {
 			wifiOnly.setChecked(Settings.getWifiOnlyDownloads(this));
+		}
+		MenuItem pmItem = menu.findItem(R.id.action_pm);
+		if (pmItem != null) {
+			int open = privatechat_manager != null ? privatechat_manager.getStackSize() : 0;
+			pmItem.setVisible(open > 0);
+			View envelope = pmItem.getActionView();
+			TextView badge = envelope != null ? (TextView) envelope.findViewById(R.id.action_pm_badge) : null;
+			if (badge != null) {
+				int unread = privatechat_manager != null ? privatechat_manager.getTotalUnread() : 0;
+				badge.setVisibility(unread > 0 ? View.VISIBLE : View.GONE);
+				badge.setText(unread > 99 ? "99+" : String.valueOf(unread));
+			}
 		}		return super.onPrepareOptionsMenu(menu);
 	}
 
@@ -1214,11 +1242,30 @@ public class MainActivity extends FragmentActivity implements
 	}
 
 	/** An incoming PM: add its tab (if new) without leaving the current tab; notify if the app is in the background. */
-	private void show_incoming_private_chat(String hubIp, String senderNick, String text) {
+	private void show_incoming_private_chat(String hubIp, String senderNick, String text, String roomSender) {
 		if (privatechat_manager != null && tab_page_adapter != null) {
 			if (privatechat_manager.addChatQuietly(hubIp, senderNick)) {
 				tab_page_adapter.add_tab(TabPagerAdapter.TAB_PRIVATECHAT, null, "PM: " + senderNick, false);
 				tab_page_adapter.notifyDataSetChanged(); // add_tab(notify=false) leaves this to us
+			}
+			// PM envelope: preview, chat room details and unread count.
+			int index = privatechat_manager.indexOf(hubIp, senderNick);
+			PrivateChatManager.PrivateChatEntry entry = privatechat_manager.getEntry(index);
+			if (entry != null) {
+				String body = text != null ? text : "";
+				// A chat room: the message's own <nick> is someone other than the conversation (room) nick.
+				if (roomSender != null && !roomSender.isEmpty() && !roomSender.equalsIgnoreCase(senderNick)) {
+					entry.isRoom = true;
+					entry.roomSenders.add(roomSender.toLowerCase());
+					entry.memberCount = entry.roomSenders.size() + 1; // + us
+					String prefix = "<" + roomSender + "> ";
+					if (body.startsWith(prefix)) body = body.substring(prefix.length());
+					entry.lastPreview = roomSender + ": " + body;
+				} else {
+					entry.lastPreview = body;
+				}
+				if (!tab_page_adapter.is_private_chat_showing(index)) entry.unreadCount++;
+				onPmUnreadChanged();
 			}
 		}
 		if (!inForeground && mService != null) {
@@ -1232,6 +1279,8 @@ public class MainActivity extends FragmentActivity implements
 			tab_page_adapter.add_tab(TabPagerAdapter.TAB_PRIVATECHAT,
 					null, "PM: " + targetNick);
 			tab_page_adapter.move_to_last_page();
+			privatechat_manager.markRead(privatechat_manager.getStackSize() - 1);
+			onPmUnreadChanged(); // envelope appears with the first PM
 		}
 	}
 
@@ -1243,6 +1292,7 @@ public class MainActivity extends FragmentActivity implements
 			// Last PM: remove it and the PM tab together, so the pager never counts a visible but empty PM tab.
 			privatechat_manager.chat_stack.remove(index);
 			tab_page_adapter.hide_tab(TabPagerAdapter.TAB_PRIVATECHAT);
+			onPmUnreadChanged(); // envelope hides with the last PM
 			return;
 		}
 		privatechat_manager.closeChat(index); // notifies the pager
@@ -1251,6 +1301,7 @@ public class MainActivity extends FragmentActivity implements
 		if (last != null) {
 			tab_page_adapter.add_tab(TabPagerAdapter.TAB_PRIVATECHAT, null, "PM: " + last.nick, false);
 		}
+		onPmUnreadChanged();
 	}
 
 	public void open_file_list(final String hubIp, DCUserComparable user) {

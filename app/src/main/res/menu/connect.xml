@@ -7,6 +7,14 @@
         android:visible="false"
         android:title="Search"/>
 
+    <!-- PM envelope: drop-down of open PMs / chat rooms, with an unread badge. Shown while a PM is open. -->
+    <item
+        android:id="@+id/action_pm"
+        android:actionLayout="@layout/action_pm"
+        android:showAsAction="always"
+        android:visible="false"
+        android:title="Private messages"/>
+
     <!-- Menu order, top to bottom: Public Hubs, Wi-Fi DL Only, Settings, About, Licence, Shutdown.
          (Saved file lists are on their own "Saved" tab.) -->
     <item
