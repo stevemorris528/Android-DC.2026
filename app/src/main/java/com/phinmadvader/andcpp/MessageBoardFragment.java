@@ -64,7 +64,7 @@ public class MessageBoardFragment extends Fragment {
 		List<String> current_messages = mainActivity.mService.get_board_messages(currentHubIp);
 		if (current_messages != null) {
 			for (String msg : current_messages) {
-				msg_board.append(msg + "\n");
+				msg_board.append(shown(currentHubIp, msg) + "\n");
 			}
 		}
 		if (messageScrollView != null) {
@@ -134,14 +134,27 @@ public class MessageBoardFragment extends Fragment {
 				return;
 			}
 		}
+		final String text = shown(hubIp != null ? hubIp : currentHubIp, msg);
 		mainActivity.runOnUiThread(() -> {
 			if (msg_board != null) {
-				msg_board.append(msg + "\n");
+				msg_board.append(text + "\n");
 				if (messageScrollView != null) {
 					messageScrollView.post(() -> messageScrollView.fullScroll(View.FOCUS_DOWN));
 				}
 			}
 		});
+	}
+
+	/**
+	 * NMDC main chat as it is meant to read: escapes ($, |, &) undone, UTF-8 or windows-1252 decoded. ADC text is
+	 * already decoded, so it is shown as it is.
+	 */
+	private String shown(String hubIp, String msg) {
+		if (msg == null) return "";
+		DCPPService s = mainActivity != null ? mainActivity.mService : null;
+		DCPPService.HubSession session = s != null && hubIp != null ? s.getSession(hubIp) : null;
+		if (session != null && session.protocol != null && session.protocol.isAdc()) return msg;
+		return VerlihubParsers.chatText(msg);
 	}
 
 	public void add_msg(final String msg) {
