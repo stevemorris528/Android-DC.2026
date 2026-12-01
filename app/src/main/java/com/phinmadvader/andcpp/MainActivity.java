@@ -1276,7 +1276,7 @@ public class MainActivity extends FragmentActivity implements
 				} else {
 					entry.lastPreview = body;
 				}
-				if (!tab_page_adapter.is_private_chat_showing(index)) entry.unreadCount++;
+				entry.unreadCount++; // also when that PM is already open: the envelope shows every new message
 				onPmUnreadChanged();
 			}
 		}
