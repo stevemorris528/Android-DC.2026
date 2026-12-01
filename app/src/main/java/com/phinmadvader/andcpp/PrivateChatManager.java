@@ -116,6 +116,28 @@ public class PrivateChatManager {
         if (mainActivity != null) mainActivity.onPmUnreadChanged();
     }
 
+    // ---- Blocked PM senders (hub + nick), kept in the app's settings ----
+    private static final String PREF_BLOCKED = "pm_blocked";
+
+    private static String blockKey(String hubIp, String nick) {
+        return (hubIp != null ? hubIp.toLowerCase() : "") + "\n" + (nick != null ? nick.toLowerCase() : "");
+    }
+
+    public boolean isBlocked(String hubIp, String nick) {
+        if (mainActivity == null) return false;
+        java.util.Set<String> s = mainActivity.getprefs().getStringSet(PREF_BLOCKED, null);
+        return s != null && s.contains(blockKey(hubIp, nick));
+    }
+
+    /** PMs from this user on this hub are ignored from now on. */
+    public void block(String hubIp, String nick) {
+        if (mainActivity == null) return;
+        java.util.Set<String> s = new java.util.HashSet<>(
+                mainActivity.getprefs().getStringSet(PREF_BLOCKED, new java.util.HashSet<String>()));
+        s.add(blockKey(hubIp, nick));
+        mainActivity.getprefs().edit().putStringSet(PREF_BLOCKED, s).apply();
+    }
+
     public void markAllRead() {
         for (PrivateChatEntry e : chat_stack) e.unreadCount = 0;
         if (mainActivity != null) mainActivity.onPmUnreadChanged();

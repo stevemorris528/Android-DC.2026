@@ -1253,6 +1253,8 @@ public class MainActivity extends FragmentActivity implements
 
 	/** An incoming PM: add its tab (if new) without leaving the current tab; notify if the app is in the background. */
 	private void show_incoming_private_chat(String hubIp, String senderNick, String text, String roomSender) {
+		// Blocked in the PM envelope: no PM tab, no row, no badge, no notification.
+		if (privatechat_manager != null && privatechat_manager.isBlocked(hubIp, senderNick)) return;
 		if (privatechat_manager != null && tab_page_adapter != null) {
 			if (privatechat_manager.addChatQuietly(hubIp, senderNick)) {
 				tab_page_adapter.add_tab(TabPagerAdapter.TAB_PRIVATECHAT, null, "PM: " + senderNick, false);
