@@ -56,7 +56,9 @@ A default saved hub is added on first start (`nmdcs://bigbuds.servebeer.com:1069
 
 ## 2. Screen layout: tabs and the ⋮ menu
 
-The top bar shows the app title, the **search icon** (only while a hub is connected) and the **⋮ menu**.
+The top bar shows the app title, the **search icon** (only while a hub is connected), the **PM envelope ✉**
+(only while a private chat is open, with a badge counting unread PMs; see [3.12](#312-pm-nick-private-chat))
+and the **⋮ menu**.
 Below it is a row of **tabs**; swipe left/right or tap a tab name.
 
 Tabs, in order (some appear only when needed):
@@ -213,6 +215,16 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
 - **Send**, **Get File List** (that user's files), **Close** (closes the tab; messages are kept if you reopen it).
 - Incoming PMs add a tab quietly without switching screen. When the app is in the background you get a
   notification "PM from <nick>"; tap it to open the chat.
+
+**PM envelope ✉ (top bar).** Shows while at least one PM is open. The badge on it is the total number of unread
+PMs (99+ above 99). Tap it for the PM drop-down:
+- Every open PM and chat room, newest first, with the last message as a preview and its own unread count.
+- People show their initials; **chat rooms** show a group icon and how many members have spoken there.
+  In a room the preview shows who wrote it (`nick: message`), and your own last message shows as `You: …`.
+- Tap a row to jump to that PM. **×** on a row closes that PM.
+- **Mark all read** clears every unread count. **Close all** closes every PM.
+- The hub's main Chat is never in the list. Long lists scroll inside the drop-down.
+- Opening a PM clears its unread count.
 
 ---
 
@@ -391,30 +403,74 @@ Open with the **Hub admin ›** button above the Chat (Operator or higher on a V
 | **Hub settings** | Read and change hub settings (common ones first, search for others). Admin+ (class 5) |
 | **Chat & console** | Main chat, PMs and hub replies in one place; send to main chat, a PM, or a hub command |
 | **Connection** | Address/nick/password come from the app's Hubs tab; **Connect**, **Disconnect**; Advanced: operator nick, hub bot nick, command prefix, encoding, TLS (nmdcs) |
-| **AI bot** | **AI bot control:** turn the hub AI bot on/off, set its nick, personality, messages, who can chat with it, spend limits and API key, test chat and see recent replies. See [section 14](#14-ai-bot-page-hub-admin--ai-bot-control) |
+| **AI bot** | **AI bot control:** status, restart bot, refresh docs; run the quiz and scoreboard; edit the additional bot info; set personality, rules and messages (10 languages), who can chat with it, AI model, spend limits and API key; test chat and see the chat log. See [section 14](#14-ai-bot-page-hub-admin--ai-bot-control) |
 
 ---
 
 ## 14. AI bot page (hub admin) — AI bot control
 
-Controls a hub's AI chat bot (a hub-side script) by private message commands `botctl <command>` sent to the bot's
-nick. Operators can see its status; **only Master class can change it**.
+Controls the hub's AI chat bot (a hub-side script) by private message commands `botctl <command>` sent to the
+bot's nick. Operators can see its status; **only Master class can change it**.
 
-- **Bot nick** (e.g. `AIBot`) → **Load bot**. Status: Running / Running, switched off / Not running / Not reachable.
-- **Switches:** Bot on, Welcome message, Timed notice, TLS reminder.
-- **Identity:** nick, description (shown in user list).
-- **Who can chat with the bot:** minimum class; cooldown per user (seconds).
-- **Messages & personality:** welcome text, timed notice text, TLS reminder text, secure address
-  (`nmdcs://…`), personality.
-- **Timing:** notice interval, TLS reminder interval (minutes).
-- **Spend limits:** daily and monthly cap (0 = no cap; at the cap the bot turns itself off and tells Masters);
-  spend today / this month.
-- **API key:** **Replace key** — only allowed over an encrypted (nmdcs/TLS) connection; the key is stored on the hub
-  and never shown again (only its last characters).
-- **Test chat:** ask the bot something; only you see the answer, nothing is posted.
-- **Recent replies:** **Refresh log** shows recent questions and answers.
-- Errors such as "<nick> is not in the hub's user list" or "answered, but not with the control commands" mean the
-  bot isn't online or its script doesn't support control commands.
+Enter the **Bot's nick on the hub** (e.g. `Hub`) and tap **⟳ Load bot**. The page has seven tabs:
+
+**Overview**
+- Status: Running / Running, switched off / Not running. Shows if the bot turned itself off (e.g. spend cap).
+- **↻ Restart bot** restarts the bot script on the hub. **⟳ Refresh docs** makes the bot download this guide
+  from GitHub again now.
+- **Last GitHub docs update**, **Spend today**, **Spend this month** (with the caps), and whether an API key is set.
+
+**Quiz** — a trivia quiz the bot runs in main chat.
+- **▶ Start quiz now**, **■ Stop quiz**, live status (question x of y, who started it, players, time left, next
+  automatic game), questions downloaded.
+- **Scoreboard:** Player, Games, Wins, Beat the Chaser; **⟳ Refresh scoreboard**; **Reset scoreboard** (asks first,
+  can't be undone).
+- Settings: **Quiz on**; **The Chaser plays** (the bot plays along and players try to beat it); **Players can start
+  a quiz**; **Instant answers** (first right answer ends the question); **Anyone can stop a quiz**.
+- **Automatic games:** a game every N minutes (0 = off).
+- **Game length:** set by number of questions or by minutes; players per game; time to answer; pause between
+  questions; stop after N unanswered questions.
+- **Points:** for a right answer, extra for the fastest; **Chaser accuracy (%)**.
+- **Who can play:** minimum class; wait between games for players.
+- **Questions:** region (2 letters, e.g. GB; empty = worldwide); how many questions to keep downloaded.
+- Players use `!quiz` and answer with `!a` `!b` `!c`. **Save quiz settings**.
+
+**Additional bot info** — the text the bot answers hub questions from. If it isn't in here, the bot says it doesn't
+know. Lines starting with `#` are notes only you see. **⟳ Load** reads it from the bot; **Save additional bot info**
+saves it (long text is sent in pieces). Changes work from the bot's next answer.
+
+**Personality & messages**
+- **Personality** (how the bot talks and behaves) and **Rules** (one per line).
+- **Welcome message** (`{nick}` and `{address}` are filled in), **Timed notice** in English, Russian, Romanian,
+  Polish, German, Italian, Spanish, French, Portuguese and Dutch, and the **TLS reminder** messages.
+- **Save personality & messages**.
+
+**Chat log** — **⟳ Refresh log** shows recent replies: Time, User, Question, Bot's answer.
+
+**Test & API key**
+- **Test chat:** ask the bot something; only you see the answer, nothing is posted to the hub.
+- **API key:** paste the new key → **Replace key** (asks first; the old key stops working straight away). Only
+  allowed over an encrypted (nmdcs/TLS) connection. The key is stored on the hub and never shown again, only its
+  last characters.
+
+**Settings** (**Save settings**)
+- **Switches:** AI answers (off = the bot still posts notices and welcomes and runs the quiz), Welcome message,
+  Timed notice, TLS reminder.
+- **Identity:** bot nick (one word), description (shown in the user list), secure address (`nmdcs://…`),
+  triggers (words that make the bot answer, separated by spaces).
+- **AI:** model (e.g. `claude-haiku-5-5`), longest reply in main chat and in PM (characters), messages remembered
+  per conversation, forget a conversation after (minutes), follow-up window (minutes) and gap (seconds).
+- **Who can chat with the bot:** minimum class, cooldown per user (seconds), rate limit (questions per seconds).
+- **Timing:** timed notice every (minutes), timed notice languages, TLS reminder every (minutes; 4320 = 3 days),
+  most TLS reminders per user.
+- **Spend limits:** daily and monthly cap in USD (0 = no cap; at the cap the bot turns itself off and tells Masters).
+- **Log and docs:** replies to keep in the log (0–1000), docs refresh every (hours), GitHub repo, branch and docs file.
+- **Text encoding:** main chat encoding (e.g. utf-8), fallback input encoding (e.g. cp1252).
+- **Other settings:** settings the bot has that the app doesn't know by name; they can still be edited and saved.
+
+After saving, the app reads each value back from the bot and tells you if one wasn't saved.
+Errors such as "<nick> is not in the hub's user list" or "answered, but not with the control commands" mean the
+bot isn't online or its script doesn't support control commands.
 
 ---
 
