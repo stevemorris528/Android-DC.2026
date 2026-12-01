@@ -59,6 +59,7 @@ public class MainActivity extends FragmentActivity implements
 	private SearchView searchview;
 	private MenuItem searchmenuitem;
 	private PmDropdown pmDropdown; // PM envelope drop-down
+	private MenuItem pmMenuItem;
 	
 	private Intent serviceIntent;
 	private AlertDialog myProgressDialog;
@@ -455,6 +456,7 @@ public class MainActivity extends FragmentActivity implements
 			updateSearchMenuVisibility();
 		}
 		MenuItem pmItem = menu.findItem(R.id.action_pm);
+		pmMenuItem = pmItem;
 		if (pmItem != null && pmItem.getActionView() != null) {
 			final View envelope = pmItem.getActionView();
 			envelope.setOnClickListener(v -> {
@@ -467,8 +469,22 @@ public class MainActivity extends FragmentActivity implements
 
 	/** PM opened/closed or unread counts changed: update the envelope, its badge and an open drop-down. */
 	public void onPmUnreadChanged() {
-		invalidateOptionsMenu();
+		boolean show = privatechat_manager != null && privatechat_manager.getStackSize() > 0;
+		// Rebuilding the action bar menu takes the keyboard away from the box being typed in: only do it
+		// when the envelope has to appear or disappear; otherwise just update the badge.
+		if (pmMenuItem == null || pmMenuItem.isVisible() != show) invalidateOptionsMenu();
+		else updatePmBadge(pmMenuItem);
 		if (pmDropdown != null && pmDropdown.isShowing()) pmDropdown.refresh();
+	}
+
+	private void updatePmBadge(MenuItem pmItem) {
+		View envelope = pmItem.getActionView();
+		TextView badge = envelope != null ? (TextView) envelope.findViewById(R.id.action_pm_badge) : null;
+		if (badge != null) {
+			int unread = privatechat_manager != null ? privatechat_manager.getTotalUnread() : 0;
+			badge.setVisibility(unread > 0 ? View.VISIBLE : View.GONE);
+			badge.setText(unread > 99 ? "99+" : String.valueOf(unread));
+		}
 	}
 
 	private boolean isAnyHubConnected() {
@@ -496,13 +512,7 @@ public class MainActivity extends FragmentActivity implements
 		if (pmItem != null) {
 			int open = privatechat_manager != null ? privatechat_manager.getStackSize() : 0;
 			pmItem.setVisible(open > 0);
-			View envelope = pmItem.getActionView();
-			TextView badge = envelope != null ? (TextView) envelope.findViewById(R.id.action_pm_badge) : null;
-			if (badge != null) {
-				int unread = privatechat_manager != null ? privatechat_manager.getTotalUnread() : 0;
-				badge.setVisibility(unread > 0 ? View.VISIBLE : View.GONE);
-				badge.setText(unread > 99 ? "99+" : String.valueOf(unread));
-			}
+			updatePmBadge(pmItem);
 		}		return super.onPrepareOptionsMenu(menu);
 	}
 
