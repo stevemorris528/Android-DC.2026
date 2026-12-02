@@ -62,6 +62,23 @@
             android:textColorHint="?attr/appTextColorSecondary"
             android:layout_marginBottom="12dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Description"
+            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textColor="?attr/appTextColorSecondary" />
+
+        <EditText
+            android:id="@+id/editTextDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Shown next to your nick (optional)"
+            android:inputType="text"
+            android:textColor="?attr/appTextColorPrimary"
+            android:textColorHint="?attr/appTextColorSecondary"
+            android:layout_marginBottom="12dp" />
+
         <CheckBox
             android:id="@+id/checkBoxActive"
             android:layout_width="match_parent"

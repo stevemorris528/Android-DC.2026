@@ -26,6 +26,7 @@ public class LoginFragment extends Fragment {
 	private TextView downloadLocation;
 	private Button connectButton;
 	private EditText nickText;
+	private EditText descriptionText;
 	private EditText ipText;
 	private android.widget.CheckBox activeCheckBox;
 	private final static String ConnectString = "Connect";
@@ -41,6 +42,7 @@ public class LoginFragment extends Fragment {
 				false);
 		downloadLocation = (TextView) rootView.findViewById(R.id.textView5);
 		nickText = (EditText) rootView.findViewById(R.id.editText2);
+		descriptionText = (EditText) rootView.findViewById(R.id.editTextDescription);
 		ipText = (EditText) rootView.findViewById(R.id.editText);
 		activeCheckBox = (android.widget.CheckBox) rootView.findViewById(R.id.checkBoxActive);
 		downloadLocation.setText(Settings.getDCDownloadsDirectory(getActivity()));
@@ -62,6 +64,7 @@ public class LoginFragment extends Fragment {
 		boolean active = mainActivity.getprefs().getBoolean(
 				Constants.SETTINGS_ACTIVE_KEY, true); // active allowed: auto-detected, falls back to passive
 		nickText.setText(nick);
+		descriptionText.setText(mainActivity.getprefs().getString(Constants.SETTINGS_DESCRIPTION_KEY, ""));
 		ipText.setText(ip);
 		activeCheckBox.setChecked(active);
 		if (savedInstanceState != null)
@@ -169,6 +172,7 @@ public class LoginFragment extends Fragment {
 		// Store in preference
 		SharedPreferences.Editor editor = mainActivity.getprefs().edit();
 		editor.putString(Constants.SETTINGS_NICK_KEY, nick);
+		editor.putString(Constants.SETTINGS_DESCRIPTION_KEY, descriptionText.getText().toString().trim());
 		editor.putString(Constants.SETTINGS_IP_KEY, ip_original);
 		editor.commit();
 

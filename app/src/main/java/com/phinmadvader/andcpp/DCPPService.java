@@ -4068,6 +4068,14 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		}
 	}
 
+	/** The hub's own saved description, or else the login-screen description. */
+	private static String descriptionFor(HubSession s, SharedPreferences prefs) {
+		String d = s.hubPref(prefs, "favorite_descriptions_");
+		if (!d.isEmpty()) return d;
+		String global = prefs.getString(Constants.SETTINGS_DESCRIPTION_KEY, "");
+		return global != null ? global.trim() : "";
+	}
+
 	/** New description for a hub (edit dialog): stored on the session and, when connected, sent to the hub. */
 	public void onDescriptionChanged(final HubSession s, String description) {
 		if (s == null || s.myuser == null) return;
@@ -4362,7 +4370,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			session.myuser.nick = nick;
 			session.myuser.active = activeMode;
 			session.myuser.share_size = sharedSize;
-			session.myuser.description = session.hubPref(prefs, "favorite_descriptions_");
+			session.myuser.description = descriptionFor(session, prefs);
 			session.prefs.description = session.myuser.description;
 
 			connectToHub(hubKey, session);
@@ -4727,7 +4735,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					if (!savedPass.isEmpty()) {
 						session.prefs.password = savedPass;
 					}
-					session.prefs.description = session.hubPref(prefs, "favorite_descriptions_");
+					session.prefs.description = descriptionFor(session, prefs);
 					if (session.myuser != null) session.myuser.description = session.prefs.description;
 					String savedNick = session.hubPref(prefs, "favorite_nicks_");
 					if (!savedNick.isEmpty()) {
