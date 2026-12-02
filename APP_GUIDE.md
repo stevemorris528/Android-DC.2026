@@ -1,5 +1,8 @@
 # Android DC++ (2026) — App Functions & User Guide
 
+Languages: **English** · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
+[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
+
 Reference for users, and for a help bot that answers questions about the app.
 Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>`).
 
