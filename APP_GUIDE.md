@@ -365,6 +365,321 @@ Connecting the same hub over the other protocol (plain vs secure) replaces the o
   `stevemorris528/Android-DC.2026` for a newer APK. If found you are asked to install it (dialog in the app, or a
   notification). After installing, the app restarts itself. Manual check: Settings → **Check for updates**.
 
+### 12.1 Installing the APK (Android blocks apps from outside Google Play)
+
+Languages: [English](#english) · [Română](#română) · [Polski](#polski) · [Русский](#русский) · [Deutsch](#deutsch) ·
+[Italiano](#italiano) · [Español](#español) · [Français](#français) · [Português](#português) · [Nederlands](#nederlands)
+
+#### English
+
+Android-DC++ isn't on Google Play, so Android shows warnings when you install it. That's normal for any app
+installed from outside Play. Follow these steps on your **phone**.
+
+**1. Download the APK**
+- Open **https://tinyurl.com/489d5c2v** in your phone's browser (e.g. Chrome).
+- Download the latest `.apk` file.
+- If Chrome says **"File might be harmful"**, tap **Download anyway**.
+
+**2. Open the downloaded file**
+- Tap the download notification, or open **Files → Downloads** and tap the `.apk`.
+
+**3. Allow your browser to install apps (first time only)**
+- Android says **"For your security, your phone is not allowed to install unknown apps from this source."**
+- Tap **Settings**, switch on **Allow from this source**, then press **Back**.
+- *Older Android (7 and below):* Settings → Security → tick **Unknown sources**.
+
+**4. Install**
+- Tap **Install**.
+
+**5. If Google Play Protect blocks it**
+- **"Unsafe app blocked"** or **"Play Protect doesn't recognise this app"**: tap **More details**, then **Install anyway**.
+- If it asks to **"Send app for scanning"**, you can choose **Don't send**. Either way the app still installs.
+
+**6. Open the app**
+- Tap **Open**. Allow the permissions it asks for (notifications, storage) so downloads and the background service work.
+
+**Updating**
+- Updates install the same way: **⋮ → About → green ⬇ arrow**, or **Settings → Check for updates**. Your settings are kept.
+
+#### Română
+
+Android-DC++ nu este pe Google Play, așa că Android afișează avertismente la instalare. Este normal pentru orice
+aplicație instalată din afara Play. Urmează pașii pe **telefon**.
+
+**1. Descarcă APK-ul**
+- Deschide **https://tinyurl.com/489d5c2v** în browserul telefonului (de ex. Chrome).
+- Descarcă cel mai nou fișier `.apk`.
+- Dacă Chrome spune **„Fișierul poate fi dăunător”**, apasă **Descarcă oricum**.
+
+**2. Deschide fișierul descărcat**
+- Apasă notificarea de descărcare sau deschide **Fișiere → Descărcări** și apasă pe `.apk`.
+
+**3. Permite browserului să instaleze aplicații (doar prima dată)**
+- Android spune că telefonul nu are voie să instaleze aplicații necunoscute din această sursă.
+- Apasă **Setări**, activează **Permite din această sursă**, apoi apasă **Înapoi**.
+- *Android mai vechi (7 și mai jos):* Setări → Securitate → bifează **Surse necunoscute**.
+
+**4. Instalează**
+- Apasă **Instalează**.
+
+**5. Dacă Google Play Protect o blochează**
+- **„Aplicație nesigură blocată”**: apasă **Mai multe detalii**, apoi **Instalează oricum**.
+- Dacă cere să trimiți aplicația la scanare, poți alege **Nu trimite**. Aplicația se instalează oricum.
+
+**6. Deschide aplicația**
+- Apasă **Deschide**. Acordă permisiunile cerute (notificări, stocare) ca descărcările și serviciul din fundal să funcționeze.
+
+**Actualizări**
+- Actualizările se instalează la fel: **⋮ → About → săgeata verde ⬇**, sau **Settings → Check for updates**. Setările tale se păstrează.
+
+#### Polski
+
+Android-DC++ nie jest w Google Play, więc Android pokazuje ostrzeżenia przy instalacji. To normalne dla każdej
+aplikacji spoza Play. Wykonaj te kroki na **telefonie**.
+
+**1. Pobierz APK**
+- Otwórz **https://tinyurl.com/489d5c2v** w przeglądarce telefonu (np. Chrome).
+- Pobierz najnowszy plik `.apk`.
+- Jeśli Chrome napisze **„Plik może być szkodliwy”**, stuknij **Pobierz mimo to**.
+
+**2. Otwórz pobrany plik**
+- Stuknij powiadomienie o pobraniu albo otwórz **Pliki → Pobrane** i stuknij `.apk`.
+
+**3. Pozwól przeglądarce instalować aplikacje (tylko za pierwszym razem)**
+- Android napisze, że telefon nie może instalować nieznanych aplikacji z tego źródła.
+- Stuknij **Ustawienia**, włącz **Zezwalaj z tego źródła**, potem naciśnij **Wstecz**.
+- *Starszy Android (7 i niżej):* Ustawienia → Zabezpieczenia → zaznacz **Nieznane źródła**.
+
+**4. Zainstaluj**
+- Stuknij **Zainstaluj**.
+
+**5. Jeśli Google Play Protect zablokuje instalację**
+- **„Zablokowano niebezpieczną aplikację”**: stuknij **Więcej szczegółów**, potem **Zainstaluj mimo to**.
+- Jeśli poprosi o wysłanie aplikacji do skanowania, możesz wybrać **Nie wysyłaj**. Aplikacja i tak się zainstaluje.
+
+**6. Otwórz aplikację**
+- Stuknij **Otwórz**. Zezwól na uprawnienia, o które prosi (powiadomienia, pamięć), żeby pobieranie i usługa w tle działały.
+
+**Aktualizacje**
+- Aktualizacje instaluje się tak samo: **⋮ → About → zielona strzałka ⬇** albo **Settings → Check for updates**. Twoje ustawienia zostają.
+
+#### Русский
+
+Android-DC++ нет в Google Play, поэтому Android показывает предупреждения при установке. Это нормально для любого
+приложения не из Play. Выполните шаги на **телефоне**.
+
+**1. Скачайте APK**
+- Откройте **https://tinyurl.com/489d5c2v** в браузере телефона (например, Chrome).
+- Скачайте последний файл `.apk`.
+- Если Chrome пишет **«Файл может быть опасен»**, нажмите **Всё равно скачать**.
+
+**2. Откройте скачанный файл**
+- Нажмите на уведомление о загрузке или откройте **Файлы → Загрузки** и нажмите на `.apk`.
+
+**3. Разрешите браузеру устанавливать приложения (только в первый раз)**
+- Android сообщит, что телефону запрещено устанавливать неизвестные приложения из этого источника.
+- Нажмите **Настройки**, включите **Разрешить установку из этого источника**, затем нажмите **Назад**.
+- *Старый Android (7 и ниже):* Настройки → Безопасность → отметьте **Неизвестные источники**.
+
+**4. Установите**
+- Нажмите **Установить**.
+
+**5. Если Google Play Защита блокирует установку**
+- **«Небезопасное приложение заблокировано»**: нажмите **Подробнее**, затем **Всё равно установить**.
+- Если предложит отправить приложение на проверку, можно выбрать **Не отправлять**. Приложение всё равно установится.
+
+**6. Откройте приложение**
+- Нажмите **Открыть**. Дайте разрешения, которые оно просит (уведомления, хранилище), чтобы загрузки и фоновая служба работали.
+
+**Обновления**
+- Обновления устанавливаются так же: **⋮ → About → зелёная стрелка ⬇** или **Settings → Check for updates**. Ваши настройки сохраняются.
+
+#### Deutsch
+
+Android-DC++ ist nicht bei Google Play, deshalb zeigt Android beim Installieren Warnungen. Das ist bei jeder App
+außerhalb von Play normal. Führe diese Schritte auf dem **Handy** aus.
+
+**1. APK herunterladen**
+- Öffne **https://tinyurl.com/489d5c2v** im Browser des Handys (z. B. Chrome).
+- Lade die neueste `.apk`-Datei herunter.
+- Wenn Chrome **„Datei könnte schädlich sein“** meldet, tippe auf **Trotzdem herunterladen**.
+
+**2. Heruntergeladene Datei öffnen**
+- Tippe auf die Download-Benachrichtigung oder öffne **Dateien → Downloads** und tippe auf die `.apk`.
+
+**3. Dem Browser das Installieren erlauben (nur beim ersten Mal)**
+- Android meldet, dass das Handy keine unbekannten Apps aus dieser Quelle installieren darf.
+- Tippe auf **Einstellungen**, schalte **Dieser Quelle vertrauen** ein und drücke dann **Zurück**.
+- *Älteres Android (7 und älter):* Einstellungen → Sicherheit → **Unbekannte Quellen** ankreuzen.
+
+**4. Installieren**
+- Tippe auf **Installieren**.
+
+**5. Wenn Google Play Protect die App blockiert**
+- **„Unsichere App blockiert“**: tippe auf **Weitere Details**, dann **Trotzdem installieren**.
+- Wenn gefragt wird, ob die App zur Prüfung gesendet werden soll, kannst du **Nicht senden** wählen. Die App wird trotzdem installiert.
+
+**6. App öffnen**
+- Tippe auf **Öffnen**. Erlaube die angefragten Berechtigungen (Benachrichtigungen, Speicher), damit Downloads und der Hintergrunddienst funktionieren.
+
+**Updates**
+- Updates werden genauso installiert: **⋮ → About → grüner Pfeil ⬇** oder **Settings → Check for updates**. Deine Einstellungen bleiben erhalten.
+
+#### Italiano
+
+Android-DC++ non è su Google Play, quindi Android mostra degli avvisi durante l'installazione. È normale per
+qualsiasi app installata fuori da Play. Segui questi passi sul **telefono**.
+
+**1. Scarica l'APK**
+- Apri **https://tinyurl.com/489d5c2v** nel browser del telefono (es. Chrome).
+- Scarica il file `.apk` più recente.
+- Se Chrome dice **"Il file potrebbe essere dannoso"**, tocca **Scarica comunque**.
+
+**2. Apri il file scaricato**
+- Tocca la notifica del download, oppure apri **File → Download** e tocca il file `.apk`.
+
+**3. Consenti al browser di installare app (solo la prima volta)**
+- Android avvisa che il telefono non può installare app sconosciute da questa origine.
+- Tocca **Impostazioni**, attiva **Consenti da questa origine**, poi premi **Indietro**.
+- *Android meno recente (7 e precedenti):* Impostazioni → Sicurezza → spunta **Origini sconosciute**.
+
+**4. Installa**
+- Tocca **Installa**.
+
+**5. Se Google Play Protect la blocca**
+- **"App non sicura bloccata"**: tocca **Altri dettagli**, poi **Installa comunque**.
+- Se chiede di inviare l'app per la scansione, puoi scegliere **Non inviare**. L'app si installa comunque.
+
+**6. Apri l'app**
+- Tocca **Apri**. Concedi i permessi richiesti (notifiche, archiviazione) perché download e servizio in background funzionino.
+
+**Aggiornamenti**
+- Gli aggiornamenti si installano allo stesso modo: **⋮ → About → freccia verde ⬇**, oppure **Settings → Check for updates**. Le tue impostazioni restano.
+
+#### Español
+
+Android-DC++ no está en Google Play, así que Android muestra avisos al instalarla. Es normal en cualquier app
+instalada fuera de Play. Sigue estos pasos en el **teléfono**.
+
+**1. Descarga el APK**
+- Abre **https://tinyurl.com/489d5c2v** en el navegador del teléfono (p. ej. Chrome).
+- Descarga el archivo `.apk` más reciente.
+- Si Chrome dice **"El archivo puede ser dañino"**, toca **Descargar de todos modos**.
+
+**2. Abre el archivo descargado**
+- Toca la notificación de descarga, o abre **Archivos → Descargas** y toca el `.apk`.
+
+**3. Permite que el navegador instale apps (solo la primera vez)**
+- Android avisa de que el teléfono no puede instalar apps desconocidas de esta fuente.
+- Toca **Ajustes**, activa **Permitir de esta fuente** y luego pulsa **Atrás**.
+- *Android antiguo (7 o anterior):* Ajustes → Seguridad → marca **Orígenes desconocidos**.
+
+**4. Instala**
+- Toca **Instalar**.
+
+**5. Si Google Play Protect la bloquea**
+- **"Se ha bloqueado una app no segura"**: toca **Más detalles** y luego **Instalar de todos modos**.
+- Si pide enviar la app para analizarla, puedes elegir **No enviar**. La app se instala igualmente.
+
+**6. Abre la app**
+- Toca **Abrir**. Concede los permisos que pida (notificaciones, almacenamiento) para que las descargas y el servicio en segundo plano funcionen.
+
+**Actualizaciones**
+- Las actualizaciones se instalan igual: **⋮ → About → flecha verde ⬇**, o **Settings → Check for updates**. Tus ajustes se conservan.
+
+#### Français
+
+Android-DC++ n'est pas sur Google Play, donc Android affiche des avertissements à l'installation. C'est normal
+pour toute appli installée hors de Play. Suivez ces étapes sur le **téléphone**.
+
+**1. Télécharger l'APK**
+- Ouvrez **https://tinyurl.com/489d5c2v** dans le navigateur du téléphone (par ex. Chrome).
+- Téléchargez le fichier `.apk` le plus récent.
+- Si Chrome indique **« Ce fichier peut être dangereux »**, appuyez sur **Télécharger quand même**.
+
+**2. Ouvrir le fichier téléchargé**
+- Appuyez sur la notification de téléchargement, ou ouvrez **Fichiers → Téléchargements** et appuyez sur le `.apk`.
+
+**3. Autoriser le navigateur à installer des applis (la première fois seulement)**
+- Android indique que le téléphone n'est pas autorisé à installer des applis inconnues de cette source.
+- Appuyez sur **Paramètres**, activez **Autoriser cette source**, puis appuyez sur **Retour**.
+- *Android plus ancien (7 et moins) :* Paramètres → Sécurité → cochez **Sources inconnues**.
+
+**4. Installer**
+- Appuyez sur **Installer**.
+
+**5. Si Google Play Protect bloque l'appli**
+- **« Application dangereuse bloquée »** : appuyez sur **Plus d'infos**, puis **Installer quand même**.
+- S'il propose d'envoyer l'appli pour analyse, vous pouvez choisir **Ne pas envoyer**. L'appli s'installe quand même.
+
+**6. Ouvrir l'appli**
+- Appuyez sur **Ouvrir**. Accordez les autorisations demandées (notifications, stockage) pour que les téléchargements et le service en arrière-plan fonctionnent.
+
+**Mises à jour**
+- Les mises à jour s'installent de la même façon : **⋮ → About → flèche verte ⬇**, ou **Settings → Check for updates**. Vos paramètres sont conservés.
+
+#### Português
+
+O Android-DC++ não está no Google Play, por isso o Android mostra avisos na instalação. É normal em qualquer app
+instalada fora do Play. Siga estes passos no **telemóvel/celular**.
+
+**1. Baixe o APK**
+- Abra **https://tinyurl.com/489d5c2v** no navegador do telemóvel/celular (ex.: Chrome).
+- Baixe o ficheiro/arquivo `.apk` mais recente.
+- Se o Chrome disser **"O arquivo pode ser perigoso"**, toque em **Fazer o download mesmo assim**.
+
+**2. Abra o ficheiro/arquivo baixado**
+- Toque na notificação de download, ou abra **Ficheiros/Arquivos → Downloads** e toque no `.apk`.
+
+**3. Permita que o navegador instale apps (só na primeira vez)**
+- O Android avisa que o aparelho não pode instalar apps desconhecidas desta fonte.
+- Toque em **Definições/Configurações**, ative **Permitir desta fonte** e depois prima **Voltar**.
+- *Android mais antigo (7 ou anterior):* Configurações → Segurança → marque **Fontes desconhecidas**.
+
+**4. Instale**
+- Toque em **Instalar**.
+
+**5. Se o Google Play Protect bloquear**
+- **"App não segura bloqueada"**: toque em **Mais detalhes** e depois em **Instalar mesmo assim**.
+- Se pedir para enviar a app para análise, pode escolher **Não enviar**. A app instala-se na mesma.
+
+**6. Abra a app**
+- Toque em **Abrir**. Dê as permissões pedidas (notificações, armazenamento) para que os downloads e o serviço em segundo plano funcionem.
+
+**Atualizações**
+- As atualizações instalam-se da mesma forma: **⋮ → About → seta verde ⬇**, ou **Settings → Check for updates**. As suas definições mantêm-se.
+
+#### Nederlands
+
+Android-DC++ staat niet in Google Play, dus Android toont waarschuwingen bij het installeren. Dat is normaal voor
+elke app van buiten Play. Volg deze stappen op de **telefoon**.
+
+**1. Download de APK**
+- Open **https://tinyurl.com/489d5c2v** in de browser van je telefoon (bijv. Chrome).
+- Download het nieuwste `.apk`-bestand.
+- Als Chrome **"Bestand kan schadelijk zijn"** meldt, tik op **Toch downloaden**.
+
+**2. Open het gedownloade bestand**
+- Tik op de downloadmelding, of open **Bestanden → Downloads** en tik op de `.apk`.
+
+**3. Sta de browser toe apps te installeren (alleen de eerste keer)**
+- Android meldt dat de telefoon geen onbekende apps van deze bron mag installeren.
+- Tik op **Instellingen**, zet **Toestaan van deze bron** aan en druk dan op **Terug**.
+- *Oudere Android (7 en lager):* Instellingen → Beveiliging → vink **Onbekende bronnen** aan.
+
+**4. Installeren**
+- Tik op **Installeren**.
+
+**5. Als Google Play Protect de app blokkeert**
+- **"Onveilige app geblokkeerd"**: tik op **Meer informatie** en dan **Toch installeren**.
+- Als gevraagd wordt de app te sturen voor een scan, kun je **Niet verzenden** kiezen. De app wordt toch geïnstalleerd.
+
+**6. Open de app**
+- Tik op **Openen**. Geef de gevraagde rechten (meldingen, opslag) zodat downloads en de achtergronddienst werken.
+
+**Updates**
+- Updates installeer je op dezelfde manier: **⋮ → About → groene pijl ⬇**, of **Settings → Check for updates**. Je instellingen blijven bewaard.
+
 ---
 
 ## 13. Verlihub add-on and the Hub admin panel (operators)
