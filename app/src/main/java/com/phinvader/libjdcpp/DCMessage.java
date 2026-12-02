@@ -291,6 +291,7 @@ public class DCMessage {
 						myinfo.connection_speed = latin1(input, offsets[3],
 								seglength[3] - 1);
 						myinfo.speed_id = input[offsets[3] + seglength[3] - 1];
+						myinfo.away = (myinfo.speed_id & 0x02) != 0; // <FLAG> AWAY bit
 						myinfo.email = latin1(input, offsets[4],
 								seglength[4]);
 						myinfo.share_size = Long.parseLong(latin1(input,

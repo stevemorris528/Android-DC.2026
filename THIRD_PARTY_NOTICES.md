@@ -17,6 +17,7 @@ This document contains authoritative notices, dependency graphs, versions, licen
 | **ACRA (Application Crash Report for Android)** | 4.5.0 | Source ZIP only (`app/libs/acra-4.5.0.jar`) | Apache License 2.0 | Copyright © 2010–2013 ACRA Team (Kevin Gaudin). |
 | **AndroidX Support Library v4 & Components** | 28.0.0 (support-v4, support-compat, support-core-ui, support-core-utils, support-fragment, support-media-compat, collections, annotations, versionedparcelable, documentfile, loader, localbroadcastmanager, print, customview, viewpager, coordinatorlayout, drawerlayout, slidingpanelayout, interpolator, swiperefreshlayout, asynclayoutinflater, cursoradapter) | Source ZIP & APK | Apache License 2.0 | Copyright © The Android Open Source Project. |
 | **Android Architecture Components (Lifecycle & Core)** | 1.1.1 (lifecycle:runtime, common, viewmodel, livedata, livedata-core, core:common, runtime) | Source ZIP & APK | Apache License 2.0 | Copyright © The Android Open Source Project. |
+| **ApexDC++ user-list icons** *(redrawn)* | `users.png` | Source ZIP & APK (`res/drawable/user_*.xml`) | GNU GPL v2 or later | Copyright © the ApexDC++ developers. |
 
 ---
 
@@ -98,6 +99,16 @@ This document contains authoritative notices, dependency graphs, versions, licen
 - **License:** Apache License, Version 2.0
 - **Copyright Notice:**
   Copyright © The Android Open Source Project. Licensed under the Apache License, Version 2.0.
+
+---
+
+### 8. ApexDC++ user-list icons
+- **Name:** ApexDC++ `users.png` (user-list status icons)
+- **Source:** https://github.com/retifrav/apexdc
+- **Inclusion:** Source ZIP and APK — the 104 icons are redrawn as Android vector drawables `app/src/main/res/drawable/user_*.xml`; the original sheet is kept in `app/icon-source/users.png` (not packaged).
+- **License:** GNU General Public License, version 2 or (at your option) any later version (header of `client/client/DCPlusPlus.h`); used here under GPL v3.
+- **Copyright Notice:**
+  Copyright © the ApexDC++ developers (see the ApexDC++ source for full copyright notices).
 
 ---
 

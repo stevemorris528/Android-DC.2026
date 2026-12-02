@@ -62,14 +62,7 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 				+ String.format("%.4g %s", fs.fileSize, fs.unit)  + "  " + (user.email != null ? user.email : "")
 				+ (comment.isEmpty() ? "" : "\n" + comment)
 				+ (tag.isEmpty() ? "" : "\n" + tag));
-		if (user.op && !user.active)
-			image.setImageResource(R.drawable.user_op_passive);
-		else if (user.op)
-			image.setImageResource(R.drawable.user_op);
-		else if (!user.active)
-			image.setImageResource(R.drawable.user_dcpp_passive);
-		else
-			image.setImageResource(R.drawable.user_dcpp);
+		image.setImageResource(userIcon(user));
 
 		View overflowMenu = convertView.findViewById(R.id.user_overflow_menu);
 		if (overflowMenu != null) {
@@ -84,6 +77,58 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 		}
 
 		return convertView;
+	}
+
+	private final java.util.Map<String, Integer> iconIds = new java.util.HashMap<String, Integer>();
+
+	/** ApexDC++ user icon (UserInfoBase::getImage), plus phone icons for this app's users. Names: USER_ICON_NAMES.md. */
+	private int userIcon(DCUserComparable user) {
+		boolean phone = (user.tag != null && user.tag.startsWith("<Android-DC++ "))
+				|| (user.client != null && user.client.startsWith("AndroidDC++"));
+		String device;
+		if (phone) device = user.op ? "phone_op" : "phone";
+		else if (user.op) device = "op";
+		else if ((user.speed_id & 0x08) != 0) device = "fireball";
+		else if ((user.speed_id & 0x04) != 0) device = "server";
+		else device = connectionDevice(user.connection_speed);
+
+		boolean adc = user.features.contains("ADC0") && user.features.contains("SEGA")
+				&& ((user.features.contains("TCP4") && user.features.contains("UDP4")) || user.features.contains("NAT0"));
+		boolean passive = !user.active && !user.features.contains("NAT0");
+
+		StringBuilder name = new StringBuilder("user_").append(device);
+		if (user.away) name.append("_away");
+		if (adc) name.append("_adc");
+		if (passive) name.append("_passive");
+		String key = name.toString();
+
+		Integer id = iconIds.get(key);
+		if (id == null) {
+			id = context.getResources().getIdentifier(key, "drawable", context.getPackageName());
+			iconIds.put(key, id);
+		}
+		return id;
+	}
+
+	/** Device part from the $MyINFO connection field; empty / unknown gives "dcpp". */
+	private static String connectionDevice(String connection) {
+		String c = connection != null ? connection : "";
+		if (c.equals("28.8Kbps") || c.equals("33.6Kbps") || c.equals("56Kbps") || c.equals("Modem") || c.equals("ISDN")) return "modem";
+		if (c.equals("Satellite") || c.equals("Microwave") || c.equals("Wireless")) return "wireless";
+		if (c.equals("DSL") || c.equals("Cable")) return "dsl";
+		if (c.startsWith("LAN")) return "lan";
+		if (c.startsWith("NetLimiter")) return "netlimiter";
+		double v;
+		try {
+			v = Double.parseDouble(c.trim());
+		} catch (NumberFormatException e) {
+			v = 0;
+		}
+		if (v >= 10) return "s10";
+		if (v > 0.1) return "s0_1";
+		if (v >= 0.01) return "s0_01";
+		if (v > 0) return "s0";
+		return "dcpp";
 	}
 
 	@Override
