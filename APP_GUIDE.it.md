@@ -103,6 +103,8 @@ I pulsanti portano alla scheda Hubs o Login.
 Campi:
 - **Nickname** — non può essere vuoto né contenere spazi.
 - **Hub Address (IP:Port)** — qualsiasi forma della [sezione 6](#s6).
+- **Description** (facoltativa) — mostrata accanto al tuo nick. Usata su ogni hub senza una descrizione propria
+  (impostane una per hub in Hubs → Edit Nick & Password).
 - Casella **Active Mode (Requires Open Port)** — consente la modalità attiva; l'app verifica comunque da sola se può
   essere davvero attiva e altrimenti passa a passiva ([sezione 10](#s10)).
 - **Download Folder** — mostra dove vengono salvati i file (si cambia in Settings).
@@ -227,11 +229,16 @@ velocità, tempo rimanente. **Tieni premuto** un upload: **Stop Upload**, **Stop
 
 **Busta PM ✉ (barra in alto).** Visibile finché almeno un PM è aperto. Il badge indica il totale dei PM non letti
 (99+ oltre 99). Toccala per l'elenco dei PM:
+- Il badge conta ogni nuovo PM, anche in un PM già aperto sullo schermo, e si aggiorna mentre scrivi senza
+  chiudere la tastiera.
 - Ogni PM e stanza di chat aperta, i più recenti prima, con l'ultimo messaggio come anteprima e il proprio numero di
   non letti.
 - Le persone mostrano le iniziali; le **stanze di chat** un'icona di gruppo e quanti membri vi hanno scritto.
   In una stanza l'anteprima mostra chi ha scritto (`nick: messaggio`), e il tuo ultimo messaggio appare come `You: …`.
 - Tocca una riga per andare a quel PM. **×** su una riga chiude quel PM.
+- **⊘** (rosso) su una riga **blocca i PM di quell'utente su quell'hub** — ad es. un bot dell'hub che continua a
+  mandare lo stesso messaggio. Il PM si chiude e appare "PMs from <nick> are blocked.". Da quel momento i suoi PM
+  sono ignorati: niente scheda, riga, badge o notifica. Il blocco è salvato e resta dopo il riavvio dell'app.
 - **Mark all read** azzera tutti i contatori dei non letti. **Close all** chiude tutti i PM.
 - La chat principale dell'hub non è mai nell'elenco. Gli elenchi lunghi scorrono all'interno.
 - Aprire un PM ne azzera il contatore dei non letti.

@@ -103,6 +103,8 @@ Przyciski przenoszą do karty Hubs lub Login.
 Pola:
 - **Nickname** — nie może być pusty i nie może zawierać spacji.
 - **Hub Address (IP:Port)** — dowolna forma z [sekcji 6](#s6).
+- **Description** (opcjonalnie) — widoczny obok twojego nicka. Używany na każdym hubie, który nie ma własnego opisu
+  (ustaw osobny dla huba w Hubs → Edit Nick & Password).
 - Pole **Active Mode (Requires Open Port)** — zezwala na tryb aktywny; aplikacja i tak sama sprawdza, czy naprawdę
   może być aktywna, i w razie potrzeby przechodzi na pasywny ([sekcja 10](#s10)).
 - **Download Folder** — pokazuje, gdzie zapisywane są pliki (zmiana w Settings).
@@ -226,11 +228,16 @@ pozostały czas. **Przytrzymaj** wysyłanie: **Stop Upload**, **Stop All Uploads
 
 **Koperta PM ✉ (górny pasek).** Widoczna, gdy otwarty jest co najmniej jeden PM. Plakietka na niej to łączna liczba
 nieprzeczytanych PM (99+ powyżej 99). Stuknij ją, aby otworzyć listę PM:
+- Plakietka liczy każdy nowy PM, także w PM już otwartym na ekranie, i aktualizuje się podczas pisania bez
+  zamykania klawiatury.
 - Każdy otwarty PM i pokój czatu, najnowsze pierwsze, z ostatnią wiadomością jako podglądem i własną liczbą
   nieprzeczytanych.
 - Osoby mają swoje inicjały; **pokoje czatu** mają ikonę grupy i liczbę członków, którzy tam pisali.
   W pokoju podgląd pokazuje, kto napisał (`nick: wiadomość`), a twoja ostatnia wiadomość pojawia się jako `You: …`.
 - Stuknij wiersz, aby przejść do tego PM. **×** w wierszu zamyka ten PM.
+- **⊘** (czerwony) w wierszu **blokuje PM od tego użytkownika na tym hubie** — np. bota huba, który ciągle wysyła
+  tę samą wiadomość. PM się zamyka i pojawia się "PMs from <nick> are blocked.". Od tej chwili jego PM są
+  ignorowane: brak karty, wiersza, plakietki i powiadomienia. Blokada jest zapisana i zostaje po restarcie aplikacji.
 - **Mark all read** zeruje wszystkie liczniki nieprzeczytanych. **Close all** zamyka wszystkie PM.
 - Główny czat huba nigdy nie jest na liście. Długie listy przewijają się wewnątrz listy.
 - Otwarcie PM zeruje jego licznik nieprzeczytanych.

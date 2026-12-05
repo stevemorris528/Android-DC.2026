@@ -103,6 +103,8 @@ Butoanele duc la fila Hubs sau la fila Login.
 Câmpuri:
 - **Nickname** — nu poate fi gol și nu poate conține spații.
 - **Hub Address (IP:Port)** — orice formă din [secțiunea 6](#s6).
+- **Description** (opțional) — apare lângă nick-ul tău. Folosită pe fiecare hub care nu are o descriere proprie
+  (setează una pe hub în Hubs → Edit Nick & Password).
 - Caseta **Active Mode (Requires Open Port)** — permite modul activ; aplicația tot detectează singură dacă poate fi
   cu adevărat activă și trece pe pasiv dacă nu ([secțiunea 10](#s10)).
 - **Download Folder** — arată unde se salvează fișierele (se schimbă în Settings).
@@ -227,11 +229,16 @@ viteză, timp rămas. **Ține apăsat** pe o încărcare: **Stop Upload**, **Sto
 
 **Plicul PM ✉ (bara de sus).** Apare cât timp cel puțin un PM e deschis. Insigna de pe el e numărul total de PM-uri
 necitite (99+ peste 99). Apasă-l pentru lista PM:
+- Insigna numără fiecare PM nou, și într-un PM deja deschis pe ecran, și se actualizează în timp ce scrii fără
+  să închidă tastatura.
 - Fiecare PM și cameră de chat deschisă, cele mai noi primele, cu ultimul mesaj ca previzualizare și propriul număr
   de necitite.
 - Persoanele apar cu inițialele; **camerele de chat** apar cu o pictogramă de grup și câți membri au scris acolo.
   Într-o cameră previzualizarea arată cine a scris (`nick: mesaj`), iar ultimul tău mesaj apare ca `You: …`.
 - Apasă pe un rând ca să sari la acel PM. **×** pe un rând închide acel PM.
+- **⊘** (roșu) pe un rând **blochează PM-urile de la acel utilizator pe acel hub** — de ex. un bot de hub care tot
+  trimite același mesaj. PM-ul se închide și apare "PMs from <nick> are blocked.". De atunci PM-urile lui sunt
+  ignorate: fără tab, fără rând, fără insignă, fără notificare. Blocarea e salvată și rămâne după repornirea aplicației.
 - **Mark all read** șterge toate numerele de necitite. **Close all** închide toate PM-urile.
 - Chatul principal al hubului nu apare niciodată în listă. Listele lungi se derulează în interiorul listei.
 - Deschiderea unui PM îi șterge numărul de necitite.

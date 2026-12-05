@@ -105,6 +105,8 @@ Les boutons mènent à l'onglet Hubs ou Login.
 Champs :
 - **Nickname** — ne doit pas être vide ni contenir d'espaces.
 - **Hub Address (IP:Port)** — toute forme de la [section 6](#s6).
+- **Description** (facultative) — affichée à côté de votre pseudo. Utilisée sur chaque hub qui n'a pas sa propre
+  description (une par hub dans Hubs → Edit Nick & Password).
 - Case **Active Mode (Requires Open Port)** — autorise le mode actif ; l'appli vérifie quand même seule si elle peut
   vraiment être active et repasse sinon en passif ([section 10](#s10)).
 - **Download Folder** — indique où les fichiers sont enregistrés (à changer dans Settings).
@@ -236,11 +238,17 @@ vitesse, temps restant. **Appui long** sur un envoi : **Stop Upload**, **Stop Al
 
 **Enveloppe MP ✉ (barre du haut).** Visible tant qu'au moins un MP est ouvert. Le badge indique le nombre total de MP
 non lus (99+ au-delà de 99). Appuyez dessus pour la liste des MP :
+- Le badge compte chaque nouveau MP, même dans un MP déjà ouvert à l'écran, et se met à jour pendant la saisie
+  sans fermer le clavier.
 - Chaque MP et salon de discussion ouvert, les plus récents d'abord, avec le dernier message en aperçu et son propre
   nombre de non lus.
 - Les personnes affichent leurs initiales ; les **salons** une icône de groupe et le nombre de membres qui y ont écrit.
   Dans un salon, l'aperçu indique qui a écrit (`pseudo: message`), et votre dernier message s'affiche `You: …`.
 - Appuyez sur une ligne pour aller à ce MP. **×** sur une ligne ferme ce MP.
+- **⊘** (rouge) sur une ligne **bloque les MP de cet utilisateur sur ce hub** — p. ex. un bot du hub qui envoie
+  sans cesse le même message. Le MP se ferme et « PMs from <nick> are blocked. » s'affiche. Ensuite ses MP sont
+  ignorés : pas d'onglet, de ligne, de badge ni de notification. Le blocage est enregistré et reste après un
+  redémarrage de l'app.
 - **Mark all read** remet à zéro tous les non lus. **Close all** ferme tous les MP.
 - Le chat principal du hub n'est jamais dans la liste. Les longues listes défilent à l'intérieur.
 - Ouvrir un MP remet à zéro ses non lus.

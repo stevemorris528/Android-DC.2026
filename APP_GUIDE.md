@@ -100,6 +100,8 @@ The buttons jump to the Hubs tab or the Login tab.
 Fields:
 - **Nickname** — must not be empty and must not contain spaces.
 - **Hub Address (IP:Port)** — any form in [section 6](#6-hub-addresses-and-protocols).
+- **Description** (optional) — shown next to your nick. Used on every hub that has no description of its own
+  (set one per hub in Hubs → Edit Nick & Password).
 - **Active Mode (Requires Open Port)** checkbox — allows active mode; the app still auto-detects whether it can
   really be active and falls back to passive ([section 10](#10-active-and-passive-mode-vpn-and-pia)).
 - **Download Folder** — shows where files are saved (change it in Settings).
@@ -220,11 +222,15 @@ left. **Long-press** an upload: **Stop Upload**, **Stop All Uploads to <nick>**,
   notification "PM from <nick>"; tap it to open the chat.
 
 **PM envelope ✉ (top bar).** Shows while at least one PM is open. The badge on it is the total number of unread
-PMs (99+ above 99). Tap it for the PM drop-down:
+PMs (99+ above 99). It counts every new PM, also in a PM that is already open on screen, and it updates while
+you type without closing the keyboard. Tap it for the PM drop-down:
 - Every open PM and chat room, newest first, with the last message as a preview and its own unread count.
 - People show their initials; **chat rooms** show a group icon and how many members have spoken there.
   In a room the preview shows who wrote it (`nick: message`), and your own last message shows as `You: …`.
 - Tap a row to jump to that PM. **×** on a row closes that PM.
+- **⊘** (red) on a row **blocks PMs from that user on that hub** — e.g. a hub bot that keeps sending the same
+  message. The PM closes and "PMs from <nick> are blocked." shows. From then on their PMs are ignored: no tab, no
+  row, no badge, no notification. The block is saved and stays after the app restarts.
 - **Mark all read** clears every unread count. **Close all** closes every PM.
 - The hub's main Chat is never in the list. Long lists scroll inside the drop-down.
 - Opening a PM clears its unread count.

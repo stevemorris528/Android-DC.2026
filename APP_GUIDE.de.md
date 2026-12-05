@@ -104,6 +104,8 @@ Die Schaltflächen springen zum Tab Hubs oder Login.
 Felder:
 - **Nickname** — darf nicht leer sein und keine Leerzeichen enthalten.
 - **Hub Address (IP:Port)** — jede Form aus [Abschnitt 6](#s6).
+- **Description** (optional) — wird neben deinem Nick angezeigt. Gilt auf jedem Hub ohne eigene Beschreibung
+  (eine pro Hub unter Hubs → Edit Nick & Password).
 - Kästchen **Active Mode (Requires Open Port)** — erlaubt den aktiven Modus; die App prüft trotzdem selbst, ob sie
   wirklich aktiv sein kann, und wechselt sonst auf passiv ([Abschnitt 10](#s10)).
 - **Download Folder** — zeigt, wo Dateien gespeichert werden (in Settings änderbar).
@@ -231,11 +233,17 @@ Geschwindigkeit, Restzeit. Einen Upload **gedrückt halten**: **Stop Upload**, *
 
 **PM-Umschlag ✉ (obere Leiste).** Sichtbar, solange mindestens eine PM offen ist. Der Zähler darauf ist die
 Gesamtzahl ungelesener PMs (99+ über 99). Antippen öffnet die PM-Liste:
+- Der Zähler zählt jede neue PM, auch in einer PM, die gerade offen ist, und aktualisiert sich beim Tippen, ohne
+  die Tastatur zu schließen.
 - Jede offene PM und jeder Chatraum, neueste zuerst, mit der letzten Nachricht als Vorschau und eigenem
   Ungelesen-Zähler.
 - Personen zeigen ihre Initialen; **Chaträume** ein Gruppensymbol und wie viele Mitglieder dort geschrieben haben.
   In einem Raum zeigt die Vorschau, wer schrieb (`nick: nachricht`), deine eigene letzte Nachricht erscheint als `You: …`.
 - Zeile antippen springt zu dieser PM. **×** in einer Zeile schließt diese PM.
+- **⊘** (rot) in einer Zeile **blockiert PMs von diesem Benutzer auf diesem Hub** — z. B. ein Hub-Bot, der immer
+  wieder dieselbe Nachricht schickt. Die PM schließt sich und "PMs from <nick> are blocked." erscheint. Ab dann
+  werden seine PMs ignoriert: kein Tab, keine Zeile, kein Zähler, keine Benachrichtigung. Die Sperre wird gespeichert
+  und bleibt nach einem Neustart der App.
 - **Mark all read** setzt alle Ungelesen-Zähler zurück. **Close all** schließt alle PMs.
 - Der Hauptchat des Hubs ist nie in der Liste. Lange Listen scrollen innerhalb der Liste.
 - Das Öffnen einer PM setzt ihren Ungelesen-Zähler zurück.

@@ -103,6 +103,8 @@ De knoppen springen naar het tabblad Hubs of Login.
 Velden:
 - **Nickname** — mag niet leeg zijn en geen spaties bevatten.
 - **Hub Address (IP:Port)** — elke vorm uit [sectie 6](#s6).
+- **Description** (optioneel) — staat naast je nick. Gebruikt op elke hub zonder eigen beschrijving
+  (stel er een per hub in via Hubs → Edit Nick & Password).
 - Vakje **Active Mode (Requires Open Port)** — staat de actieve modus toe; de app controleert toch zelf of hij echt
   actief kan zijn en valt anders terug op passief ([sectie 10](#s10)).
 - **Download Folder** — toont waar bestanden worden opgeslagen (wijzigen in Settings).
@@ -229,10 +231,15 @@ snelheid, resterende tijd. **Houd een upload ingedrukt**: **Stop Upload**, **Sto
 
 **PM-envelop ✉ (bovenbalk).** Zichtbaar zolang er minstens één PM open is. De teller erop is het totaal aantal
 ongelezen PM's (99+ boven 99). Tik erop voor de PM-lijst:
+- De teller telt elke nieuwe PM, ook in een PM die al open op het scherm staat, en werkt bij tijdens het typen
+  zonder het toetsenbord te sluiten.
 - Elke open PM en chatroom, nieuwste eerst, met het laatste bericht als voorbeeld en een eigen aantal ongelezen.
 - Personen tonen hun initialen; **chatrooms** een groepspictogram en hoeveel leden er hebben geschreven.
   In een chatroom toont het voorbeeld wie het schreef (`nick: bericht`), en je eigen laatste bericht verschijnt als `You: …`.
 - Tik op een regel om naar die PM te gaan. **×** op een regel sluit die PM.
+- **⊘** (rood) op een regel **blokkeert PM's van die gebruiker op die hub** — bijv. een hub-bot die steeds
+  hetzelfde bericht stuurt. De PM sluit en "PMs from <nick> are blocked." verschijnt. Daarna worden zijn PM's
+  genegeerd: geen tab, regel, teller of melding. De blokkade wordt bewaard en blijft na een herstart van de app.
 - **Mark all read** zet alle ongelezen-tellers op nul. **Close all** sluit alle PM's.
 - De hoofdchat van de hub staat nooit in de lijst. Lange lijsten scrollen binnen de lijst.
 - Een PM openen zet zijn ongelezen-teller op nul.

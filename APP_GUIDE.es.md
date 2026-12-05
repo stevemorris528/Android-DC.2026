@@ -103,6 +103,8 @@ Los botones llevan a la pestaña Hubs o Login.
 Campos:
 - **Nickname** — no puede estar vacío ni contener espacios.
 - **Hub Address (IP:Port)** — cualquier forma de la [sección 6](#s6).
+- **Description** (opcional) — se muestra junto a tu nick. Se usa en cada hub que no tenga descripción propia
+  (pon una por hub en Hubs → Edit Nick & Password).
 - Casilla **Active Mode (Requires Open Port)** — permite el modo activo; la app comprueba de todas formas si de verdad
   puede ser activa y si no pasa a pasivo ([sección 10](#s10)).
 - **Download Folder** — muestra dónde se guardan los archivos (se cambia en Settings).
@@ -228,11 +230,16 @@ velocidad, tiempo restante. **Mantén pulsada** una subida: **Stop Upload**, **S
 
 **Sobre de PM ✉ (barra superior).** Visible mientras haya al menos un PM abierto. La insignia es el total de PM sin
 leer (99+ por encima de 99). Tócalo para ver la lista de PM:
+- La insignia cuenta cada PM nuevo, también en un PM ya abierto en pantalla, y se actualiza mientras escribes sin
+  cerrar el teclado.
 - Cada PM y sala de chat abierta, los más nuevos primero, con el último mensaje como vista previa y su propio número
   de no leídos.
 - Las personas muestran sus iniciales; las **salas de chat** un icono de grupo y cuántos miembros han escrito allí.
   En una sala la vista previa muestra quién escribió (`nick: mensaje`), y tu último mensaje aparece como `You: …`.
 - Toca una fila para ir a ese PM. **×** en una fila cierra ese PM.
+- **⊘** (rojo) en una fila **bloquea los PM de ese usuario en ese hub** — p. ej. un bot del hub que envía el mismo
+  mensaje una y otra vez. El PM se cierra y aparece "PMs from <nick> are blocked.". Desde entonces sus PM se
+  ignoran: sin pestaña, fila, insignia ni notificación. El bloqueo se guarda y sigue tras reiniciar la app.
 - **Mark all read** pone a cero todos los no leídos. **Close all** cierra todos los PM.
 - El chat principal del hub nunca está en la lista. Las listas largas se desplazan dentro.
 - Abrir un PM pone a cero sus no leídos.

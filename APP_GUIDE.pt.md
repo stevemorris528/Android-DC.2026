@@ -103,6 +103,8 @@ Os botões levam ao separador Hubs ou Login.
 Campos:
 - **Nickname** — não pode estar vazio nem ter espaços.
 - **Hub Address (IP:Port)** — qualquer forma da [secção 6](#s6).
+- **Description** (opcional) — aparece junto ao seu nick. Usada em cada hub que não tenha descrição própria
+  (defina uma por hub em Hubs → Edit Nick & Password).
 - Caixa **Active Mode (Requires Open Port)** — permite o modo ativo; a app verifica sozinha se consegue mesmo ser
   ativa e, se não, passa a passivo ([secção 10](#s10)).
 - **Download Folder** — mostra onde os ficheiros são guardados (muda-se em Settings).
@@ -229,11 +231,16 @@ velocidade, tempo restante. **Mantenha premido** um upload: **Stop Upload**, **S
 
 **Envelope de PM ✉ (barra de cima).** Visível enquanto houver pelo menos uma PM aberta. O contador é o total de PMs
 não lidas (99+ acima de 99). Toque nele para a lista de PMs:
+- O contador conta cada PM nova, também numa PM já aberta no ecrã, e atualiza enquanto escreve sem fechar o
+  teclado.
 - Cada PM e sala de chat aberta, as mais recentes primeiro, com a última mensagem como pré-visualização e o seu
   próprio número de não lidas.
 - As pessoas mostram as iniciais; as **salas de chat** um ícone de grupo e quantos membros escreveram lá.
   Numa sala a pré-visualização mostra quem escreveu (`nick: mensagem`), e a sua última mensagem aparece como `You: …`.
 - Toque numa linha para ir para essa PM. **×** numa linha fecha essa PM.
+- **⊘** (vermelho) numa linha **bloqueia as PMs desse utilizador nesse hub** — p. ex. um bot do hub que envia a
+  mesma mensagem vezes sem conta. A PM fecha e aparece "PMs from <nick> are blocked.". A partir daí as suas PMs
+  são ignoradas: sem separador, linha, contador ou notificação. O bloqueio fica guardado após reiniciar a app.
 - **Mark all read** põe a zero todas as não lidas. **Close all** fecha todas as PMs.
 - O chat principal do hub nunca aparece na lista. As listas longas deslizam por dentro.
 - Abrir uma PM põe a zero as suas não lidas.
