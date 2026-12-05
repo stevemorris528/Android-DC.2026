@@ -575,7 +575,7 @@ public class MainActivity extends FragmentActivity implements
 				+ "<p>Full credit to the original developers for their open-source contribution. This project builds upon their original work.</p>"
 				+ "<p>Original project: AnDCpp</p>"
 				+ "<p>Developed further by the Android DC++ project.</p>"
-				+ "<p>APK &amp; Source Code:&nbsp;&nbsp;&nbsp;<a href=\"https://github.com/stevemorris528/Android-DC.2026\"><b><big>&#x2B07;&#xFE0E;</big></b></a></p>"
+				+ "<p>Website:&nbsp;&nbsp;&nbsp;<a href=\"https://androiddc.ddns.net/\"><b><big>&#x2B07;&#xFE0E;</big></b></a></p>"
 				// Filled in by Gradle on every build (see app/build.gradle)
 				+ "<p>Version " + BuildConfig.VERSION_NAME + " &middot; " + BuildConfig.BUILD_DATE + "</p>"
 				// Our identity on ADC / secure hubs (long-press the text to copy it)

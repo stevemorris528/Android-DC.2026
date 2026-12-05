@@ -1,4 +1,4 @@
-## Android DC++ Plus Plus
+## Android-DC++
 
 An Android DC++ client based on the original open-source AnDCpp project.
 
