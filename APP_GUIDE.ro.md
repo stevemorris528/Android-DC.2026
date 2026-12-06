@@ -1,7 +1,7 @@
 # Android DC++ (2026) — Funcțiile aplicației și ghid de utilizare
 
 Limbi: [English](APP_GUIDE.md) · **Română** · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
-[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
+[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md) · [Magyar](APP_GUIDE.hu.md)
 
 **Instalarea aplicației:** vezi [12.1 Instalarea APK-ului](#apk) (cum treci de Google Play Protect).
 

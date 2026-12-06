@@ -1,7 +1,7 @@
 # Android DC++ (2026) — App Functions & User Guide
 
 Languages: **English** · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
-[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
+[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md) · [Magyar](APP_GUIDE.hu.md)
 
 **Installing the app:** see [12.1 Installing the APK](#apk) (getting past Google Play Protect).
 
@@ -543,8 +543,7 @@ bot isn't online or its script doesn't support control commands.
 **How do I connect to a hub?** Login tab → nick + address → Connect. Or Hubs tab → tap a saved hub → Connect.
 Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
 
-**How do I save a hub / connect automatically at start?** Hubs tab → tap hub → Add to Favorite Hubs (or Edit Nick
-& Password → Save). Then tick its **Auto-connect** box.
+**How do I save a hub / connect automatically at start?** Hubs tab → tap hub → Add to Favorite Hubs (or Edit Hub Details → Save). Then tick its **Auto-connect** box.
 
 **How do I use a different nick or a password on one hub?** Hubs tab → tap hub → **Edit Hub Details**.
 

@@ -1,7 +1,7 @@
 # Android DC++ (2026) — Funkcje aplikacji i instrukcja obsługi
 
 Języki: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · **Polski** · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
-[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
+[Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md) · [Magyar](APP_GUIDE.hu.md)
 
 **Instalacja aplikacji:** zobacz [12.1 Instalacja APK](#apk) (jak ominąć Google Play Protect).
 
