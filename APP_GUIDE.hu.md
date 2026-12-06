@@ -14,7 +14,7 @@ A gombok, fülek és menük neve angolul maradt, ahogy az alkalmazásban is megj
 - **Alapja:** az eredeti nyílt forráskódú AnDCpp projekt (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Továbbfejlesztés: stevemorris528 (PuffingMad).
 - **Licenc:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Főoldal:** https://androiddc.ddns.net/
 - **Követelmény:** Android 4.1 vagy újabb. A felhasználók közötti titkosított átvitelhez Android 5 vagy újabb kell.
 
 ---

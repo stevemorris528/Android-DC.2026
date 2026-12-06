@@ -14,7 +14,7 @@
 - **Основано на:** оригинальном open-source проекте AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Дальнейшая разработка: stevemorris528 (PuffingMad).
 - **Лицензия:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Главная:** https://androiddc.ddns.net/
 - **Требуется:** Android 4.1 или новее. Для шифрованной передачи файлов между пользователями нужен Android 5 или новее.
 
 ---

@@ -15,7 +15,7 @@ Guide pour les utilisateurs, rédigé à partir du code source de l'appli, versi
 - **Basé sur :** le projet open source d'origine AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Développement ultérieur par stevemorris528 (PuffingMad).
 - **Licence :** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Accueil:** https://androiddc.ddns.net/
 - **Nécessite :** Android 4.1 ou plus récent. Les transferts chiffrés entre utilisateurs nécessitent Android 5 ou plus récent.
 
 ---

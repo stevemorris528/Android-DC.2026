@@ -14,7 +14,7 @@ Handbuch für Benutzer, erstellt aus dem Quellcode der App, Version **2.1.0** (i
 - **Basiert auf:** dem ursprünglichen Open-Source-Projekt AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Weiterentwicklung durch stevemorris528 (PuffingMad).
 - **Lizenz:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Startseite:** https://androiddc.ddns.net/
 - **Benötigt:** Android 4.1 oder neuer. Verschlüsselte Übertragungen zwischen Benutzern benötigen Android 5 oder neuer.
 
 ---

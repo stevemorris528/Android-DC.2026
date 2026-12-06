@@ -14,7 +14,7 @@ Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.
 - **Bazat pe:** proiectul open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Dezvoltare ulterioară de stevemorris528 (PuffingMad).
 - **Licență:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Acasă:** https://androiddc.ddns.net/
 - **Necesită:** Android 4.1 sau mai nou. Transferurile criptate între utilizatori necesită Android 5 sau mai nou.
 
 ---

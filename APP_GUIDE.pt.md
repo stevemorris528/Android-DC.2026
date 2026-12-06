@@ -14,7 +14,7 @@ Guia para utilizadores, escrito a partir do código-fonte da app, versão **2.1.
 - **Baseado em:** o projeto open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Desenvolvimento posterior por stevemorris528 (PuffingMad).
 - **Licença:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Início:** https://androiddc.ddns.net/
 - **Requer:** Android 4.1 ou mais recente. As transferências cifradas entre utilizadores requerem Android 5 ou mais recente.
 
 ---
