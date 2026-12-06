@@ -399,7 +399,7 @@ public class MessageHandler {
 			myuser.connection_speed = prefs.connection.trim().replace('$', ' ').replace('|', ' ');
 		}
 		if (myuser.connection_speed == null || myuser.connection_speed.equals("1")) {
-			myuser.connection_speed = "Cable";
+			myuser.connection_speed = "4G/5G/WiFi";
 		}
 		
 		// Speed ID: 1 for Active, 4 for Passive in some hubs
