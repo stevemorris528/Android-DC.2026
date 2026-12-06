@@ -394,6 +394,10 @@ public class MessageHandler {
 					+ (isActive ? "M:A" : "M:P") + ",H:" + hubs[0] + "/" + hubs[1] + "/" + hubs[2]
 					+ ",S:" + slots + ">";
 		}
+		if (prefs != null && prefs.connection != null && !prefs.connection.trim().isEmpty()) {
+			// Connection set in the hub's Edit Nick & Password dialog. '$' and '|' end fields / commands in NMDC.
+			myuser.connection_speed = prefs.connection.trim().replace('$', ' ').replace('|', ' ');
+		}
 		if (myuser.connection_speed == null || myuser.connection_speed.equals("1")) {
 			myuser.connection_speed = "Cable";
 		}

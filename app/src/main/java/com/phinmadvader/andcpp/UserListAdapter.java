@@ -58,10 +58,13 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 		String tag = user.tag != null ? user.tag.trim() : "";
 		// The user's comment ($MyINFO description / ADC DE), on its own line above the tag.
 		String comment = user.description != null ? user.description.trim() : "";
+		// The user's connection ($MyINFO connection field), shown after the tag.
+		String connection = user.connection_speed != null ? user.connection_speed.trim() : "";
+		String tagLine = tag + (tag.isEmpty() || connection.isEmpty() ? "" : " ") + connection;
 		support.setText("Share: "
 				+ String.format("%.4g %s", fs.fileSize, fs.unit)  + "  " + (user.email != null ? user.email : "")
 				+ (comment.isEmpty() ? "" : "\n" + comment)
-				+ (tag.isEmpty() ? "" : "\n" + tag));
+				+ (tagLine.isEmpty() ? "" : "\n" + tagLine));
 		image.setImageResource(userIcon(user));
 
 		View overflowMenu = convertView.findViewById(R.id.user_overflow_menu);

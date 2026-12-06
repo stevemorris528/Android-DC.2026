@@ -290,6 +290,7 @@ public class HubListFragment extends Fragment {
         addrInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         addrInput.setSingleLine(true);
         addrInput.setText(hubIp);
+        addFieldLabel(layout, "Hub address");
         layout.addView(addrInput);
 
         final android.widget.EditText nickInput = new android.widget.EditText(getActivity());
@@ -300,6 +301,7 @@ public class HubListFragment extends Fragment {
             savedNick = prefs.getString(Constants.SETTINGS_NICK_KEY, "");
         }
         nickInput.setText(savedNick);
+        addFieldLabel(layout, "Nick");
         layout.addView(nickInput);
 
         final android.widget.EditText passInput = new android.widget.EditText(getActivity());
@@ -307,13 +309,22 @@ public class HubListFragment extends Fragment {
         passInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
         String savedPass = getHubPref(prefs, "favorite_passwords_", hubIp);
         passInput.setText(savedPass);
+        addFieldLabel(layout, "Password");
         layout.addView(passInput);
 
         final android.widget.EditText descInput = new android.widget.EditText(getActivity());
         descInput.setHint("Description (shown next to your nick)");
         descInput.setSingleLine(true);
         descInput.setText(getHubPref(prefs, "favorite_descriptions_", hubIp));
+        addFieldLabel(layout, "Description");
         layout.addView(descInput);
+
+        final android.widget.EditText connInput = new android.widget.EditText(getActivity());
+        connInput.setHint("Connection (e.g. Cable, DSL, 100)");
+        connInput.setSingleLine(true);
+        connInput.setText(getHubPref(prefs, "favorite_connections_", hubIp));
+        addFieldLabel(layout, "Connection");
+        layout.addView(connInput);
 
         new AlertDialog.Builder(getActivity())
                 .setTitle("Edit Nick & Password for " + hubIp)
@@ -322,6 +333,7 @@ public class HubListFragment extends Fragment {
                     String nick = nickInput.getText().toString();
                     String pass = passInput.getText().toString();
                     String desc = descInput.getText().toString().trim();
+                    String conn = connInput.getText().toString().trim();
 
                     String newRaw = addrInput.getText().toString().trim();
                     if (!newRaw.equals(hubIp)) {
@@ -338,6 +350,7 @@ public class HubListFragment extends Fragment {
                         putHubPref(editor, "favorite_nicks_", newId, nick);
                         putHubPref(editor, "favorite_passwords_", newId, pass);
                         putHubPref(editor, "favorite_descriptions_", newId, desc);
+                        putHubPref(editor, "favorite_connections_", newId, conn);
                         editor.apply();
                         saveHub(mainActivity, newId);
                         HubAutoConnect.set(mainActivity, newId, wasAuto);
@@ -351,6 +364,7 @@ public class HubListFragment extends Fragment {
                     putHubPref(editor, "favorite_nicks_", hubIp, nick);
                     putHubPref(editor, "favorite_passwords_", hubIp, pass);
                     putHubPref(editor, "favorite_descriptions_", hubIp, desc);
+                    putHubPref(editor, "favorite_connections_", hubIp, conn);
                     editor.apply();
                     saveHub(mainActivity, hubIp); // details saved for a hub = keep the hub in the list
                     refresh();
@@ -365,12 +379,22 @@ public class HubListFragment extends Fragment {
                                 session.myuser.nick = nick;
                             }
                             mainActivity.mService.onDescriptionChanged(session, desc);
+                            mainActivity.mService.onConnectionChanged(session, conn);
                         }
                     }
                     Toast.makeText(getActivity(), "Saved details for " + hubIp, Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    /** A small label above a field in the Edit Nick & Password dialog, saying what the field is. */
+    private void addFieldLabel(android.widget.LinearLayout layout, String text) {
+        android.widget.TextView label = new android.widget.TextView(getActivity());
+        label.setText(text);
+        label.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12);
+        label.setPadding(0, 16, 0, 0);
+        layout.addView(label);
     }
 
     private void showPasswordDialog(final String hubIp) {

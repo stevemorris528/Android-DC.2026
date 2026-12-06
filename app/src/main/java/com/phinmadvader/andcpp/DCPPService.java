@@ -4094,6 +4094,23 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		}, "DescriptionUpdate").start();
 	}
 
+	/** New connection for a hub (edit dialog): stored on the session and, when connected, sent to the hub. */
+	public void onConnectionChanged(final HubSession s, String connection) {
+		if (s == null || s.prefs == null) return;
+		final String c = connection == null ? "" : connection.trim();
+		if (c.equals(s.prefs.connection == null ? "" : s.prefs.connection)) return;
+		s.prefs.connection = c; // used by every later $MyINFO
+		if (s.status != DCClientStatus.CONNECTED || s.hub == null) return;
+		new Thread(() -> { // network: never on the UI thread
+			try {
+				sendMyInfo(s);
+				Log.i("andcpp", "Connection now \"" + c + "\"; MyINFO re-sent to " + s.hubIp);
+			} catch (Exception e) {
+				Log.w("andcpp", "Could not re-send MyINFO to " + s.hubIp, e);
+			}
+		}, "ConnectionUpdate").start();
+	}
+
 	/**
 	 * User-requested reconnect (hub list "Reconnect"): drops the hub link and logs in again through the normal
 	 * reconnect path, so pending download requests are kept (build m) and parked downloads restart afterwards.
@@ -4372,6 +4389,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			session.myuser.share_size = sharedSize;
 			session.myuser.description = descriptionFor(session, prefs);
 			session.prefs.description = session.myuser.description;
+			session.prefs.connection = session.hubPref(prefs, "favorite_connections_");
 
 			connectToHub(hubKey, session);
 		} else {
@@ -4404,7 +4422,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					|| !twin.hubIp.equalsIgnoreCase(ip)) continue;
 			Log.i("andcpp", "Replacing " + twin.address().id() + " with " + target.id() + " (same hub; it allows our nick once)");
 			SharedPreferences.Editor ed = prefs.edit();
-			for (String prefix : new String[] {"favorite_nicks_", "favorite_passwords_", "favorite_descriptions_"}) {
+			for (String prefix : new String[] {"favorite_nicks_", "favorite_passwords_", "favorite_descriptions_", "favorite_connections_"}) {
 				String v = twin.hubPref(prefs, prefix);
 				if (!v.isEmpty() && prefs.getString(prefix + target.prefKey(), "").isEmpty()) {
 					for (String k : target.prefKeysToWrite()) ed.putString(prefix + k, v);
@@ -4737,6 +4755,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					}
 					session.prefs.description = descriptionFor(session, prefs);
 					if (session.myuser != null) session.myuser.description = session.prefs.description;
+					session.prefs.connection = session.hubPref(prefs, "favorite_connections_");
 					String savedNick = session.hubPref(prefs, "favorite_nicks_");
 					if (!savedNick.isEmpty()) {
 						session.prefs.nick = savedNick;
