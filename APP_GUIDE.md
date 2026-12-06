@@ -101,7 +101,7 @@ Fields:
 - **Nickname** — must not be empty and must not contain spaces.
 - **Hub Address (IP:Port)** — any form in [section 6](#6-hub-addresses-and-protocols).
 - **Description** (optional) — shown next to your nick. Used on every hub that has no description of its own
-  (set one per hub in Hubs → Edit Nick & Password).
+  (set one per hub in Hubs → Edit Hub Details).
 - **Active Mode (Requires Open Port)** checkbox — allows active mode; the app still auto-detects whether it can
   really be active and falls back to passive ([section 10](#10-active-and-passive-mode-vpn-and-pia)).
 - **Download Folder** — shows where files are saved (change it in Settings).
@@ -132,10 +132,10 @@ Each row shows:
 | Disconnect Hub | Connected / connecting | Leaves the hub; it stays in the list |
 | Delete Hub | Always | Disconnects and removes it from saved hubs |
 | Add to Favorite Hubs | Not saved yet | Saves the hub |
-| Edit Nick & Password | Always | Edit **address**, **nickname for this hub**, **hub password** (registered nicks) and **description** (shown next to your nick). Save also saves the hub. |
+| Edit Hub Details | Always | Edit **address**, **nickname for this hub**, **hub password** (registered nicks), **description** (shown next to your nick) and **connection** (your internet connection, e.g. Cable, DSL, 100; shown in the hub after your tag; if the hub is connected, a change is sent straight away). Each box has a label above it: Hub address, Nick, Password, Description, Connection. Save also saves the hub. |
 | Hub details | Always | Address, protocol, name, status, hub software, keyprints. **Copy** button. |
 
-If no nick is set for a hub (here or on Login), Connect opens Edit Nick & Password first.
+If no nick is set for a hub (here or on Login), Connect opens Edit Hub Details first.
 
 ### 3.4 Chat (hub main chat)
 - Shows the main chat of the hub you picked (with several hubs connected, it stays on the hub you chose).
@@ -144,7 +144,7 @@ If no nick is set for a hub (here or on Login), Connect opens Edit Nick & Passwo
   ([section 13](#13-verlihub-add-on-and-the-hub-admin-panel-operators)).
 
 ### 3.5 Users
-Header "Connected Users: N". Each row: nick (operators marked), share size, email, description (comment) and tag.
+Header "Connected Users: N". Each row: nick (operators marked), share size, email, description (comment) and tag, followed by their connection.
 
 **Tap or long-press a user** for the menu:
 1. **Get file list** — downloads and opens their file list (falls back to a saved copy if it fails).
@@ -827,7 +827,7 @@ Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
 **How do I save a hub / connect automatically at start?** Hubs tab → tap hub → Add to Favorite Hubs (or Edit Nick
 & Password → Save). Then tick its **Auto-connect** box.
 
-**How do I use a different nick or a password on one hub?** Hubs tab → tap hub → **Edit Nick & Password**.
+**How do I use a different nick or a password on one hub?** Hubs tab → tap hub → **Edit Hub Details**.
 
 **"Invalid Nickname"** — nick is empty or has a space.
 
@@ -835,7 +835,7 @@ Or ⋮ → Public Hub's → tap a hub → Connect to Hub.
 
 **Hub shows `⚠ REFUSED: …`** — the hub refused you (wrong password, nick taken, too few slots, share too small,
 banned, not allowed to search/download). Fix the cause (e.g. Settings → Upload slots, set the password in
-Edit Nick & Password) and Reconnect. The app does not retry endlessly on refusals.
+Edit Hub Details) and Reconnect. The app does not retry endlessly on refusals.
 
 **Keyprint changed / wrong keyprint** — see [section 7](#7-secure-hubs-and-keyprints).
 

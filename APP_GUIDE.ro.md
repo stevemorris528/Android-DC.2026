@@ -104,7 +104,7 @@ Câmpuri:
 - **Nickname** — nu poate fi gol și nu poate conține spații.
 - **Hub Address (IP:Port)** — orice formă din [secțiunea 6](#s6).
 - **Description** (opțional) — apare lângă nick-ul tău. Folosită pe fiecare hub care nu are o descriere proprie
-  (setează una pe hub în Hubs → Edit Nick & Password).
+  (setează una pe hub în Hubs → Edit Hub Details).
 - Caseta **Active Mode (Requires Open Port)** — permite modul activ; aplicația tot detectează singură dacă poate fi
   cu adevărat activă și trece pe pasiv dacă nu ([secțiunea 10](#s10)).
 - **Download Folder** — arată unde se salvează fișierele (se schimbă în Settings).
@@ -135,10 +135,10 @@ Fiecare rând arată:
 | Disconnect Hub | Conectat / se conectează | Părăsește hubul; rămâne în listă |
 | Delete Hub | Mereu | Deconectează și îl șterge din huburile salvate |
 | Add to Favorite Hubs | Încă nesalvat | Salvează hubul |
-| Edit Nick & Password | Mereu | Editezi **adresa**, **nickul pentru acest hub**, **parola hubului** (nickuri înregistrate) și **descrierea** (afișată lângă nickul tău). Save salvează și hubul. |
+| Edit Hub Details | Mereu | Editezi **adresa**, **nickul pentru acest hub**, **parola hubului** (nickuri înregistrate), **descrierea** (afișată lângă nickul tău) și **conexiunea** (conexiunea ta la internet, de ex. Cable, DSL, 100; afișată pe hub după tagul tău; dacă hubul e conectat, schimbarea se trimite imediat). Fiecare câmp are o etichetă deasupra: Hub address, Nick, Password, Description, Connection. Save salvează și hubul. |
 | Hub details | Mereu | Adresă, protocol, nume, stare, software-ul hubului, keyprint-uri. Buton **Copy**. |
 
-Dacă nu e setat niciun nick pentru un hub (aici sau în Login), Connect deschide mai întâi Edit Nick & Password.
+Dacă nu e setat niciun nick pentru un hub (aici sau în Login), Connect deschide mai întâi Edit Hub Details.
 
 ### 3.4 Chat (chatul principal al hubului)
 - Arată chatul principal al hubului ales (cu mai multe huburi conectate, rămâne pe hubul ales).
@@ -148,7 +148,7 @@ Dacă nu e setat niciun nick pentru un hub (aici sau în Login), Connect deschid
 
 ### 3.5 Users
 Antet "Connected Users: N". Fiecare rând: nick (operatorii sunt marcați), mărimea partajării, email, descriere
-(comentariu) și tag.
+(comentariu) și tag, urmat de conexiunea lui.
 
 **Apasă sau ține apăsat pe un utilizator** pentru meniu:
 1. **Get file list** — descarcă și deschide lista lui de fișiere (folosește o copie salvată dacă nu reușește).
@@ -583,7 +583,7 @@ Connect. Sau ⋮ → Public Hub's → apasă pe un hub → Connect to Hub.
 **Cum salvez un hub / mă conectez automat la pornire?** Fila Hubs → apasă pe hub → Add to Favorite Hubs (sau Edit
 Nick & Password → Save). Apoi bifează caseta lui **Auto-connect**.
 
-**Cum folosesc alt nick sau o parolă pe un hub?** Fila Hubs → apasă pe hub → **Edit Nick & Password**.
+**Cum folosesc alt nick sau o parolă pe un hub?** Fila Hubs → apasă pe hub → **Edit Hub Details**.
 
 **"Invalid Nickname"** — nickul e gol sau are un spațiu.
 
@@ -591,7 +591,7 @@ Nick & Password → Save). Apoi bifează caseta lui **Auto-connect**.
 
 **Hubul arată `⚠ REFUSED: …`** — hubul te-a refuzat (parolă greșită, nick ocupat, prea puține sloturi, partajare
 prea mică, ban, nu ai voie să cauți/descarci). Rezolvă cauza (de ex. Settings → Upload slots, setează parola în
-Edit Nick & Password) și apasă Reconnect. Aplicația nu reîncearcă la nesfârșit după un refuz.
+Edit Hub Details) și apasă Reconnect. Aplicația nu reîncearcă la nesfârșit după un refuz.
 
 **Keyprint schimbat / keyprint greșit** — vezi [secțiunea 7](#s7).
 

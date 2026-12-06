@@ -104,7 +104,7 @@ Pola:
 - **Nickname** — nie może być pusty i nie może zawierać spacji.
 - **Hub Address (IP:Port)** — dowolna forma z [sekcji 6](#s6).
 - **Description** (opcjonalnie) — widoczny obok twojego nicka. Używany na każdym hubie, który nie ma własnego opisu
-  (ustaw osobny dla huba w Hubs → Edit Nick & Password).
+  (ustaw osobny dla huba w Hubs → Edit Hub Details).
 - Pole **Active Mode (Requires Open Port)** — zezwala na tryb aktywny; aplikacja i tak sama sprawdza, czy naprawdę
   może być aktywna, i w razie potrzeby przechodzi na pasywny ([sekcja 10](#s10)).
 - **Download Folder** — pokazuje, gdzie zapisywane są pliki (zmiana w Settings).
@@ -135,10 +135,10 @@ Każdy wiersz pokazuje:
 | Disconnect Hub | Połączony / łączy się | Opuszcza hub; zostaje on na liście |
 | Delete Hub | Zawsze | Rozłącza i usuwa go z zapisanych hubów |
 | Add to Favorite Hubs | Jeszcze nie zapisany | Zapisuje hub |
-| Edit Nick & Password | Zawsze | Edycja **adresu**, **nicka dla tego huba**, **hasła huba** (zarejestrowane nicki) i **opisu** (widocznego obok twojego nicka). Save zapisuje też hub. |
+| Edit Hub Details | Zawsze | Edycja **adresu**, **nicka dla tego huba**, **hasła huba** (zarejestrowane nicki), **opisu** (widocznego obok twojego nicka) i **połączenia** (twoje łącze internetowe, np. Cable, DSL, 100; widoczne na hubie po twoim tagu; gdy hub jest połączony, zmiana jest wysyłana od razu). Każde pole ma etykietę nad sobą: Hub address, Nick, Password, Description, Connection. Save zapisuje też hub. |
 | Hub details | Zawsze | Adres, protokół, nazwa, stan, oprogramowanie huba, keyprinty. Przycisk **Copy**. |
 
-Jeśli dla huba nie ustawiono nicka (tu ani w Login), Connect najpierw otwiera Edit Nick & Password.
+Jeśli dla huba nie ustawiono nicka (tu ani w Login), Connect najpierw otwiera Edit Hub Details.
 
 ### 3.4 Chat (główny czat huba)
 - Pokazuje główny czat wybranego huba (przy kilku połączonych hubach zostaje na tym, który wybrałeś).
@@ -148,7 +148,7 @@ Jeśli dla huba nie ustawiono nicka (tu ani w Login), Connect najpierw otwiera E
 
 ### 3.5 Users
 Nagłówek "Connected Users: N". Każdy wiersz: nick (operatorzy oznaczeni), rozmiar udziału, e-mail, opis
-(komentarz) i tag.
+(komentarz) i tag, a po nim jego połączenie.
 
 **Stuknij lub przytrzymaj użytkownika**, aby otworzyć menu:
 1. **Get file list** — pobiera i otwiera jego listę plików (gdy się nie uda, używa zapisanej kopii).
@@ -572,9 +572,9 @@ użytkownik. Odpowiadaj, co potrafi aplikacja.
 Connect. Albo ⋮ → Public Hub's → stuknij hub → Connect to Hub.
 
 **Jak zapisać hub / łączyć się automatycznie przy starcie?** Karta Hubs → stuknij hub → Add to Favorite Hubs (albo
-Edit Nick & Password → Save). Potem zaznacz jego pole **Auto-connect**.
+Edit Hub Details → Save). Potem zaznacz jego pole **Auto-connect**.
 
-**Jak używać innego nicka lub hasła na jednym hubie?** Karta Hubs → stuknij hub → **Edit Nick & Password**.
+**Jak używać innego nicka lub hasła na jednym hubie?** Karta Hubs → stuknij hub → **Edit Hub Details**.
 
 **"Invalid Nickname"** — nick jest pusty lub zawiera spację.
 

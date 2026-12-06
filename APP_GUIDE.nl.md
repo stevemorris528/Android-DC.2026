@@ -104,7 +104,7 @@ Velden:
 - **Nickname** — mag niet leeg zijn en geen spaties bevatten.
 - **Hub Address (IP:Port)** — elke vorm uit [sectie 6](#s6).
 - **Description** (optioneel) — staat naast je nick. Gebruikt op elke hub zonder eigen beschrijving
-  (stel er een per hub in via Hubs → Edit Nick & Password).
+  (stel er een per hub in via Hubs → Edit Hub Details).
 - Vakje **Active Mode (Requires Open Port)** — staat de actieve modus toe; de app controleert toch zelf of hij echt
   actief kan zijn en valt anders terug op passief ([sectie 10](#s10)).
 - **Download Folder** — toont waar bestanden worden opgeslagen (wijzigen in Settings).
@@ -135,10 +135,10 @@ Elke regel toont:
 | Disconnect Hub | Verbonden / verbindend | Verlaat de hub; hij blijft in de lijst |
 | Delete Hub | Altijd | Verbreekt en verwijdert hem uit de opgeslagen hubs |
 | Add to Favorite Hubs | Nog niet opgeslagen | Slaat de hub op |
-| Edit Nick & Password | Altijd | **Adres**, **nick voor deze hub**, **hubwachtwoord** (geregistreerde nicks) en **beschrijving** (naast je nick getoond) bewerken. Save slaat ook de hub op. |
+| Edit Hub Details | Altijd | **Adres**, **nick voor deze hub**, **hubwachtwoord** (geregistreerde nicks), **beschrijving** (naast je nick getoond) en **verbinding** (je internetverbinding, bijv. Cable, DSL, 100; in de hub getoond na je tag; is de hub verbonden, dan wordt een wijziging meteen verstuurd) bewerken. Elk veld heeft een label erboven: Hub address, Nick, Password, Description, Connection. Save slaat ook de hub op. |
 | Hub details | Altijd | Adres, protocol, naam, status, hubsoftware, keyprints. Knop **Copy**. |
 
-Als er voor een hub geen nick is ingesteld (hier of in Login), opent Connect eerst Edit Nick & Password.
+Als er voor een hub geen nick is ingesteld (hier of in Login), opent Connect eerst Edit Hub Details.
 
 ### 3.4 Chat (hoofdchat van de hub)
 - Toont de hoofdchat van de gekozen hub (met meerdere verbonden hubs blijft hij op de gekozen hub).
@@ -148,7 +148,7 @@ Als er voor een hub geen nick is ingesteld (hier of in Login), opent Connect eer
 
 ### 3.5 Users
 Kop "Connected Users: N". Elke regel: nick (operators gemarkeerd), gedeelde grootte, e-mail, beschrijving
-(opmerking) en tag.
+(opmerking) en tag, gevolgd door zijn verbinding.
 
 **Tik op een gebruiker of houd hem ingedrukt** voor het menu:
 1. **Get file list** — downloadt en opent zijn bestandslijst (als dat mislukt, een opgeslagen kopie).
@@ -580,9 +580,9 @@ chat. Beantwoord wat de app kan.
 Connect. Of ⋮ → Public Hub's → tik op een hub → Connect to Hub.
 
 **Hoe sla ik een hub op / verbind ik automatisch bij het starten?** Tabblad Hubs → tik op de hub → Add to Favorite
-Hubs (of Edit Nick & Password → Save). Vink dan zijn vakje **Auto-connect** aan.
+Hubs (of Edit Hub Details → Save). Vink dan zijn vakje **Auto-connect** aan.
 
-**Hoe gebruik ik een andere nick of een wachtwoord op één hub?** Tabblad Hubs → tik op de hub → **Edit Nick & Password**.
+**Hoe gebruik ik een andere nick of een wachtwoord op één hub?** Tabblad Hubs → tik op de hub → **Edit Hub Details**.
 
 **"Invalid Nickname"** — de nick is leeg of bevat een spatie.
 
@@ -590,7 +590,7 @@ Hubs (of Edit Nick & Password → Save). Vink dan zijn vakje **Auto-connect** aa
 
 **Hub toont `⚠ REFUSED: …`** — de hub heeft je geweigerd (verkeerd wachtwoord, nick bezet, te weinig slots, te weinig
 gedeeld, verbannen, niet toegestaan te zoeken/downloaden). Los de oorzaak op (bijv. Settings → Upload slots,
-wachtwoord instellen in Edit Nick & Password) en doe Reconnect. De app blijft het na een weigering niet eindeloos
+wachtwoord instellen in Edit Hub Details) en doe Reconnect. De app blijft het na een weigering niet eindeloos
 proberen.
 
 **Keyprint gewijzigd / verkeerde keyprint** — zie [sectie 7](#s7).

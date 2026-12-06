@@ -106,7 +106,7 @@ Champs :
 - **Nickname** — ne doit pas être vide ni contenir d'espaces.
 - **Hub Address (IP:Port)** — toute forme de la [section 6](#s6).
 - **Description** (facultative) — affichée à côté de votre pseudo. Utilisée sur chaque hub qui n'a pas sa propre
-  description (une par hub dans Hubs → Edit Nick & Password).
+  description (une par hub dans Hubs → Edit Hub Details).
 - Case **Active Mode (Requires Open Port)** — autorise le mode actif ; l'appli vérifie quand même seule si elle peut
   vraiment être active et repasse sinon en passif ([section 10](#s10)).
 - **Download Folder** — indique où les fichiers sont enregistrés (à changer dans Settings).
@@ -137,10 +137,10 @@ Chaque ligne affiche :
 | Disconnect Hub | Connecté / en connexion | Quitte le hub ; il reste dans la liste |
 | Delete Hub | Toujours | Déconnecte et le retire des hubs enregistrés |
 | Add to Favorite Hubs | Pas encore enregistré | Enregistre le hub |
-| Edit Nick & Password | Toujours | Modifier l'**adresse**, le **pseudo pour ce hub**, le **mot de passe du hub** (pseudos enregistrés) et la **description** (affichée à côté de votre pseudo). Save enregistre aussi le hub. |
+| Edit Hub Details | Toujours | Modifier l'**adresse**, le **pseudo pour ce hub**, le **mot de passe du hub** (pseudos enregistrés), la **description** (affichée à côté de votre pseudo) et la **connexion** (votre connexion internet, p. ex. Cable, DSL, 100 ; affichée dans le hub après votre tag ; si le hub est connecté, un changement est envoyé aussitôt). Chaque champ a une étiquette au-dessus : Hub address, Nick, Password, Description, Connection. Save enregistre aussi le hub. |
 | Hub details | Toujours | Adresse, protocole, nom, état, logiciel du hub, keyprints. Bouton **Copy**. |
 
-Si aucun pseudo n'est défini pour un hub (ici ou dans Login), Connect ouvre d'abord Edit Nick & Password.
+Si aucun pseudo n'est défini pour un hub (ici ou dans Login), Connect ouvre d'abord Edit Hub Details.
 
 ### 3.4 Chat (chat principal du hub)
 - Affiche le chat principal du hub choisi (avec plusieurs hubs connectés, il reste sur celui que vous avez choisi).
@@ -151,7 +151,7 @@ Si aucun pseudo n'est défini pour un hub (ici ou dans Login), Connect ouvre d'a
 
 ### 3.5 Users
 En-tête "Connected Users: N". Chaque ligne : pseudo (opérateurs marqués), taille du partage, e-mail, description
-(commentaire) et tag.
+(commentaire) et tag, suivi de sa connexion.
 
 **Appuyez ou appuyez longuement sur un utilisateur** pour le menu :
 1. **Get file list** — télécharge et ouvre sa liste de fichiers (en cas d'échec, une copie enregistrée).
@@ -595,10 +595,10 @@ discute l'utilisateur. Répondez sur ce que l'appli sait faire.
 enregistré → Connect. Ou ⋮ → Public Hub's → appuyez sur un hub → Connect to Hub.
 
 **Comment enregistrer un hub / me connecter automatiquement au démarrage ?** Onglet Hubs → appuyez sur le hub → Add
-to Favorite Hubs (ou Edit Nick & Password → Save). Puis cochez sa case **Auto-connect**.
+to Favorite Hubs (ou Edit Hub Details → Save). Puis cochez sa case **Auto-connect**.
 
 **Comment utiliser un autre pseudo ou un mot de passe sur un hub ?** Onglet Hubs → appuyez sur le hub →
-**Edit Nick & Password**.
+**Edit Hub Details**.
 
 **"Invalid Nickname"** — le pseudo est vide ou contient un espace.
 
@@ -606,7 +606,7 @@ to Favorite Hubs (ou Edit Nick & Password → Save). Puis cochez sa case **Auto-
 
 **Le hub affiche `⚠ REFUSED: …`** — le hub vous a refusé (mauvais mot de passe, pseudo pris, trop peu de slots,
 partage trop petit, banni, pas le droit de chercher/télécharger). Corrigez la cause (par ex. Settings → Upload
-slots, définissez le mot de passe dans Edit Nick & Password) puis Reconnect. L'appli ne réessaie pas sans fin après
+slots, définissez le mot de passe dans Edit Hub Details) puis Reconnect. L'appli ne réessaie pas sans fin après
 un refus.
 
 **Keyprint changé / mauvais keyprint** — voir [section 7](#s7).

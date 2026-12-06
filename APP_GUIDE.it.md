@@ -104,7 +104,7 @@ Campi:
 - **Nickname** — non può essere vuoto né contenere spazi.
 - **Hub Address (IP:Port)** — qualsiasi forma della [sezione 6](#s6).
 - **Description** (facoltativa) — mostrata accanto al tuo nick. Usata su ogni hub senza una descrizione propria
-  (impostane una per hub in Hubs → Edit Nick & Password).
+  (impostane una per hub in Hubs → Edit Hub Details).
 - Casella **Active Mode (Requires Open Port)** — consente la modalità attiva; l'app verifica comunque da sola se può
   essere davvero attiva e altrimenti passa a passiva ([sezione 10](#s10)).
 - **Download Folder** — mostra dove vengono salvati i file (si cambia in Settings).
@@ -135,10 +135,10 @@ Ogni riga mostra:
 | Disconnect Hub | Connesso / in connessione | Lascia l'hub; resta nell'elenco |
 | Delete Hub | Sempre | Disconnette e lo rimuove dagli hub salvati |
 | Add to Favorite Hubs | Non ancora salvato | Salva l'hub |
-| Edit Nick & Password | Sempre | Modifica **indirizzo**, **nick per questo hub**, **password dell'hub** (nick registrati) e **descrizione** (mostrata accanto al tuo nick). Save salva anche l'hub. |
+| Edit Hub Details | Sempre | Modifica **indirizzo**, **nick per questo hub**, **password dell'hub** (nick registrati), **descrizione** (mostrata accanto al tuo nick) e **connessione** (la tua connessione internet, ad es. Cable, DSL, 100; mostrata nell'hub dopo il tuo tag; se l'hub è connesso, la modifica viene inviata subito). Ogni campo ha un'etichetta sopra: Hub address, Nick, Password, Description, Connection. Save salva anche l'hub. |
 | Hub details | Sempre | Indirizzo, protocollo, nome, stato, software dell'hub, keyprint. Pulsante **Copy**. |
 
-Se per un hub non è impostato alcun nick (qui o nel Login), Connect apre prima Edit Nick & Password.
+Se per un hub non è impostato alcun nick (qui o nel Login), Connect apre prima Edit Hub Details.
 
 ### 3.4 Chat (chat principale dell'hub)
 - Mostra la chat principale dell'hub scelto (con più hub connessi resta sull'hub scelto).
@@ -148,7 +148,7 @@ Se per un hub non è impostato alcun nick (qui o nel Login), Connect apre prima 
 
 ### 3.5 Users
 Intestazione "Connected Users: N". Ogni riga: nick (operatori evidenziati), dimensione della condivisione, email,
-descrizione (commento) e tag.
+descrizione (commento) e tag, seguito dalla sua connessione.
 
 **Tocca o tieni premuto un utente** per il menu:
 1. **Get file list** — scarica e apre la sua lista di file (se non riesce usa una copia salvata).
@@ -576,9 +576,9 @@ chattando. Rispondi su cosa può fare l'app.
 Connect. Oppure ⋮ → Public Hub's → tocca un hub → Connect to Hub.
 
 **Come salvo un hub / mi connetto automaticamente all'avvio?** Scheda Hubs → tocca l'hub → Add to Favorite Hubs
-(oppure Edit Nick & Password → Save). Poi spunta la sua casella **Auto-connect**.
+(oppure Edit Hub Details → Save). Poi spunta la sua casella **Auto-connect**.
 
-**Come uso un nick diverso o una password su un hub?** Scheda Hubs → tocca l'hub → **Edit Nick & Password**.
+**Come uso un nick diverso o una password su un hub?** Scheda Hubs → tocca l'hub → **Edit Hub Details**.
 
 **"Invalid Nickname"** — il nick è vuoto o contiene uno spazio.
 
@@ -586,7 +586,7 @@ Connect. Oppure ⋮ → Public Hub's → tocca un hub → Connect to Hub.
 
 **L'hub mostra `⚠ REFUSED: …`** — l'hub ti ha rifiutato (password sbagliata, nick occupato, troppo pochi slot,
 condivisione troppo piccola, ban, non autorizzato a cercare/scaricare). Risolvi la causa (es. Settings → Upload
-slots, imposta la password in Edit Nick & Password) e fai Reconnect. L'app non riprova all'infinito dopo un rifiuto.
+slots, imposta la password in Edit Hub Details) e fai Reconnect. L'app non riprova all'infinito dopo un rifiuto.
 
 **Keyprint cambiato / keyprint sbagliato** — vedi [sezione 7](#s7).
 
