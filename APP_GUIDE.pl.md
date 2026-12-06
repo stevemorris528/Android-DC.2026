@@ -584,8 +584,7 @@ Edit Hub Details → Save). Potem zaznacz jego pole **Auto-connect**.
 **"Invalid Address"** — sprawdź format; `adc://` i `adcs://` wymagają portu.
 
 **Hub pokazuje `⚠ REFUSED: …`** — hub cię odrzucił (złe hasło, zajęty nick, za mało slotów, za mały udział, ban,
-brak zgody na wyszukiwanie/pobieranie). Usuń przyczynę (np. Settings → Upload slots, ustaw hasło w Edit Nick &
-Password) i stuknij Reconnect. Aplikacja nie ponawia w nieskończoność po odmowie.
+brak zgody na wyszukiwanie/pobieranie). Usuń przyczynę (np. Settings → Upload slots, ustaw hasło w Edit Hub Details) i stuknij Reconnect. Aplikacja nie ponawia w nieskończoność po odmowie.
 
 **Keyprint zmieniony / zły keyprint** — zob. [sekcja 7](#s7).
 

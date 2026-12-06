@@ -583,8 +583,7 @@ care discută utilizatorul. Răspunde ce poate face aplicația.
 **Cum mă conectez la un hub?** Fila Login → nick + adresă → Connect. Sau fila Hubs → apasă pe un hub salvat →
 Connect. Sau ⋮ → Public Hub's → apasă pe un hub → Connect to Hub.
 
-**Cum salvez un hub / mă conectez automat la pornire?** Fila Hubs → apasă pe hub → Add to Favorite Hubs (sau Edit
-Nick & Password → Save). Apoi bifează caseta lui **Auto-connect**.
+**Cum salvez un hub / mă conectez automat la pornire?** Fila Hubs → apasă pe hub → Add to Favorite Hubs (sau Edit Hub Details → Save). Apoi bifează caseta lui **Auto-connect**.
 
 **Cum folosesc alt nick sau o parolă pe un hub?** Fila Hubs → apasă pe hub → **Edit Hub Details**.
 
