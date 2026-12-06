@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Same colour and transparency as the open (selected) tab -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/button_corner_radius" />
-            <solid android:color="@color/btn_green_pressed" />
+            <solid android:color="@color/brand_tab_pressed" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/brand_accent" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/button_corner_radius" />
-            <solid android:color="@color/btn_green_normal" />
+            <solid android:color="?attr/appColorAccentPressed" />
+            <stroke
+                android:width="2dp"
+                android:color="?attr/appColorAccent" />
         </shape>
     </item>
 </selector>
