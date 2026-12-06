@@ -170,7 +170,7 @@ public class HubListFragment extends Fragment {
         if (!isFav) {
             optionsList.add("Add to Favorite Hubs");
         }
-        optionsList.add("Edit Nick & Password");
+        optionsList.add("Edit Hub Details");
         optionsList.add("Hub details");
         if (entry.session != null && entry.session.keyprintProblem != null) {
             optionsList.add(0, "Keyprint warning…");
@@ -226,7 +226,7 @@ public class HubListFragment extends Fragment {
                         case "Save Password":
                             showPasswordDialog(entry.hubIp);
                             break;
-                        case "Edit Nick & Password":
+                        case "Edit Hub Details":
                             showEditNickPasswordDialog(entry.hubIp);
                             break;
                         case "Hub details":
@@ -327,7 +327,7 @@ public class HubListFragment extends Fragment {
         layout.addView(connInput);
 
         new AlertDialog.Builder(getActivity())
-                .setTitle("Edit Nick & Password for " + hubIp)
+                .setTitle("Edit Hub Details for " + hubIp)
                 .setView(layout)
                 .setPositiveButton("Save", (dialog, which) -> {
                     String nick = nickInput.getText().toString();
@@ -632,7 +632,7 @@ public class HubListFragment extends Fragment {
             // Prefer the nick saved for this hub ("Edit Nick & Password"), else the Login tab nick.
             String nick = mainActivity.resolveNickForHub(addr);
             if (nick.isEmpty()) {
-                Toast.makeText(mainActivity, "Set a nick for this hub (Edit Nick & Password) or on the Login tab", Toast.LENGTH_LONG).show();
+                Toast.makeText(mainActivity, "Set a nick for this hub (Edit Hub Details) or on the Login tab", Toast.LENGTH_LONG).show();
                 showEditNickPasswordDialog(hubIp);
                 return;
             }

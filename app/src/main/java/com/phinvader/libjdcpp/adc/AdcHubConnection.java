@@ -333,7 +333,7 @@ public final class AdcHubConnection implements HubConnection {
     private void answerPassword(String data) {
         String pw = password;
         if (pw == null || pw.isEmpty()) {
-            failLogin("This nick is registered on the hub: set its password with Edit Nick & Password");
+            failLogin("This nick is registered on the hub: set its password with Edit Hub Details");
             return;
         }
         send(AdcCommand.of('H', "PAS").param(passwordHash(pw, data)).build());
