@@ -836,7 +836,13 @@ public class MainActivity extends FragmentActivity implements
 		boolean darkNow = ThemeUtils.isDarkMode(this);
 		String accentNow = ThemeUtils.getColorAccent(this);
 		if (darkNow != currentIsDark || !accentNow.equals(currentAccent)) {
-			recreate();
+			// Start the screen afresh (like opening the app), not recreate(): recreate() brings back the old
+			// pages' saved state, so the Hubs tab stayed empty until a hub was connected from Login.
+			Intent restart = new Intent(this, MainActivity.class);
+			restart.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+			startActivity(restart);
+			finish();
+			overridePendingTransition(0, 0);
 			return;
 		}
 		UpdateChecker.setForeground(this);
