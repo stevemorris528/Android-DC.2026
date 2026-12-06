@@ -3,6 +3,8 @@
 Limbi: [English](APP_GUIDE.md) · **Română** · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
 [Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
 
+**Instalarea aplicației:** vezi [12.1 Instalarea APK-ului](#apk) (cum treci de Google Play Protect).
+
 Numele butoanelor, filelor și meniurilor sunt lăsate în engleză, așa cum apar în aplicație.
 
 Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.0** (afișată în About ca `2.1.0.<build>`).
@@ -397,6 +399,7 @@ Conectarea aceluiași hub prin celălalt protocol (simplu vs securizat) înlocui
   (dialog în aplicație sau notificare). După instalare, aplicația repornește singură. Verificare manuală:
   Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 Instalarea APK-ului (Android blochează aplicațiile din afara Google Play)
 
 Android-DC++ nu este pe Google Play, așa că Android afișează avertismente la instalare. Este normal pentru orice

@@ -3,6 +3,8 @@
 Lingue: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
 **Italiano** · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
 
+**Installare l'app:** vedi [12.1 Installare l'APK](#apk) (come superare Google Play Protect).
+
 I nomi di pulsanti, schede e menu restano in inglese, come appaiono nell'app.
 
 Guida per gli utenti, scritta dal codice sorgente dell'app, versione **2.1.0** (mostrata in About come `2.1.0.<build>`).
@@ -394,6 +396,7 @@ Connettere lo stesso hub con l'altro protocollo (normale o sicuro) sostituisce l
   `stevemorris528/Android-DC.2026` per un APK più recente. Se lo trova, ti chiede di installarlo (finestra nell'app o
   notifica). Dopo l'installazione l'app si riavvia da sola. Controllo manuale: Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 Installare l'APK (Android blocca le app fuori da Google Play)
 
 Android-DC++ non è su Google Play, quindi Android mostra degli avvisi durante l'installazione. È normale per

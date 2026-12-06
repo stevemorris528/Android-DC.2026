@@ -3,6 +3,8 @@
 Языки: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · **Русский** · [Deutsch](APP_GUIDE.de.md) ·
 [Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
 
+**Установка приложения:** см. [12.1 Установка APK](#apk) (как пройти Google Play Protect).
+
 Названия кнопок, вкладок и меню оставлены на английском, как в самом приложении.
 
 Руководство для пользователей, написанное по исходному коду приложения, версия **2.1.0** (в About видна как `2.1.0.<build>`).
@@ -388,6 +390,7 @@ Connect. Ошибки: "Invalid Nickname", "Invalid Address", "Please connect to
   `stevemorris528/Android-DC.2026` на наличие нового APK. Если найдено, спрашивает об установке (окно в приложении
   или уведомление). После установки приложение само перезапускается. Вручную: Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 Установка APK (Android блокирует приложения не из Google Play)
 
 Android-DC++ нет в Google Play, поэтому Android показывает предупреждения при установке. Это нормально для любого

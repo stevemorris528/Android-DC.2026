@@ -3,6 +3,8 @@
 Sprachen: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · **Deutsch** ·
 [Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
 
+**App installieren:** siehe [12.1 APK installieren](#apk) (an Google Play Protect vorbei).
+
 Namen von Schaltflächen, Tabs und Menüs bleiben auf Englisch, so wie sie in der App erscheinen.
 
 Handbuch für Benutzer, erstellt aus dem Quellcode der App, Version **2.1.0** (in About als `2.1.0.<build>` angezeigt).
@@ -402,6 +404,7 @@ Den gleichen Hub über das andere Protokoll (normal vs. sicher) zu verbinden, er
   willst (Dialog in der App oder Benachrichtigung). Nach der Installation startet die App sich selbst neu. Manuell:
   Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 APK installieren (Android blockiert Apps außerhalb von Google Play)
 
 Android-DC++ ist nicht bei Google Play, deshalb zeigt Android beim Installieren Warnungen. Das ist bei jeder App

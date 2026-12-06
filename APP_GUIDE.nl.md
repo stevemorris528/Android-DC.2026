@@ -3,6 +3,8 @@
 Talen: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
 [Italiano](APP_GUIDE.it.md) · [Español](APP_GUIDE.es.md) · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · **Nederlands**
 
+**De app installeren:** zie [12.1 De APK installeren](#apk) (voorbij Google Play Protect).
+
 Namen van knoppen, tabbladen en menu's staan in het Engels, zoals ze in de app verschijnen.
 
 Handleiding voor gebruikers, geschreven op basis van de broncode van de app, versie **2.1.0** (in About te zien als `2.1.0.<build>`).
@@ -399,6 +401,7 @@ Dezelfde hub via het andere protocol verbinden (gewoon of beveiligd) vervangt de
   `stevemorris528/Android-DC.2026` op een nieuwere APK. Als die er is, word je gevraagd hem te installeren (venster in
   de app of melding). Na het installeren start de app zichzelf opnieuw. Handmatig: Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 De APK installeren (Android blokkeert apps van buiten Google Play)
 
 Android-DC++ staat niet in Google Play, dus Android toont waarschuwingen bij het installeren. Dat is normaal voor

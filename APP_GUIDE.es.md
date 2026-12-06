@@ -3,6 +3,8 @@
 Idiomas: [English](APP_GUIDE.md) · [Română](APP_GUIDE.ro.md) · [Polski](APP_GUIDE.pl.md) · [Русский](APP_GUIDE.ru.md) · [Deutsch](APP_GUIDE.de.md) ·
 [Italiano](APP_GUIDE.it.md) · **Español** · [Français](APP_GUIDE.fr.md) · [Português](APP_GUIDE.pt.md) · [Nederlands](APP_GUIDE.nl.md)
 
+**Instalar la app:** ver [12.1 Instalar el APK](#apk) (cómo pasar Google Play Protect).
+
 Los nombres de botones, pestañas y menús se dejan en inglés, tal como aparecen en la app.
 
 Guía para usuarios, escrita a partir del código fuente de la app, versión **2.1.0** (se muestra en About como `2.1.0.<build>`).
@@ -394,6 +396,7 @@ Conectar el mismo hub con el otro protocolo (normal o seguro) sustituye la conex
   (ventana en la app o notificación). Tras instalar, la app se reinicia sola. Comprobación manual:
   Settings → **Check for updates**.
 
+<a id="apk"></a>
 ### 12.1 Instalar el APK (Android bloquea las apps de fuera de Google Play)
 
 Android-DC++ no está en Google Play, así que Android muestra avisos al instalarla. Es normal en cualquier app
