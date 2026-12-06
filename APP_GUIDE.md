@@ -13,7 +13,7 @@ Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>
 - **Based on:** the original open-source AnDCpp project (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Further development by stevemorris528 (PuffingMad).
 - **Licence:** GNU GPL v3.0.
-- **Download (APK and source):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Needs:** Android 4.1 or newer. Encrypted transfers between users need Android 5 or newer.
 
 ---
@@ -383,7 +383,7 @@ Android-DC++ isn't on Google Play, so Android shows warnings when you install it
 installed from outside Play. Follow these steps on your **phone**.
 
 **1. Download the APK**
-- Open **https://tinyurl.com/489d5c2v** in your phone's browser (e.g. Chrome).
+- Open **https://androiddc.ddns.net/** in your phone's browser (e.g. Chrome).
 - Download the latest `.apk` file.
 - If Chrome says **"File might be harmful"**, tap **Download anyway**.
 
@@ -532,7 +532,7 @@ bot isn't online or its script doesn't support control commands.
 
 **How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
 
-**Is there an APK download link in the app? Where can I download the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK. Download link: https://tinyurl.com/489d5c2v
+**Is there an APK download link in the app? Where can I download the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK. Download link: https://androiddc.ddns.net/
 
 **Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
 
@@ -586,7 +586,7 @@ completed download in Transfers to open it.
 `Download/Android-DC++/.settings_backup` if it exists.
 
 **How do I update?** Automatic (asks you), or Settings → Check for updates. Latest APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Where do I find my CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

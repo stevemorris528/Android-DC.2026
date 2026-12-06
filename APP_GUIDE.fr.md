@@ -15,7 +15,7 @@ Guide pour les utilisateurs, rédigé à partir du code source de l'appli, versi
 - **Basé sur :** le projet open source d'origine AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Développement ultérieur par stevemorris528 (PuffingMad).
 - **Licence :** GNU GPL v3.0.
-- **Téléchargement (APK et source) :** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Nécessite :** Android 4.1 ou plus récent. Les transferts chiffrés entre utilisateurs nécessitent Android 5 ou plus récent.
 
 ---
@@ -418,7 +418,7 @@ Android-DC++ n'est pas sur Google Play, donc Android affiche des avertissements 
 pour toute appli installée hors de Play. Suivez ces étapes sur le **téléphone**.
 
 **1. Télécharger l'APK**
-- Ouvrez **https://tinyurl.com/489d5c2v** dans le navigateur du téléphone (par ex. Chrome).
+- Ouvrez **https://androiddc.ddns.net/** dans le navigateur du téléphone (par ex. Chrome).
 - Téléchargez le fichier `.apk` le plus récent.
 - Si Chrome indique **« Ce fichier peut être dangereux »**, appuyez sur **Télécharger quand même**.
 
@@ -579,7 +579,7 @@ que le bot n'est pas en ligne ou que son script ne prend pas en charge les comma
 **Combien de slots a l'appli ? Quel est le maximum ?** Android-DC++ a 5 slots d'envoi et 5 slots de téléchargement.
 
 **Y a-t-il un lien de téléchargement de l'APK dans l'appli ? Où télécharger l'appli ?** Oui. ⋮ → About → la flèche
-verte ⬇ télécharge le dernier APK. Lien de téléchargement : https://tinyurl.com/489d5c2v
+verte ⬇ télécharge le dernier APK. Lien de téléchargement : https://androiddc.ddns.net/
 
 **L'appli a-t-elle un verrou Wi-Fi ? (Wi-Fi only)** Oui. Dans cette appli, « verrou Wi-Fi » et « WiFi Only » veulent
 dire la même chose : ⋮ → cochez **WiFi Only** pour limiter téléchargements et envois au Wi-Fi/Ethernet. En données
@@ -644,7 +644,7 @@ connectés. Utilisez ⋮ → Shutdown App ou le bouton **Stop DC++** de la notif
 `Download/Android-DC++/.settings_backup` s'il existe.
 
 **Comment mettre à jour ?** Automatiquement (l'appli demande) ou Settings → Check for updates. Dernier APK :
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Où trouver mon CID / keyprint ?** ⋮ → About → Copy CID & keyprint.
 

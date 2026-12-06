@@ -14,7 +14,7 @@ Guia para utilizadores, escrito a partir do código-fonte da app, versão **2.1.
 - **Baseado em:** o projeto open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Desenvolvimento posterior por stevemorris528 (PuffingMad).
 - **Licença:** GNU GPL v3.0.
-- **Download (APK e código-fonte):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Requer:** Android 4.1 ou mais recente. As transferências cifradas entre utilizadores requerem Android 5 ou mais recente.
 
 ---
@@ -404,7 +404,7 @@ O Android-DC++ não está no Google Play, por isso o Android mostra avisos na in
 instalada fora do Play. Siga estes passos no **telemóvel/celular**.
 
 **1. Baixe o APK**
-- Abra **https://tinyurl.com/489d5c2v** no navegador do telemóvel/celular (ex.: Chrome).
+- Abra **https://androiddc.ddns.net/** no navegador do telemóvel/celular (ex.: Chrome).
 - Baixe o ficheiro/arquivo `.apk` mais recente.
 - Se o Chrome disser **"O arquivo pode ser perigoso"**, toque em **Fazer o download mesmo assim**.
 
@@ -562,7 +562,7 @@ bot não está online ou que o script dele não suporta os comandos de controlo.
 **Quantos slots tem a app? Qual é o máximo?** O Android-DC++ tem 5 slots de upload e 5 slots de download.
 
 **Há um link de download do APK na app? Onde posso descarregar a app?** Sim. ⋮ → About → a seta verde ⬇ descarrega
-o APK mais recente. Link de download: https://tinyurl.com/489d5c2v
+o APK mais recente. Link de download: https://androiddc.ddns.net/
 
 **A app tem bloqueio Wi-Fi? (Wi-Fi only)** Sim. Nesta app "bloqueio Wi-Fi" e "WiFi Only" são a mesma coisa:
 ⋮ → marque **WiFi Only** para limitar downloads e uploads a Wi-Fi/Ethernet. Com dados móveis ficam à espera.
@@ -624,7 +624,7 @@ folder. Toque num download terminado em Transfers para o abrir.
 `Download/Android-DC++/.settings_backup`, se existir.
 
 **Como atualizo?** Automaticamente (a app pergunta) ou Settings → Check for updates. APK mais recente:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Onde encontro o meu CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

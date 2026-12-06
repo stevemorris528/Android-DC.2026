@@ -14,7 +14,7 @@ Handbuch für Benutzer, erstellt aus dem Quellcode der App, Version **2.1.0** (i
 - **Basiert auf:** dem ursprünglichen Open-Source-Projekt AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Weiterentwicklung durch stevemorris528 (PuffingMad).
 - **Lizenz:** GNU GPL v3.0.
-- **Download (APK und Quellcode):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Benötigt:** Android 4.1 oder neuer. Verschlüsselte Übertragungen zwischen Benutzern benötigen Android 5 oder neuer.
 
 ---
@@ -411,7 +411,7 @@ Android-DC++ ist nicht bei Google Play, deshalb zeigt Android beim Installieren 
 außerhalb von Play normal. Führe diese Schritte auf dem **Handy** aus.
 
 **1. APK herunterladen**
-- Öffne **https://tinyurl.com/489d5c2v** im Browser des Handys (z. B. Chrome).
+- Öffne **https://androiddc.ddns.net/** im Browser des Handys (z. B. Chrome).
 - Lade die neueste `.apk`-Datei herunter.
 - Wenn Chrome **„Datei könnte schädlich sein“** meldet, tippe auf **Trotzdem herunterladen**.
 
@@ -572,7 +572,7 @@ der Bot nicht online ist oder sein Skript die Steuerbefehle nicht unterstützt.
 **Wie viele Slots hat die App? Was ist das Maximum?** Android-DC++ hat 5 Upload-Slots und 5 Download-Slots.
 
 **Gibt es in der App einen APK-Downloadlink? Wo kann ich die App herunterladen?** Ja. ⋮ → About → grüner ⬇-Pfeil
-lädt die neueste APK herunter. Downloadlink: https://tinyurl.com/489d5c2v
+lädt die neueste APK herunter. Downloadlink: https://androiddc.ddns.net/
 
 **Hat die App eine WLAN-Sperre? (Wi-Fi only)** Ja. In dieser App bedeuten „WLAN-Sperre“ und „WiFi Only“ dasselbe:
 ⋮ → **WiFi Only** anhaken, um Downloads und Uploads auf WLAN/Ethernet zu beschränken. Bei mobilen Daten warten sie.
@@ -636,7 +636,7 @@ Block <nick>.
 `Download/Android-DC++/.settings_backup` wieder her, falls vorhanden.
 
 **Wie aktualisiere ich?** Automatisch (die App fragt) oder Settings → Check for updates. Neueste APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Wo finde ich meine CID / meinen Keyprint?** ⋮ → About → Copy CID & keyprint.
 

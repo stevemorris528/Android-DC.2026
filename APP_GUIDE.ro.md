@@ -14,7 +14,7 @@ Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.
 - **Bazat pe:** proiectul open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Dezvoltare ulterioară de stevemorris528 (PuffingMad).
 - **Licență:** GNU GPL v3.0.
-- **Descărcare (APK și sursă):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Necesită:** Android 4.1 sau mai nou. Transferurile criptate între utilizatori necesită Android 5 sau mai nou.
 
 ---
@@ -406,7 +406,7 @@ Android-DC++ nu este pe Google Play, așa că Android afișează avertismente la
 aplicație instalată din afara Play. Urmează pașii pe **telefon**.
 
 **1. Descarcă APK-ul**
-- Deschide **https://tinyurl.com/489d5c2v** în browserul telefonului (de ex. Chrome).
+- Deschide **https://androiddc.ddns.net/** în browserul telefonului (de ex. Chrome).
 - Descarcă cel mai nou fișier `.apk`.
 - Dacă Chrome spune **„Fișierul poate fi dăunător”**, apasă **Descarcă oricum**.
 
@@ -565,7 +565,7 @@ botul nu e online sau scriptul lui nu suportă comenzile de control.
 **Câte sloturi are aplicația? Care e maximul?** Android-DC++ are 5 sloturi de încărcare și 5 sloturi de descărcare.
 
 **Există în aplicație un link de descărcare a APK-ului? De unde pot descărca aplicația?** Da. ⋮ → About → săgeata
-verde ⬇ descarcă cel mai nou APK. Link de descărcare: https://tinyurl.com/489d5c2v
+verde ⬇ descarcă cel mai nou APK. Link de descărcare: https://androiddc.ddns.net/
 
 **Are aplicația blocare Wi-Fi? (Wi-Fi only)** Da. În această aplicație „blocare Wi-Fi” și „WiFi Only” înseamnă
 același lucru: ⋮ → bifează **WiFi Only** ca să blochezi descărcările și încărcările pe Wi-Fi/Ethernet. Pe date
@@ -627,7 +627,7 @@ Apasă pe o descărcare terminată în Transfers ca s-o deschizi.
 `Download/Android-DC++/.settings_backup` dacă există.
 
 **Cum actualizez?** Automat (te întreabă) sau Settings → Check for updates. Cel mai nou APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Unde găsesc CID-ul / keyprint-ul meu?** ⋮ → About → Copy CID & keyprint.
 

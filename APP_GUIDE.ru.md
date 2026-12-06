@@ -14,7 +14,7 @@
 - **Основано на:** оригинальном open-source проекте AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Дальнейшая разработка: stevemorris528 (PuffingMad).
 - **Лицензия:** GNU GPL v3.0.
-- **Скачать (APK и исходники):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Требуется:** Android 4.1 или новее. Для шифрованной передачи файлов между пользователями нужен Android 5 или новее.
 
 ---
@@ -397,7 +397,7 @@ Android-DC++ нет в Google Play, поэтому Android показывает 
 приложения не из Play. Выполните шаги на **телефоне**.
 
 **1. Скачайте APK**
-- Откройте **https://tinyurl.com/489d5c2v** в браузере телефона (например, Chrome).
+- Откройте **https://androiddc.ddns.net/** в браузере телефона (например, Chrome).
 - Скачайте последний файл `.apk`.
 - Если Chrome пишет **«Файл может быть опасен»**, нажмите **Всё равно скачать**.
 
@@ -555,7 +555,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 **Сколько слотов у приложения? Какой максимум?** У Android-DC++ 5 слотов раздачи и 5 слотов загрузки.
 
 **Есть ли в приложении ссылка на скачивание APK? Где скачать приложение?** Да. ⋮ → About → зелёная стрелка ⬇
-скачивает последний APK. Ссылка: https://tinyurl.com/489d5c2v
+скачивает последний APK. Ссылка: https://androiddc.ddns.net/
 
 **Есть ли в приложении блокировка Wi-Fi? (Wi-Fi only)** Да. В этом приложении «блокировка Wi-Fi» и «WiFi Only» —
 одно и то же: ⋮ → отметьте **WiFi Only**, чтобы загрузки и раздачи шли только по Wi-Fi/Ethernet. На мобильных
@@ -618,7 +618,7 @@ forwarded port или PIA port forwarding.
 `Download/Android-DC++/.settings_backup`, если файл есть.
 
 **Как обновить?** Автоматически (приложение спросит) или Settings → Check for updates. Последний APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Где найти мой CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

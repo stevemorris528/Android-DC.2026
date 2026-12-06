@@ -14,7 +14,7 @@ A gombok, fülek és menük neve angolul maradt, ahogy az alkalmazásban is megj
 - **Alapja:** az eredeti nyílt forráskódú AnDCpp projekt (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Továbbfejlesztés: stevemorris528 (PuffingMad).
 - **Licenc:** GNU GPL v3.0.
-- **Letöltés (APK és forráskód):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Követelmény:** Android 4.1 vagy újabb. A felhasználók közötti titkosított átvitelhez Android 5 vagy újabb kell.
 
 ---
@@ -408,7 +408,7 @@ Az Android-DC++ nincs fent a Google Playen, ezért az Android figyelmeztetéseke
 telepített alkalmazásnál így van. Kövesd ezeket a lépéseket a **telefonon**.
 
 **1. Töltsd le az APK-t**
-- Nyisd meg a **https://tinyurl.com/489d5c2v** címet a telefon böngészőjében (pl. Chrome).
+- Nyisd meg a **https://androiddc.ddns.net/** címet a telefon böngészőjében (pl. Chrome).
 - Töltsd le a legújabb `.apk` fájlt.
 - Ha a Chrome azt írja: **„A fájl ártalmas lehet”**, koppints a **Letöltés mindenképp** gombra.
 
@@ -563,7 +563,7 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 
 **Hány slotja van az alkalmazásnak? Mennyi a maximum?** Az Android-DC++-nak 5 feltöltési és 5 letöltési slotja van.
 
-**Van APK letöltési link az alkalmazásban? Honnan tölthetem le az alkalmazást?** Igen. ⋮ → About → a zöld ⬇ nyíl letölti a legújabb APK-t. Letöltési link: https://tinyurl.com/489d5c2v
+**Van APK letöltési link az alkalmazásban? Honnan tölthetem le az alkalmazást?** Igen. ⋮ → About → a zöld ⬇ nyíl letölti a legújabb APK-t. Letöltési link: https://androiddc.ddns.net/
 
 **Van az alkalmazásnak Wi-Fi zárja? (csak Wi-Fi)** Igen. Ebben az alkalmazásban a "Wi-Fi zár" és a "WiFi Only" ugyanazt jelenti: ⋮ → jelöld be a **WiFi Only** lehetőséget, hogy a letöltések és feltöltések csak Wi-Fi/Ethernet kapcsolaton menjenek. Mobiladaton várnak.
 
@@ -619,7 +619,7 @@ Használd a ⋮ → Shutdown App menüt, vagy az értesítés **Stop DC++** gomb
 `Download/Android-DC++/.settings_backup` fájlból, ha az létezik.
 
 **Hogyan frissítek?** Automatikusan (rákérdez), vagy Settings → Check for updates. A legújabb APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Hol találom a CID-emet / keyprintemet?** ⋮ → About → Copy CID & keyprint.
 

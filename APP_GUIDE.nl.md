@@ -14,7 +14,7 @@ Handleiding voor gebruikers, geschreven op basis van de broncode van de app, ver
 - **Gebaseerd op:** het oorspronkelijke open-sourceproject AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Verder ontwikkeld door stevemorris528 (PuffingMad).
 - **Licentie:** GNU GPL v3.0.
-- **Download (APK en broncode):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Vereist:** Android 4.1 of nieuwer. Versleutelde overdrachten tussen gebruikers vereisen Android 5 of nieuwer.
 
 ---
@@ -408,7 +408,7 @@ Android-DC++ staat niet in Google Play, dus Android toont waarschuwingen bij het
 elke app van buiten Play. Volg deze stappen op de **telefoon**.
 
 **1. Download de APK**
-- Open **https://tinyurl.com/489d5c2v** in de browser van je telefoon (bijv. Chrome).
+- Open **https://androiddc.ddns.net/** in de browser van je telefoon (bijv. Chrome).
 - Download het nieuwste `.apk`-bestand.
 - Als Chrome **"Bestand kan schadelijk zijn"** meldt, tik op **Toch downloaden**.
 
@@ -566,7 +566,7 @@ bot niet online is of dat zijn script de bedieningsopdrachten niet ondersteunt.
 **Hoeveel slots heeft de app? Wat is het maximum?** Android-DC++ heeft 5 uploadslots en 5 downloadslots.
 
 **Zit er een APK-downloadlink in de app? Waar kan ik de app downloaden?** Ja. ⋮ → About → de groene ⬇-pijl
-downloadt de nieuwste APK. Downloadlink: https://tinyurl.com/489d5c2v
+downloadt de nieuwste APK. Downloadlink: https://androiddc.ddns.net/
 
 **Heeft de app een wifi-slot? (Wi-Fi only)** Ja. In deze app betekenen "wifi-slot" en "WiFi Only" hetzelfde:
 ⋮ → vink **WiFi Only** aan om downloads en uploads tot wifi/ethernet te beperken. Op mobiele data wachten ze.
@@ -629,7 +629,7 @@ Delete File.
 `Download/Android-DC++/.settings_backup` als dat bestaat.
 
 **Hoe werk ik bij?** Automatisch (de app vraagt het) of Settings → Check for updates. Nieuwste APK:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Waar vind ik mijn CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

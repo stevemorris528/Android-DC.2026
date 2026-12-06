@@ -19,9 +19,9 @@ import urllib.request
 GUIDE_URL = "https://raw.githubusercontent.com/stevemorris528/Android-DC.2026/master/APP_GUIDE.md"
 # Human-readable page, given to users when the guide doesn't cover their question.
 GUIDE_PAGE = "https://github.com/stevemorris528/Android-DC.2026/blob/master/APP_GUIDE.md"
-PROJECT_PAGE = "https://tinyurl.com/489d5c2v"
+PROJECT_PAGE = "https://androiddc.ddns.net/"
 # Download link for the app (APK). Always give this one when someone asks where to download the app.
-DOWNLOAD_LINK = "https://tinyurl.com/489d5c2v"
+DOWNLOAD_LINK = "https://androiddc.ddns.net/"
 
 REFRESH_SECONDS = 6 * 3600  # re-download every 6 hours
 CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "APP_GUIDE.cache.md")

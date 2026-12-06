@@ -14,7 +14,7 @@ Guida per gli utenti, scritta dal codice sorgente dell'app, versione **2.1.0** (
 - **Basato su:** il progetto open-source originale AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Sviluppo successivo di stevemorris528 (PuffingMad).
 - **Licenza:** GNU GPL v3.0.
-- **Download (APK e sorgente):** https://tinyurl.com/489d5c2v
+- **Home:** https://androiddc.ddns.net/
 - **Richiede:** Android 4.1 o successivo. I trasferimenti cifrati tra utenti richiedono Android 5 o successivo.
 
 ---
@@ -403,7 +403,7 @@ Android-DC++ non è su Google Play, quindi Android mostra degli avvisi durante l
 qualsiasi app installata fuori da Play. Segui questi passi sul **telefono**.
 
 **1. Scarica l'APK**
-- Apri **https://tinyurl.com/489d5c2v** nel browser del telefono (es. Chrome).
+- Apri **https://androiddc.ddns.net/** nel browser del telefono (es. Chrome).
 - Scarica il file `.apk` più recente.
 - Se Chrome dice **"Il file potrebbe essere dannoso"**, tocca **Scarica comunque**.
 
@@ -561,7 +561,7 @@ il bot non è online o il suo script non supporta i comandi di controllo.
 **Quanti slot ha l'app? Qual è il massimo?** Android-DC++ ha 5 slot di upload e 5 slot di download.
 
 **C'è un link per scaricare l'APK nell'app? Dove posso scaricare l'app?** Sì. ⋮ → About → freccia verde ⬇ scarica
-l'APK più recente. Link di download: https://tinyurl.com/489d5c2v
+l'APK più recente. Link di download: https://androiddc.ddns.net/
 
 **L'app ha un blocco Wi-Fi? (Wi-Fi only)** Sì. In questa app "blocco Wi-Fi" e "WiFi Only" sono la stessa cosa:
 ⋮ → spunta **WiFi Only** per limitare download e upload a Wi-Fi/Ethernet. Con i dati mobili restano in attesa.
@@ -622,7 +622,7 @@ Tocca un download completato in Transfers per aprirlo.
 `Download/Android-DC++/.settings_backup` se esiste.
 
 **Come aggiorno?** Automaticamente (l'app chiede) oppure Settings → Check for updates. APK più recente:
-https://tinyurl.com/489d5c2v
+https://androiddc.ddns.net/
 
 **Dove trovo il mio CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
