@@ -118,7 +118,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="Connect"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/appColorAccent"
             android:background="@drawable/btn_green_rounded"
             android:layout_gravity="center" />
 

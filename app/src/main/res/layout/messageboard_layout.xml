@@ -43,7 +43,7 @@
             android:layout_height="40dp"
             android:background="@drawable/btn_blue_rounded"
             android:text="Hub admin  ›"
-            android:textColor="#FFFFFF"
+            android:textColor="#3F51B5"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:textStyle="bold" />
@@ -89,7 +89,7 @@
             android:layout_marginLeft="8dp"
             android:background="@drawable/btn_green_rounded"
             android:text="Send"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/appColorAccent"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:textStyle="bold" />

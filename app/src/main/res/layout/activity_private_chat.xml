@@ -58,7 +58,7 @@
             android:layout_marginLeft="8dp"
             android:background="@drawable/btn_green_rounded"
             android:text="Send"
-            android:textColor="#FFFFFF"
+            android:textColor="?attr/appColorAccent"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:textStyle="bold" />
