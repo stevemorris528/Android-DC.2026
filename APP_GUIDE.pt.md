@@ -15,9 +15,7 @@ Guia para utilizadores, escrito a partir do código-fonte da app, versão **2.1.
   Madhavan Malolan). Desenvolvimento posterior por stevemorris528 (PuffingMad).
 - **Licença:** GNU GPL v3.0.
 - **Início:** https://androiddc.ddns.net/
-- **Gravação automática:** as suas definições, hubs e transferências em curso são guardados automaticamente no
-  telemóvel/celular. Depois de uma atualização da app, ou de desinstalar e reinstalar, voltam sozinhos. Ver
-  [secção 12](#s12).
+- **Gravação automática:** as suas definições, hubs e transferências em curso são guardados automaticamente no telemóvel/celular. Após atualização da app, ou desinstalar e reinstalar, definições e hubs são recarregados automaticamente. Ver [secção 12](#s12).
 - **Requer:** Android 4.1 ou mais recente. As transferências cifradas entre utilizadores requerem Android 5 ou mais recente.
 
 ---
@@ -390,13 +388,7 @@ Ligar o mesmo hub pelo outro protocolo (normal ou seguro) substitui a ligação 
 <a id="s12"></a>
 ## 12. Cópia de segurança, reinstalação e atualizações
 
-- **Cópia automática no telemóvel/celular:** a app guarda automaticamente as definições, hubs guardados, nicks,
-  palavras-passe dos hubs, portas, pasta de downloads, pastas partilhadas, caixas de auto-connect, a sua identidade ADC
-  e as transferências em curso em `Download/Android-DC++/.settings_backup`. Não precisa de fazer nada. Depois de uma
-  **atualização da app**, ou de **desinstalar e reinstalar**, tudo volta sozinho quando dá acesso ao armazenamento
-  ("Restored saved hubs and settings") e o ecrã reinicia. O login da PIA tem a sua própria cópia (`.pia_settings`). Os
-  downloads por terminar também são restaurados. (As palavras-passe na cópia estão baralhadas, não cifradas de forma
-  forte.)
+- **Cópia automática no telemóvel/celular:** a app guarda automaticamente as definições, hubs guardados, nicks, palavras-passe dos hubs, portas, pasta de downloads, pastas partilhadas, caixas de auto-connect, a sua identidade ADC e as transferências em curso em `Download/Android-DC++/.settings_backup`. Não precisa de fazer nada. Depois de uma **atualização da app**, ou de **desinstalar e reinstalar**, definições e hubs são recarregados automaticamente quando dá acesso ao armazenamento ("Restored saved hubs and settings") e o ecrã reinicia. O login da PIA tem a sua própria cópia (`.pia_settings`). Os downloads por terminar também são restaurados. (As palavras-passe na cópia estão baralhadas, não cifradas de forma forte.)
 - **Atualização automática:** ao arrancar e a cada 30 minutos a app verifica as versões do GitHub de
   `stevemorris528/Android-DC.2026` à procura de um APK mais recente. Se encontrar, pergunta se quer instalar (janela
   na app ou notificação). Depois de instalar, a app reinicia sozinha. Verificação manual: Settings → **Check for updates**.
@@ -563,7 +555,7 @@ bot não está online ou que o script dele não suporta os comandos de controlo.
 <a id="s16"></a>
 ## 16. Perguntas frequentes e resolução de problemas
 
-**Perco os meus hubs, definições ou transferências quando atualizo ou desinstalo a app?** Não. O Android-DC++ guarda automaticamente no telemóvel/celular as suas definições, hubs e transferências em curso. Depois de uma atualização, ou de desinstalar e reinstalar, são restaurados sozinhos.
+**Perco os meus hubs, definições ou transferências quando atualizo ou desinstalo a app?** Não. O Android-DC++ guarda automaticamente no telemóvel/celular as suas definições, hubs e transferências em curso. Depois de uma atualização, ou de desinstalar e reinstalar, definições e hubs são recarregados automaticamente.
 
 **Quantos slots tem a app? Qual é o máximo?** O Android-DC++ tem 5 slots de upload e 5 slots de download.
 

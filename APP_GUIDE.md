@@ -14,8 +14,7 @@ Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>
   Madhavan Malolan). Further development by stevemorris528 (PuffingMad).
 - **Licence:** GNU GPL v3.0.
 - **Home:** https://androiddc.ddns.net/
-- **Auto-save:** your settings, hubs and running transfers are saved to your phone automatically. After an app update,
-  or an uninstall and reinstall, they come back by themselves. See [section 12](#12-backup-reinstall-and-updates).
+- **Auto-save:** your settings, hubs and running transfers are saved to your phone automatically. After app update, or uninstall and reinstall, settings & hubs are reloaded automatically. See [section 12](#12-backup-reinstall-and-updates).
 - **Needs:** Android 4.1 or newer. Encrypted transfers between users need Android 5 or newer.
 
 ---
@@ -369,12 +368,7 @@ Connecting the same hub over the other protocol (plain vs secure) replaces the o
 
 ## 12. Backup, reinstall and updates
 
-- **Automatic backup to your phone:** the app saves your settings, saved hubs, nicks, hub passwords, ports, download
-  folder, shared folders, auto-connect ticks, your ADC identity and running transfers to
-  `Download/Android-DC++/.settings_backup` automatically. You don't need to do anything. After an **app update**, or an
-  **uninstall and reinstall**, everything comes back by itself once you grant storage permission ("Restored saved hubs
-  and settings") and the screen restarts. PIA login has its own backup (`.pia_settings`). Unfinished downloads are also
-  restored. (Passwords in the backup are scrambled, not strongly encrypted.)
+- **Automatic backup to your phone:** the app saves your settings, saved hubs, nicks, hub passwords, ports, download folder, shared folders, auto-connect ticks, your ADC identity and running transfers to `Download/Android-DC++/.settings_backup` automatically. You don't need to do anything. After an **app update**, or an **uninstall and reinstall**, settings & hubs are reloaded automatically once you grant storage permission ("Restored saved hubs and settings") and the screen restarts. PIA login has its own backup (`.pia_settings`). Unfinished downloads are also restored. (Passwords in the backup are scrambled, not strongly encrypted.)
 - **Self-update:** on start and every 30 minutes the app checks the GitHub releases of
   `stevemorris528/Android-DC.2026` for a newer APK. If found you are asked to install it (dialog in the app, or a
   notification). After installing, the app restarts itself. Manual check: Settings → **Check for updates**.
@@ -533,7 +527,7 @@ bot isn't online or its script doesn't support control commands.
 
 ## 16. FAQ and troubleshooting
 
-**Do I lose my hubs, settings or transfers when I update or uninstall the app?** No. Android-DC++ saves your settings, hubs and running transfers to your phone automatically. After an update, or an uninstall and reinstall, they are restored by themselves.
+**Do I lose my hubs, settings or transfers when I update or uninstall the app?** No. Android-DC++ saves your settings, hubs and running transfers to your phone automatically. After an update, or an uninstall and reinstall, settings & hubs are reloaded automatically.
 
 **How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
 

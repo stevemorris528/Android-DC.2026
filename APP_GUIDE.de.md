@@ -15,9 +15,7 @@ Handbuch für Benutzer, erstellt aus dem Quellcode der App, Version **2.1.0** (i
   Madhavan Malolan). Weiterentwicklung durch stevemorris528 (PuffingMad).
 - **Lizenz:** GNU GPL v3.0.
 - **Startseite:** https://androiddc.ddns.net/
-- **Automatisches Speichern:** Einstellungen, Hubs und laufende Übertragungen werden automatisch auf dem Handy
-  gespeichert. Nach einem App-Update oder nach Deinstallation und Neuinstallation kommen sie von selbst zurück. Siehe
-  [Abschnitt 12](#s12).
+- **Automatisches Speichern:** Einstellungen, Hubs und laufende Übertragungen werden automatisch auf dem Handy gespeichert. Nach App-Update oder Deinstallation und Neuinstallation werden Einstellungen & Hubs automatisch neu geladen. Siehe [Abschnitt 12](#s12).
 - **Benötigt:** Android 4.1 oder neuer. Verschlüsselte Übertragungen zwischen Benutzern benötigen Android 5 oder neuer.
 
 ---
@@ -396,13 +394,7 @@ Den gleichen Hub über das andere Protokoll (normal vs. sicher) zu verbinden, er
 <a id="s12"></a>
 ## 12. Sicherung, Neuinstallation und Updates
 
-- **Automatische Sicherung auf dem Handy:** die App speichert Einstellungen, gespeicherte Hubs, Nicks, Hub-Passwörter,
-  Ports, Download-Ordner, freigegebene Ordner, Auto-connect-Haken, deine ADC-Identität und laufende Übertragungen
-  automatisch in `Download/Android-DC++/.settings_backup`. Du musst nichts tun. Nach einem **App-Update** oder nach
-  **Deinstallation und Neuinstallation** kommt alles von selbst zurück, sobald du den Speicherzugriff erlaubst
-  ("Restored saved hubs and settings"), und der Bildschirm startet neu. Der PIA-Login hat eine eigene Sicherung
-  (`.pia_settings`). Unfertige Downloads werden ebenfalls wiederhergestellt. (Passwörter in der Sicherung sind
-  verschleiert, nicht stark verschlüsselt.)
+- **Automatische Sicherung auf dem Handy:** die App speichert Einstellungen, gespeicherte Hubs, Nicks, Hub-Passwörter, Ports, Download-Ordner, freigegebene Ordner, Auto-connect-Haken, deine ADC-Identität und laufende Übertragungen automatisch in `Download/Android-DC++/.settings_backup`. Du musst nichts tun. Nach einem **App-Update** oder nach **Deinstallation und Neuinstallation** werden Einstellungen & Hubs automatisch neu geladen, sobald du den Speicherzugriff erlaubst ("Restored saved hubs and settings"), und der Bildschirm startet neu. Der PIA-Login hat eine eigene Sicherung (`.pia_settings`). Unfertige Downloads werden ebenfalls wiederhergestellt. (Passwörter in der Sicherung sind verschleiert, nicht stark verschlüsselt.)
 - **Selbst-Update:** beim Start und alle 30 Minuten prüft die App die GitHub-Releases von
   `stevemorris528/Android-DC.2026` auf eine neuere APK. Wird eine gefunden, wirst du gefragt, ob du sie installieren
   willst (Dialog in der App oder Benachrichtigung). Nach der Installation startet die App sich selbst neu. Manuell:
@@ -573,7 +565,7 @@ der Bot nicht online ist oder sein Skript die Steuerbefehle nicht unterstützt.
 <a id="s16"></a>
 ## 16. FAQ und Fehlerbehebung
 
-**Verliere ich meine Hubs, Einstellungen oder Übertragungen, wenn ich die App aktualisiere oder deinstalliere?** Nein. Android-DC++ speichert Einstellungen, Hubs und laufende Übertragungen automatisch auf dem Handy. Nach einem Update oder nach Deinstallation und Neuinstallation werden sie von selbst wiederhergestellt.
+**Verliere ich meine Hubs, Einstellungen oder Übertragungen, wenn ich die App aktualisiere oder deinstalliere?** Nein. Android-DC++ speichert Einstellungen, Hubs und laufende Übertragungen automatisch auf dem Handy. Nach einem Update oder nach Deinstallation und Neuinstallation werden Einstellungen & Hubs automatisch neu geladen.
 
 **Wie viele Slots hat die App? Was ist das Maximum?** Android-DC++ hat 5 Upload-Slots und 5 Download-Slots.
 

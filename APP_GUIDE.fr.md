@@ -16,9 +16,7 @@ Guide pour les utilisateurs, rédigé à partir du code source de l'appli, versi
   Madhavan Malolan). Développement ultérieur par stevemorris528 (PuffingMad).
 - **Licence :** GNU GPL v3.0.
 - **Accueil:** https://androiddc.ddns.net/
-- **Sauvegarde automatique :** vos réglages, hubs et transferts en cours sont enregistrés automatiquement sur le
-  téléphone. Après une mise à jour de l'appli, ou une désinstallation puis réinstallation, ils reviennent tout seuls.
-  Voir [section 12](#s12).
+- **Sauvegarde automatique :** vos réglages, hubs et transferts en cours sont enregistrés automatiquement sur le téléphone. Après mise à jour de l'appli, ou désinstallation puis réinstallation, réglages & hubs sont rechargés automatiquement. Voir [section 12](#s12).
 - **Nécessite :** Android 4.1 ou plus récent. Les transferts chiffrés entre utilisateurs nécessitent Android 5 ou plus récent.
 
 ---
@@ -403,13 +401,7 @@ Connecter le même hub avec l'autre protocole (normal ou sécurisé) remplace l'
 <a id="s12"></a>
 ## 12. Sauvegarde, réinstallation et mises à jour
 
-- **Sauvegarde automatique sur le téléphone :** l'appli enregistre automatiquement vos réglages, hubs enregistrés,
-  pseudos, mots de passe des hubs, ports, dossier de téléchargement, dossiers partagés, cases auto-connect, votre
-  identité ADC et les transferts en cours dans `Download/Android-DC++/.settings_backup`. Vous n'avez rien à faire.
-  Après une **mise à jour de l'appli**, ou une **désinstallation puis réinstallation**, tout revient tout seul une fois
-  l'accès au stockage accordé ("Restored saved hubs and settings") et l'écran redémarre. Le login PIA a sa propre
-  sauvegarde (`.pia_settings`). Les téléchargements non terminés sont aussi restaurés. (Les mots de passe de la
-  sauvegarde sont brouillés, pas fortement chiffrés.)
+- **Sauvegarde automatique sur le téléphone :** l'appli enregistre automatiquement vos réglages, hubs enregistrés, pseudos, mots de passe des hubs, ports, dossier de téléchargement, dossiers partagés, cases auto-connect, votre identité ADC et les transferts en cours dans `Download/Android-DC++/.settings_backup`. Vous n'avez rien à faire. Après une **mise à jour de l'appli**, ou une **désinstallation puis réinstallation**, réglages & hubs sont rechargés automatiquement une fois l'accès au stockage accordé ("Restored saved hubs and settings") et l'écran redémarre. Le login PIA a sa propre sauvegarde (`.pia_settings`). Les téléchargements non terminés sont aussi restaurés. (Les mots de passe de la sauvegarde sont brouillés, pas fortement chiffrés.)
 - **Mise à jour automatique :** au démarrage et toutes les 30 minutes, l'appli vérifie les versions GitHub de
   `stevemorris528/Android-DC.2026` pour un APK plus récent. Si elle en trouve un, elle vous propose de l'installer
   (fenêtre dans l'appli ou notification). Après l'installation, l'appli redémarre d'elle-même. Vérification manuelle :
@@ -580,7 +572,7 @@ que le bot n'est pas en ligne ou que son script ne prend pas en charge les comma
 <a id="s16"></a>
 ## 16. FAQ et dépannage
 
-**Est-ce que je perds mes hubs, réglages ou transferts quand je mets à jour ou désinstalle l'appli ?** Non. Android-DC++ enregistre automatiquement sur le téléphone vos réglages, hubs et transferts en cours. Après une mise à jour, ou une désinstallation puis réinstallation, ils sont restaurés tout seuls.
+**Est-ce que je perds mes hubs, réglages ou transferts quand je mets à jour ou désinstalle l'appli ?** Non. Android-DC++ enregistre automatiquement sur le téléphone vos réglages, hubs et transferts en cours. Après une mise à jour, ou une désinstallation puis réinstallation, réglages & hubs sont rechargés automatiquement.
 
 **Combien de slots a l'appli ? Quel est le maximum ?** Android-DC++ a 5 slots d'envoi et 5 slots de téléchargement.
 

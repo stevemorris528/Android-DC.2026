@@ -15,8 +15,7 @@ Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.
   Madhavan Malolan). Dezvoltare ulterioară de stevemorris528 (PuffingMad).
 - **Licență:** GNU GPL v3.0.
 - **Acasă:** https://androiddc.ddns.net/
-- **Salvare automată:** setările, huburile și transferurile în curs sunt salvate automat pe telefon. După o actualizare
-  a aplicației sau după dezinstalare și reinstalare, revin singure. Vezi [secțiunea 12](#s12).
+- **Salvare automată:** setările, huburile și transferurile în curs sunt salvate automat pe telefon. După actualizarea aplicației sau dezinstalare și reinstalare, setările și huburile sunt reîncărcate automat. Vezi [secțiunea 12](#s12).
 - **Necesită:** Android 4.1 sau mai nou. Transferurile criptate între utilizatori necesită Android 5 sau mai nou.
 
 ---
@@ -390,12 +389,7 @@ Conectarea aceluiași hub prin celălalt protocol (simplu vs securizat) înlocui
 <a id="s12"></a>
 ## 12. Backup, reinstalare și actualizări
 
-- **Backup automat pe telefon:** aplicația salvează automat setările, huburile salvate, nickurile, parolele huburilor,
-  porturile, folderul de descărcări, folderele partajate, bifele de auto-connect, identitatea ta ADC și transferurile
-  în curs în `Download/Android-DC++/.settings_backup`. Nu trebuie să faci nimic. După o **actualizare a aplicației** sau
-  după **dezinstalare și reinstalare**, totul revine singur după ce dai acces la stocare ("Restored saved hubs and
-  settings") și ecranul repornește. Login-ul PIA are propriul backup (`.pia_settings`). Descărcările neterminate se
-  restaurează și ele. (Parolele din backup sunt amestecate, nu criptate puternic.)
+- **Backup automat pe telefon:** aplicația salvează automat setările, huburile salvate, nickurile, parolele huburilor, porturile, folderul de descărcări, folderele partajate, bifele de auto-connect, identitatea ta ADC și transferurile în curs în `Download/Android-DC++/.settings_backup`. Nu trebuie să faci nimic. După o **actualizare a aplicației** sau după **dezinstalare și reinstalare**, setările și huburile sunt reîncărcate automat după ce dai acces la stocare ("Restored saved hubs and settings") și ecranul repornește. Login-ul PIA are propriul backup (`.pia_settings`). Descărcările neterminate se restaurează și ele. (Parolele din backup sunt amestecate, nu criptate puternic.)
 - **Actualizare automată:** la pornire și la fiecare 30 de minute aplicația verifică release-urile GitHub din
   `stevemorris528/Android-DC.2026` pentru un APK mai nou. Dacă găsește unul, te întreabă dacă vrei să-l instalezi
   (dialog în aplicație sau notificare). După instalare, aplicația repornește singură. Verificare manuală:
@@ -564,7 +558,7 @@ botul nu e online sau scriptul lui nu suportă comenzile de control.
 <a id="s16"></a>
 ## 16. Întrebări frecvente și depanare
 
-**Îmi pierd huburile, setările sau transferurile când actualizez sau dezinstalez aplicația?** Nu. Android-DC++ salvează automat pe telefon setările, huburile și transferurile în curs. După o actualizare sau după dezinstalare și reinstalare, ele se restaurează singure.
+**Îmi pierd huburile, setările sau transferurile când actualizez sau dezinstalez aplicația?** Nu. Android-DC++ salvează automat pe telefon setările, huburile și transferurile în curs. După o actualizare sau după dezinstalare și reinstalare, setările și huburile sunt reîncărcate automat.
 
 **Câte sloturi are aplicația? Care e maximul?** Android-DC++ are 5 sloturi de încărcare și 5 sloturi de descărcare.
 
