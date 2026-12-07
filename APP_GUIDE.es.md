@@ -15,6 +15,8 @@ Guía para usuarios, escrita a partir del código fuente de la app, versión **2
   Madhavan Malolan). Desarrollo posterior de stevemorris528 (PuffingMad).
 - **Licencia:** GNU GPL v3.0.
 - **Inicio:** https://androiddc.ddns.net/
+- **Guardado automático:** tus ajustes, hubs y transferencias en curso se guardan automáticamente en el teléfono. Tras
+  una actualización de la app, o tras desinstalar y reinstalar, vuelven solos. Ver [sección 12](#s12).
 - **Requiere:** Android 4.1 o posterior. Las transferencias cifradas entre usuarios requieren Android 5 o posterior.
 
 ---
@@ -386,11 +388,13 @@ Conectar el mismo hub con el otro protocolo (normal o seguro) sustituye la conex
 <a id="s12"></a>
 ## 12. Copia de seguridad, reinstalación y actualizaciones
 
-- **Copia de los ajustes:** hubs guardados, nicks, contraseñas de hubs, puertos, carpeta de descargas, carpetas
-  compartidas, casillas de auto-connect y tu identidad ADC se copian a `Download/Android-DC++/.settings_backup`. Tras
-  desinstalar + reinstalar, cuando das acceso al almacenamiento, se restauran ("Restored saved hubs and settings") y la
-  pantalla se reinicia. El login de PIA tiene su propia copia (`.pia_settings`). Las descargas sin terminar también se
-  restauran. (Las contraseñas de la copia están ofuscadas, no cifradas con fuerza.)
+- **Copia automática en el teléfono:** la app guarda automáticamente tus ajustes, hubs guardados, nicks, contraseñas de
+  hubs, puertos, carpeta de descargas, carpetas compartidas, casillas de auto-connect, tu identidad ADC y las
+  transferencias en curso en `Download/Android-DC++/.settings_backup`. No tienes que hacer nada. Tras una
+  **actualización de la app**, o tras **desinstalar y reinstalar**, todo vuelve solo cuando das acceso al almacenamiento
+  ("Restored saved hubs and settings") y la pantalla se reinicia. El login de PIA tiene su propia copia
+  (`.pia_settings`). Las descargas sin terminar también se restauran. (Las contraseñas de la copia están ofuscadas, no
+  cifradas con fuerza.)
 - **Actualización automática:** al iniciar y cada 30 minutos la app comprueba las versiones de GitHub de
   `stevemorris528/Android-DC.2026` por si hay un APK más nuevo. Si lo encuentra, te pregunta si quieres instalarlo
   (ventana en la app o notificación). Tras instalar, la app se reinicia sola. Comprobación manual:
@@ -559,6 +563,8 @@ el bot no está en línea o que su script no admite los comandos de control.
 
 <a id="s16"></a>
 ## 16. Preguntas frecuentes y solución de problemas
+
+**¿Pierdo mis hubs, ajustes o transferencias al actualizar o desinstalar la app?** No. Android-DC++ guarda automáticamente en el teléfono tus ajustes, hubs y transferencias en curso. Tras una actualización, o tras desinstalar y reinstalar, se restauran solos.
 
 **¿Cuántos slots tiene la app? ¿Cuál es el máximo?** Android-DC++ tiene 5 slots de subida y 5 slots de descarga.
 

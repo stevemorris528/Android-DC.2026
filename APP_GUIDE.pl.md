@@ -15,6 +15,8 @@ Instrukcja dla użytkowników, napisana na podstawie kodu źródłowego, wersja 
   Madhavan Malolan). Dalszy rozwój: stevemorris528 (PuffingMad).
 - **Licencja:** GNU GPL v3.0.
 - **Strona główna:** https://androiddc.ddns.net/
+- **Automatyczny zapis:** ustawienia, huby i trwające transfery są automatycznie zapisywane w telefonie. Po aktualizacji
+  aplikacji albo po odinstalowaniu i ponownej instalacji wracają same. Zobacz [sekcję 12](#s12).
 - **Wymaga:** Androida 4.1 lub nowszego. Szyfrowane transfery między użytkownikami wymagają Androida 5 lub nowszego.
 
 ---
@@ -384,11 +386,12 @@ Połączenie tego samego huba drugim protokołem (zwykłym vs bezpiecznym) zast�
 <a id="s12"></a>
 ## 12. Kopia zapasowa, ponowna instalacja i aktualizacje
 
-- **Kopia ustawień:** zapisane huby, nicki, hasła hubów, porty, folder pobierania, udostępnione foldery,
-  zaznaczenia auto-connect i twoja tożsamość ADC są kopiowane do `Download/Android-DC++/.settings_backup`. Po
-  odinstalowaniu i ponownej instalacji, gdy dasz dostęp do pamięci, są przywracane ("Restored saved hubs and
-  settings") i ekran uruchamia się ponownie. Login PIA ma własną kopię (`.pia_settings`). Nieukończone pobierania
-  też są przywracane. (Hasła w kopii są zaciemnione, a nie mocno zaszyfrowane.)
+- **Automatyczna kopia w telefonie:** aplikacja automatycznie zapisuje ustawienia, zapisane huby, nicki, hasła hubów,
+  porty, folder pobierania, udostępnione foldery, zaznaczenia auto-connect, twoją tożsamość ADC i trwające transfery do
+  `Download/Android-DC++/.settings_backup`. Nie musisz nic robić. Po **aktualizacji aplikacji** albo po
+  **odinstalowaniu i ponownej instalacji** wszystko wraca samo, gdy dasz dostęp do pamięci ("Restored saved hubs and
+  settings"), a ekran uruchamia się ponownie. Login PIA ma własną kopię (`.pia_settings`). Nieukończone pobierania też
+  są przywracane. (Hasła w kopii są zaciemnione, a nie mocno zaszyfrowane.)
 - **Samoaktualizacja:** przy starcie i co 30 minut aplikacja sprawdza wydania na GitHubie
   `stevemorris528/Android-DC.2026` w poszukiwaniu nowszego APK. Jeśli znajdzie, pyta o instalację (okno w aplikacji
   lub powiadomienie). Po instalacji aplikacja sama się uruchamia ponownie. Ręcznie: Settings → **Check for updates**.
@@ -553,6 +556,8 @@ bot nie jest online albo jego skrypt nie obsługuje poleceń sterujących.
 
 <a id="s16"></a>
 ## 16. FAQ i rozwiązywanie problemów
+
+**Czy stracę huby, ustawienia lub transfery, gdy zaktualizuję lub odinstaluję aplikację?** Nie. Android-DC++ automatycznie zapisuje w telefonie ustawienia, huby i trwające transfery. Po aktualizacji albo po odinstalowaniu i ponownej instalacji są przywracane same.
 
 **Ile slotów ma aplikacja? Jakie jest maksimum?** Android-DC++ ma 5 slotów wysyłania i 5 slotów pobierania.
 

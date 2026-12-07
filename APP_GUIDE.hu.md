@@ -15,6 +15,8 @@ A gombok, fülek és menük neve angolul maradt, ahogy az alkalmazásban is megj
   Madhavan Malolan). Továbbfejlesztés: stevemorris528 (PuffingMad).
 - **Licenc:** GNU GPL v3.0.
 - **Főoldal:** https://androiddc.ddns.net/
+- **Automatikus mentés:** a beállításaid, hubjaid és a futó átvitelek automatikusan mentődnek a telefonra. Az
+  alkalmazás frissítése, vagy eltávolítás és újratelepítés után maguktól visszaállnak. Lásd a [12. részt](#s12).
 - **Követelmény:** Android 4.1 vagy újabb. A felhasználók közötti titkosított átvitelhez Android 5 vagy újabb kell.
 
 ---
@@ -392,11 +394,13 @@ Ha ugyanahhoz a hubhoz a másik protokollal (sima vs. biztonságos) csatlakozol,
 <a id="s12"></a>
 ## 12. Mentés, újratelepítés és frissítések
 
-- **Beállítások mentése:** a mentett hubok, nickek, hubjelszavak, portok, letöltési mappa, megosztott mappák, Auto-connect
-  pipák és az ADC azonosítód a `Download/Android-DC++/.settings_backup` fájlba másolódnak. Eltávolítás + újratelepítés után,
-  amint megadod a tárhely-hozzáférést, visszaállnak ("Restored saved hubs and settings"), és a képernyő újraindul.
-  A PIA bejelentkezésnek külön mentése van (`.pia_settings`). A befejezetlen letöltések is visszaállnak.
-  (A mentésben a jelszavak össze vannak keverve, nem erősen titkosítva.)
+- **Automatikus mentés a telefonra:** az alkalmazás automatikusan menti a beállításokat, a mentett hubokat, nickeket,
+  hubjelszavakat, portokat, a letöltési mappát, a megosztott mappákat, az Auto-connect pipákat, az ADC azonosítódat és a
+  futó átviteleket a `Download/Android-DC++/.settings_backup` fájlba. Semmit nem kell tenned. Az **alkalmazás
+  frissítése**, vagy **eltávolítás és újratelepítés** után minden magától visszaáll, amint megadod a
+  tárhely-hozzáférést ("Restored saved hubs and settings"), és a képernyő újraindul. A PIA bejelentkezésnek külön
+  mentése van (`.pia_settings`). A befejezetlen letöltések is visszaállnak. (A mentésben a jelszavak össze vannak
+  keverve, nem erősen titkosítva.)
 - **Önfrissítés:** indításkor és 30 percenként az alkalmazás megnézi a `stevemorris528/Android-DC.2026` GitHub kiadásait,
   van-e újabb APK. Ha talál, megkérdezi, telepíted-e (ablak az alkalmazásban vagy értesítés). Telepítés után az alkalmazás
   magától újraindul. Kézi ellenőrzés: Settings → **Check for updates**.
@@ -560,6 +564,8 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 
 <a id="s16"></a>
 ## 16. GYIK és hibaelhárítás
+
+**Elvesznek a hubjaim, beállításaim vagy átviteleim, ha frissítem vagy eltávolítom az alkalmazást?** Nem. Az Android-DC++ automatikusan menti a telefonra a beállításaidat, hubjaidat és a futó átviteleket. Frissítés, vagy eltávolítás és újratelepítés után maguktól visszaállnak.
 
 **Hány slotja van az alkalmazásnak? Mennyi a maximum?** Az Android-DC++-nak 5 feltöltési és 5 letöltési slotja van.
 

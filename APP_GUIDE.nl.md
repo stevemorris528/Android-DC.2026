@@ -15,6 +15,8 @@ Handleiding voor gebruikers, geschreven op basis van de broncode van de app, ver
   Madhavan Malolan). Verder ontwikkeld door stevemorris528 (PuffingMad).
 - **Licentie:** GNU GPL v3.0.
 - **Home:** https://androiddc.ddns.net/
+- **Automatisch opslaan:** je instellingen, hubs en lopende overdrachten worden automatisch op je telefoon opgeslagen.
+  Na een app-update, of na verwijderen en opnieuw installeren, komen ze vanzelf terug. Zie [sectie 12](#s12).
 - **Vereist:** Android 4.1 of nieuwer. Versleutelde overdrachten tussen gebruikers vereisen Android 5 of nieuwer.
 
 ---
@@ -392,11 +394,12 @@ Dezelfde hub via het andere protocol verbinden (gewoon of beveiligd) vervangt de
 <a id="s12"></a>
 ## 12. Back-up, opnieuw installeren en updates
 
-- **Back-up van instellingen:** opgeslagen hubs, nicks, hubwachtwoorden, poorten, downloadmap, gedeelde mappen,
-  auto-connect-vinkjes en je ADC-identiteit worden gekopieerd naar `Download/Android-DC++/.settings_backup`. Na
-  verwijderen + opnieuw installeren worden ze hersteld zodra je opslagtoegang geeft ("Restored saved hubs and
-  settings") en start het scherm opnieuw. De PIA-login heeft een eigen back-up (`.pia_settings`). Onvoltooide
-  downloads worden ook hersteld. (Wachtwoorden in de back-up zijn versluierd, niet sterk versleuteld.)
+- **Automatische back-up op je telefoon:** de app slaat je instellingen, opgeslagen hubs, nicks, hubwachtwoorden,
+  poorten, downloadmap, gedeelde mappen, auto-connect-vinkjes, je ADC-identiteit en lopende overdrachten automatisch op
+  in `Download/Android-DC++/.settings_backup`. Je hoeft niets te doen. Na een **app-update**, of na **verwijderen en
+  opnieuw installeren**, komt alles vanzelf terug zodra je opslagtoegang geeft ("Restored saved hubs and settings") en
+  start het scherm opnieuw. De PIA-login heeft een eigen back-up (`.pia_settings`). Onvoltooide downloads worden ook
+  hersteld. (Wachtwoorden in de back-up zijn versluierd, niet sterk versleuteld.)
 - **Zelf bijwerken:** bij het starten en elke 30 minuten controleert de app de GitHub-releases van
   `stevemorris528/Android-DC.2026` op een nieuwere APK. Als die er is, word je gevraagd hem te installeren (venster in
   de app of melding). Na het installeren start de app zichzelf opnieuw. Handmatig: Settings → **Check for updates**.
@@ -562,6 +565,8 @@ bot niet online is of dat zijn script de bedieningsopdrachten niet ondersteunt.
 
 <a id="s16"></a>
 ## 16. Veelgestelde vragen en problemen oplossen
+
+**Raak ik mijn hubs, instellingen of overdrachten kwijt als ik de app bijwerk of verwijder?** Nee. Android-DC++ slaat je instellingen, hubs en lopende overdrachten automatisch op je telefoon op. Na een update, of na verwijderen en opnieuw installeren, worden ze vanzelf hersteld.
 
 **Hoeveel slots heeft de app? Wat is het maximum?** Android-DC++ heeft 5 uploadslots en 5 downloadslots.
 
