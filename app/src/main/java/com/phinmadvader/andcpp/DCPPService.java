@@ -4072,7 +4072,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	private static String descriptionFor(HubSession s, SharedPreferences prefs) {
 		String d = s.hubPref(prefs, "favorite_descriptions_");
 		if (!d.isEmpty()) return d;
-		String global = prefs.getString(Constants.SETTINGS_DESCRIPTION_KEY, "");
+		String global = prefs.getString(Constants.SETTINGS_DESCRIPTION_KEY, Constants.DEFAULT_DESCRIPTION);
 		return global != null ? global.trim() : "";
 	}
 

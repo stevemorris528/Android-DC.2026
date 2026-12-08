@@ -64,7 +64,7 @@ public class LoginFragment extends Fragment {
 		boolean active = mainActivity.getprefs().getBoolean(
 				Constants.SETTINGS_ACTIVE_KEY, true); // active allowed: auto-detected, falls back to passive
 		nickText.setText(nick);
-		descriptionText.setText(mainActivity.getprefs().getString(Constants.SETTINGS_DESCRIPTION_KEY, ""));
+		descriptionText.setText(mainActivity.getprefs().getString(Constants.SETTINGS_DESCRIPTION_KEY, Constants.DEFAULT_DESCRIPTION));
 		ipText.setText(ip);
 		activeCheckBox.setChecked(active);
 		if (savedInstanceState != null)
