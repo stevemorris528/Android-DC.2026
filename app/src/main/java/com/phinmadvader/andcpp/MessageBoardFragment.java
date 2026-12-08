@@ -46,6 +46,15 @@ public class MessageBoardFragment extends Fragment {
 		super.onDestroyView();
 	}
 
+	/** Scrolls to the newest line without moving focus (fullScroll would take focus from the type box). */
+	private void scrollToBottom() {
+		if (messageScrollView == null) return;
+		messageScrollView.post(() -> {
+			View child = messageScrollView.getChildAt(0);
+			if (child != null) messageScrollView.smoothScrollTo(0, child.getBottom());
+		});
+	}
+
 	public String getHubIp() {
 		return currentHubIp;
 	}
@@ -67,9 +76,7 @@ public class MessageBoardFragment extends Fragment {
 				msg_board.append(shown(currentHubIp, msg) + "\n");
 			}
 		}
-		if (messageScrollView != null) {
-			messageScrollView.post(() -> messageScrollView.fullScroll(View.FOCUS_DOWN));
-		}
+		scrollToBottom();
 	}
 
 	@Override
@@ -98,9 +105,7 @@ public class MessageBoardFragment extends Fragment {
 		refresh();
 		
 		// Auto scroll to bottom
-		if (messageScrollView != null) {
-			messageScrollView.post(() -> messageScrollView.fullScroll(View.FOCUS_DOWN));
-		}
+		scrollToBottom();
 
 		is_ready = true;
 		return root;
@@ -119,9 +124,7 @@ public class MessageBoardFragment extends Fragment {
 		boolean sent = mainActivity.mService.send_chat_message(currentHubIp, text);
 		if (sent) {
 			chatInputText.setText("");
-			if (messageScrollView != null) {
-				messageScrollView.post(() -> messageScrollView.fullScroll(View.FOCUS_DOWN));
-			}
+			scrollToBottom();
 		} else {
 			Toast.makeText(getActivity(), "Cannot send message: Not connected to hub.", Toast.LENGTH_SHORT).show();
 		}
@@ -138,9 +141,7 @@ public class MessageBoardFragment extends Fragment {
 		mainActivity.runOnUiThread(() -> {
 			if (msg_board != null) {
 				msg_board.append(text + "\n");
-				if (messageScrollView != null) {
-					messageScrollView.post(() -> messageScrollView.fullScroll(View.FOCUS_DOWN));
-				}
+				scrollToBottom();
 			}
 		});
 	}
