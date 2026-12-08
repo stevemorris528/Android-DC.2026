@@ -453,7 +453,7 @@ public class PublicHubsDialog {
                 conn.setConnectTimeout(15000);
                 conn.setReadTimeout(30000);
                 conn.setInstanceFollowRedirects(true);
-                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Android DC++)");
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Android DC++ " + BuildConfig.VERSION_NAME + ")");
 
                 int responseCode = conn.getResponseCode();
                 if (responseCode != HttpURLConnection.HTTP_OK) {
