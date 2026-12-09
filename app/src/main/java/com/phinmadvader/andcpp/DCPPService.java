@@ -3768,17 +3768,19 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			boolean sameAsBefore = networkKey.equals(lastNetworkKey);
 			lastNetworkKey = networkKey;
 			networkLostSinceLastConnect = false;
-			if (sameAsBefore && !networkChanged) return; // nothing new (e.g. a duplicate callback)
-
-			Log.d("andcpp", "Network connected (" + networkKey + "), triggering reconnection logic");
-			triggerReconnections();
-
 			// VPN switched on/off: incoming connections now take another path; re-check active/passive.
+			// Checked before the "nothing new" test: the network key leaves the VPN out, so a VPN on/off over
+			// the same Wi-Fi looked like "nothing new" and the mode was never re-checked.
 			boolean vpnNow = isVpnActive();
-			if (vpnNow != lastVpnActive) {
+			boolean vpnChanged = vpnNow != lastVpnActive;
+			if (vpnChanged) {
 				lastVpnActive = vpnNow;
 				redetectConnectivity(vpnNow ? "VPN turned on" : "VPN turned off");
 			}
+			if (sameAsBefore && !networkChanged && !vpnChanged) return; // nothing new (e.g. a duplicate callback)
+
+			Log.d("andcpp", "Network connected (" + networkKey + "), triggering reconnection logic");
+			triggerReconnections();
 
 			long now = System.currentTimeMillis();
 			if (networkChanged && now - lastNetworkRestartAt > 5000) {
