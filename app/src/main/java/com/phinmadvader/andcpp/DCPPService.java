@@ -3293,7 +3293,9 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 				if (!verlihub.isHidden(session.hubIp, msg.msg_s)) ret.add(msg.msg_s);
 			}
 		} else if (hub instanceof AdcHubConnection) {
-			ret.addAll(((AdcHubConnection) hub).boardMessages());
+			for (String l : ((AdcHubConnection) hub).boardMessages()) {
+				if (!verlihub.isHidden(session.hubIp, l)) ret.add(l); // Verlihub add-on's quiet replies stay out
+			}
 		}
 		return ret;
 	}
@@ -4596,9 +4598,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			socket.connect(new java.net.InetSocketAddress(session.hubIp, session.hubPort), 15000);
 		}
 		if (session.myuser != null) adc.setDescription(session.myuser.description);
+		verlihub.onAdcConnecting(session.hubIp); // Verlihub add-on: a fresh connection, forget the old one
 		adc.connect(socket, session.prefs.getNick(), session.prefs.password, session.prefs.getShare_size(), 30000);
 		if (adc.hubName() != null) rememberHubName(session, adc.hubName());
 		session.hubSoftware = adc.hubSoftware();
+		verlihub.onAdcHubSoftware(session.hubIp, adc.hubSoftware()); // Verlihub add-on: IINF VE "Verlihub ..."
 		Log.i("andcpp", "[ADC] " + session.address().toUrl() + ": logged in, " + adc.users().size() + " users"
 				+ (adc.hubSoftware() != null ? ", hub software " + adc.hubSoftware() : ""));
 	}
@@ -4802,7 +4806,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 				session.status = DCClientStatus.CONNECTED;
 				session.reconnectAttempts = 0; // Reset on success
 				postHubStatus(session, "Connected to " + session.address().toUrl());
-				if (!session.protocol.isAdc()) verlihub.onConnected(session); // Verlihub add-on: find our class
+				verlihub.onConnected(session); // Verlihub add-on: find our class (NMDC and ADC)
 				// A hub we connected to stays in the saved hubs list (until "Delete Hub"), so it survives restarts.
 				HubListFragment.saveHub(DCPPService.this, session.address().id()); // NMDC: host[:port] as before
 				ensureForeground(session.hubIp);
