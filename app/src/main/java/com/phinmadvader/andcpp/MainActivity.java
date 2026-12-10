@@ -80,6 +80,7 @@ public class MainActivity extends FragmentActivity implements
 		return hublist_fragment;
 	}
 
+	/** {@code hubIp}: a hub's key (with its port), or only its host. Chat and its Hub admin button go by the key. */
 	public void openChatForHub(String hubIp) {
 		if (tab_page_adapter == null) return;
 
@@ -90,7 +91,7 @@ public class MainActivity extends FragmentActivity implements
 		}
 
 		if (userlist_fragment != null) {
-			userlist_fragment.setHubIp(hubIp);
+			userlist_fragment.setHubIp(hostOf(hubIp)); // Users, PMs and file lists go by the host
 			tab_page_adapter.add_tab(TabPagerAdapter.TAB_USERLIST,
 					userlist_fragment, "Users", false);
 		}
@@ -118,6 +119,8 @@ public class MainActivity extends FragmentActivity implements
 
 	/** Host of the hub the user just connected from the Login or Hubs tab, until it connects. */
 	private String userConnectHost;
+	/** Its key, with the port. */
+	private String userConnectKey;
 	private long userConnectStarted;
 	private static final long USER_CONNECT_WAIT_MILLIS = 60000;
 
@@ -125,10 +128,18 @@ public class MainActivity extends FragmentActivity implements
 	 * The user connected a hub from the Login or Hubs tab: open its main chat now (while it connects), and again
 	 * once it is connected (onConnectUIChanges), so other hubs' updates can't take the chat over meanwhile.
 	 */
-	public void openChatForUserConnect(String host) {
-		userConnectHost = host;
+	public void openChatForUserConnect(com.phinvader.libjdcpp.hub.HubAddress addr) {
+		userConnectHost = addr.host;
+		userConnectKey = addr.sessionKey();
 		userConnectStarted = System.currentTimeMillis();
-		openChatForHub(host);
+		openChatForHub(userConnectKey);
+	}
+
+	/** The host of a hub key; a plain host stays as it is. */
+	private String hostOf(String hub) {
+		if (hub == null || !hub.contains(":")) return hub;
+		com.phinvader.libjdcpp.hub.HubAddress a = com.phinvader.libjdcpp.hub.HubAddress.tryParse(hub);
+		return a != null ? a.host : hub;
 	}
 
 	/** True if hubIp (a session's hub key) is the hub at host. */
@@ -1187,7 +1198,7 @@ public class MainActivity extends FragmentActivity implements
 
 		if (userHubConnected) {
 			userConnectHost = null;
-			openChatForHub(hubIp); // the hub the user connected is up: its Chat and Users tabs, staying on Chat
+			openChatForHub(userConnectKey); // the hub the user connected is up: its Chat and Users tabs, staying on Chat
 			// The hub sends its user list in the seconds after it reports connected, so Users would load
 			// (nearly) empty now: load it again a few times while it still shows this hub.
 			final String connectedHub = hubIp;
@@ -1206,7 +1217,7 @@ public class MainActivity extends FragmentActivity implements
 	private boolean isShowingConnectedHub(String shownHubIp) {
 		if (shownHubIp == null || mService == null) return false;
 		for (DCPPService.HubSession s : mService.getActiveSessions()) {
-			if (s.status == DCPPService.DCClientStatus.CONNECTED && shownHubIp.equals(s.hubIp)) return true;
+			if (s.status == DCPPService.DCClientStatus.CONNECTED && (shownHubIp.equals(s.hubIp) || shownHubIp.equals(s.key()))) return true;
 		}
 		return false;
 	}

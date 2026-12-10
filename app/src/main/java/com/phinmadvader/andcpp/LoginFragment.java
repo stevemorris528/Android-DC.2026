@@ -180,7 +180,7 @@ public class LoginFragment extends Fragment {
 		if (mainActivity != null) {
 			pendingConnectHost = addr.host; // shown as "Connected" on the button once this hub is up
 			if (mainActivity.startBackgroundService(nick, addr, true)) {
-				mainActivity.openChatForUserConnect(addr.host); // this hub's main chat, while connecting and once connected
+				mainActivity.openChatForUserConnect(addr); // this hub's main chat, while connecting and once connected
 			}
 		}
 	}

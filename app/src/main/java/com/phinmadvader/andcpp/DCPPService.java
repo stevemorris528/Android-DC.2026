@@ -202,6 +202,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			this.hubPort = port;
 		}
 
+		/** Which hub this is, by protocol, address and port: one host can have several hubs. Same as its key in sessions. */
+		public String key() {
+			return address().sessionKey();
+		}
+
 		public HubAddress address() {
 			return HubAddress.of(protocol, hubIp, hubPort);
 		}
@@ -240,6 +245,17 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	/** True if a session exists under exactly this key (no fallback to another hub, unlike getSession). */
 	public boolean hasSession(String hubKey) {
 		return hubKey != null && sessions.containsKey(hubKey);
+	}
+
+	/** The session with exactly this key ({@link HubSession#key}), never another hub's; null when there is none. */
+	public HubSession sessionByKey(String key) {
+		return key == null ? null : sessions.get(key);
+	}
+
+	/** The key of the hub that {@code hub} (a key, or only a host) stands for, or null. */
+	public String hubKey(String hub) {
+		HubSession s = hub == null ? null : sessionForUi(hub);
+		return s != null ? s.key() : null;
 	}
 
 	public HubSession getSession(String hubKey) {
@@ -2976,12 +2992,12 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		public void onCommand(DCMessage dcMessage) {
 			HubSession session = getSession(hubKey);
 			if (session != null) {
-				dcMessage.hubname_s = session.hubIp;
-				aiBot.onMainChat(session.hubIp, dcMessage.msg_s); // only watched (AI bot page: Refresh docs)
+				dcMessage.hubname_s = session.key(); // the Chat tab shows one hub, by port
+				aiBot.onMainChat(session.key(), dcMessage.msg_s); // only watched (AI bot page: Refresh docs)
 				// Verlihub admin panel: replies to its commands are kept out of the chat (they show in its console).
-				if (verlihubAdmin.onMainChat(session.hubIp, dcMessage.msg_s)) return;
+				if (verlihubAdmin.onMainChat(session.key(), dcMessage.msg_s)) return;
 				// Verlihub add-on: its own quiet requests (+myinfo, hub stats) are answered here, not in the chat.
-				if (verlihub.onMainChat(session.hubIp, dcMessage.msg_s)) return;
+				if (verlihub.onMainChat(session.key(), dcMessage.msg_s)) return;
 				if (session.board_message_handler != null)
 					session.board_message_handler.onCommand(dcMessage);
 			}
@@ -2999,9 +3015,9 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					+ " text=" + dcMessage.pm_text + (session == null ? " (no session: dropped)" : ""));
 			if (session != null) {
 				dcMessage.hubname_s = session.hubIp;
-				aiBot.onPrivateMessage(session.hubIp, dcMessage.pm_from, dcMessage.pm_text); // only watched
+				aiBot.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_text); // only watched
 				// Verlihub admin panel: a hub bot's PM answering one of its commands stays out of the PM tabs.
-				if (verlihubAdmin.onPrivateMessage(session.hubIp, dcMessage.pm_from, dcMessage.pm_text)) return;
+				if (verlihubAdmin.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_text)) return;
 				handleIncomingPrivateMessage(session, dcMessage);
 			}
 		}
@@ -3016,8 +3032,8 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			// Exact lookup: getSession() falls back to another hub when this one was removed (Delete Hub,
 			// or replaced by its secure/plain twin), and that other hub would then be "reconnected".
 			HubSession session = sessions.get(hubKey);
-			if (session != null) verlihubAdmin.onDisconnected(session.hubIp); // admin panel: drop waiting commands
-			if (session != null) aiBot.onDisconnected(session.hubIp);
+			if (session != null) verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
+			if (session != null) aiBot.onDisconnected(session.key());
 			if (session != null && session.status != DCClientStatus.DISCONNECTED) {
 				handleConnectionFailure(hubKey, session, dcMessage.quit_s);
 			}
@@ -3111,7 +3127,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			String data = msg.msg_s != null ? msg.msg_s : "";
 			if (data.isEmpty()) return;
 			HubSession ipSession = getSession(hubKey);
-			if (ipSession != null) verlihubAdmin.onUserIP(ipSession.hubIp, data); // Verlihub admin panel: user IPs
+			if (ipSession != null) verlihubAdmin.onUserIP(ipSession.key(), data); // Verlihub admin panel: user IPs
 
 			// $UserIP is a "$$"-separated list ("nick ip$$nick2 ip2$$"); many hubs end even a single
 			// entry with "$$", which used to end up in our IP ("1.2.3.4$$").
@@ -3290,11 +3306,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		HubConnection hub = session.hub;
 		if (client != null) {
 			for (DCMessage msg : client.getBoardMessages()) {
-				if (!verlihub.isHidden(session.hubIp, msg.msg_s)) ret.add(msg.msg_s);
+				if (!verlihub.isHidden(session.key(), msg.msg_s)) ret.add(msg.msg_s);
 			}
 		} else if (hub instanceof AdcHubConnection) {
 			for (String l : ((AdcHubConnection) hub).boardMessages()) {
-				if (!verlihub.isHidden(session.hubIp, l)) ret.add(l); // Verlihub add-on's quiet replies stay out
+				if (!verlihub.isHidden(session.key(), l)) ret.add(l); // Verlihub add-on's quiet replies stay out
 			}
 		}
 		return ret;
@@ -3328,7 +3344,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			DCMessage m = new DCMessage();
 			m.command = "BoardMessage";
 			m.msg_s = line;
-			m.hubname_s = session.hubIp;
+			m.hubname_s = session.key();
 			try {
 				h.onCommand(m);
 			} catch (Exception e) {
@@ -4598,11 +4614,12 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			socket.connect(new java.net.InetSocketAddress(session.hubIp, session.hubPort), 15000);
 		}
 		if (session.myuser != null) adc.setDescription(session.myuser.description);
-		verlihub.onAdcConnecting(session.hubIp); // Verlihub add-on: a fresh connection, forget the old one
+		verlihub.onAdcConnecting(session.key()); // Verlihub add-on: a fresh connection, forget the old one
 		adc.connect(socket, session.prefs.getNick(), session.prefs.password, session.prefs.getShare_size(), 30000);
 		if (adc.hubName() != null) rememberHubName(session, adc.hubName());
 		session.hubSoftware = adc.hubSoftware();
-		verlihub.onAdcHubSoftware(session.hubIp, adc.hubSoftware()); // Verlihub add-on: IINF VE "Verlihub ..."
+		verlihub.onAdcHubSoftware(session.key(), adc.hubSoftware()); // Verlihub add-on: IINF VE "Verlihub ..."
+		verlihub.onAdcHubIsUhub(session.key(), adc.isUhub()); // hub admin panel: IINF AP "uhub"
 		Log.i("andcpp", "[ADC] " + session.address().toUrl() + ": logged in, " + adc.users().size() + " users"
 				+ (adc.hubSoftware() != null ? ", hub software " + adc.hubSoftware() : ""));
 	}
@@ -4783,7 +4800,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					session.client.connect(session.hubIp, session.hubPort, session.prefs);
 				}
 				
-				verlihub.onHubLock(session.hubIp, session.client.hubPk); // Verlihub add-on: "Pk=Verlihub ..."
+				verlihub.onHubLock(session.key(), session.client.hubPk); // Verlihub add-on: "Pk=Verlihub ..."
 				session.client.bootstrap(session.myuser);
 				session.client.setCustomUserChangeHandler(new MyUserHandler(hubKey));
 				session.client.setCustomBoardMessageHandler(new MyBoardMessageHandler(hubKey));
@@ -4989,8 +5006,8 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			}
 		}
 		if (session != null) {
-			verlihubAdmin.onDisconnected(session.hubIp); // admin panel: drop waiting commands
-			aiBot.onDisconnected(session.hubIp);
+			verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
+			aiBot.onDisconnected(session.key());
 			session.shutdown();
 		}
 		manageWakeLock();
@@ -5113,7 +5130,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		for (UserCommand uc : session.userCommands) {
 			if ((uc.context & contextBit) != 0) out.add(uc);
 		}
-		out.addAll(verlihub.menuCommands(session.hubIp, contextBit)); // Verlihub add-on, filtered by your class
+		out.addAll(verlihub.menuCommands(session.key(), contextBit)); // Verlihub add-on, filtered by your class
 		return out;
 	}
 

@@ -142,8 +142,8 @@ public class HubListFragment extends Fragment {
     /** Opens the hub's chat (the row's "Open" button). */
     private void openHub(HubEntry entry) {
         HubAddress openAddr = HubAddress.tryParse(entry.hubIp);
-        String targetIp = entry.session != null ? entry.session.hubIp
-                : (openAddr != null ? openAddr.host : entry.hubIp);
+        String targetIp = entry.session != null ? entry.session.key()
+                : (openAddr != null ? openAddr.sessionKey() : entry.hubIp);
         mainActivity.openChatForHub(targetIp);
     }
 
@@ -638,7 +638,7 @@ public class HubListFragment extends Fragment {
             }
 
             if (mainActivity.startBackgroundService(nick, addr, true)) {
-                mainActivity.openChatForUserConnect(addr.host); // this hub's main chat, while connecting and once connected
+                mainActivity.openChatForUserConnect(addr); // this hub's main chat, while connecting and once connected
             }
         }
 

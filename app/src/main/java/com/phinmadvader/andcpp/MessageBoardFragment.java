@@ -35,7 +35,8 @@ public class MessageBoardFragment extends Fragment {
 					verlihubRoot.findViewById(R.id.verlihub_bar),
 					(Button) verlihubRoot.findViewById(R.id.verlihub_tools_button));
 		}
-		verlihubPanel.setHubIp(currentHubIp);
+		String key = mainActivity.mService.hubKey(currentHubIp); // this hub, by port
+		verlihubPanel.setHubIp(key != null ? key : currentHubIp);
 	}
 
 	@Override
@@ -133,9 +134,9 @@ public class MessageBoardFragment extends Fragment {
 	public void add_msg(final String hubIp, final String msg) {
 		if (msg == null) return;
 		if (currentHubIp != null && hubIp != null) {
-			if (!currentHubIp.equals(hubIp) && !currentHubIp.startsWith(hubIp) && !hubIp.startsWith(currentHubIp)) {
-				return;
-			}
+			// hubIp is the hub's key: another hub on the same host is another chat
+			String shownKey = mainActivity != null && mainActivity.mService != null ? mainActivity.mService.hubKey(currentHubIp) : null;
+			if (!hubIp.equals(shownKey != null ? shownKey : currentHubIp)) return;
 		}
 		final String text = shown(hubIp != null ? hubIp : currentHubIp, msg);
 		mainActivity.runOnUiThread(() -> {

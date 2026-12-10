@@ -100,6 +100,17 @@ public final class AdcHubConnection implements HubConnection {
     private volatile String hubName;
     private volatile String hubTopic;
     private volatile String hubSoftware;
+    private volatile String hubApp;
+
+    /** uHub: 2 chat lines (commands, chat, PMs) in any 6.5 seconds, or it drops them. */
+    private final FloodQueue flood = new FloodQueue(2, 6500, FloodQueue.SYSTEM);
+    /** True while a message from the hub itself (IMSG) is being passed on. */
+    private volatile boolean hubMessage;
+
+    /** Told when a chat line is about to be sent (true), or that it never will be (false). Not on the main thread. */
+    public interface SendState {
+        void sending(boolean ok);
+    }
 
     private final CountDownLatch loginDone = new CountDownLatch(1);
     private volatile boolean loggedIn;
@@ -275,6 +286,7 @@ public final class AdcHubConnection implements HubConnection {
                 hubName = orDefault(c.named("NI"), hubName);
                 hubTopic = orDefault(c.named("DE"), hubTopic);
                 hubSoftware = orDefault(c.named("VE"), hubSoftware);
+                hubApp = orDefault(c.named("AP"), hubApp);
                 listener.onHubInfo(hubName, hubTopic);
                 break;
             case "IGPA":
@@ -294,7 +306,14 @@ public final class AdcHubConnection implements HubConnection {
                 break;
             case "IMSG": {
                 String text = c.param(0);
-                if (text != null) addChat("<" + (hubName != null ? hubName : "Hub") + "> " + text);
+                if (text != null) {
+                    hubMessage = true;
+                    try {
+                        addChat("<" + (hubName != null ? hubName : "Hub") + "> " + text);
+                    } finally {
+                        hubMessage = false;
+                    }
+                }
                 break;
             }
             case "EMSG":
@@ -711,25 +730,74 @@ public final class AdcHubConnection implements HubConnection {
         return hubSoftware;
     }
 
+    /** IINF AP: the name of the hub software ("uhub"), when the hub sends it. */
+    public String hubApp() {
+        return hubApp;
+    }
+
+    /** This hub runs uHub. */
+    public boolean isUhub() {
+        return isUhub(hubApp, hubSoftware);
+    }
+
+    /** uHub: IINF AP is "uhub", or VE starts with it. */
+    public static boolean isUhub(String ap, String ve) {
+        return (ap != null && ap.trim().equalsIgnoreCase("uhub"))
+                || (ve != null && ve.trim().toLowerCase(Locale.ROOT).startsWith("uhub"));
+    }
+
+    /** During onMainChat: the line comes from the hub itself, not from a user who has the hub's name. */
+    public boolean isHubMessage() {
+        return hubMessage;
+    }
+
+    /** Takes a line (the newest one like it) out of the main chat kept for a chat view opened later. */
+    public void dropBoardLine(String line) {
+        synchronized (board) {
+            board.removeLastOccurrence(line);
+        }
+    }
+
     public String mySid() {
         return mySid;
     }
 
     @Override
     public void sendMainChat(DCUser me, String text) {
+        sendMainChat(me, text, null);
+    }
+
+    /** As above; on uHub the line may have to wait: {@code state} hears when it goes out. */
+    public void sendMainChat(DCUser me, String text, SendState state) {
         String t = text.trim();
-        if (t.isEmpty() || mySid == null) return;
+        if (t.isEmpty() || mySid == null) {
+            if (state != null) state.sending(false);
+            return;
+        }
         boolean isMe = t.startsWith("/me ");
         AdcCommand.Builder b = AdcCommand.of('B', "MSG").from(mySid).param(isMe ? t.substring(4) : t);
         if (isMe) b.named("ME", "1");
-        send(b.build());
+        sendChatLine(b.build().toString(), state);
+    }
+
+    /** A chat line, command or PM: sent at once, except on uHub, where too many too fast wait their turn. */
+    private void sendChatLine(final String line, final SendState state) {
+        if (!isUhub()) {
+            if (state != null) state.sending(true);
+            sendRawLine(line);
+            return;
+        }
+        flood.add(ok -> {
+            if (state != null) state.sending(ok);
+            if (ok) sendRawLine(line);
+        });
     }
 
     @Override
     public void sendPrivate(DCUser me, String toNick, String text) {
         String to = sidOf(toNick);
         if (to == null) throw new IllegalStateException(toNick + " is not on the hub");
-        send(AdcCommand.of('E', "MSG").from(mySid).to(to).param(text.trim()).named("PM", mySid).build());
+        sendChatLine(AdcCommand.of('E', "MSG").from(mySid).to(to).param(text.trim()).named("PM", mySid).build().toString(), null);
     }
 
     @Override
@@ -841,7 +909,9 @@ public final class AdcHubConnection implements HubConnection {
     /** A command from the hub's menu: already ADC text, sent as is. */
     @Override
     public void sendHubCommand(String rawCommand) {
-        sendRawLine(rawCommand.endsWith("\n") ? rawCommand.substring(0, rawCommand.length() - 1) : rawCommand);
+        String line = rawCommand.endsWith("\n") ? rawCommand.substring(0, rawCommand.length() - 1) : rawCommand;
+        if (line.startsWith("MSG ", 1)) sendChatLine(line, null); // a chat line or PM
+        else sendRawLine(line);
     }
 
     @Override
@@ -935,6 +1005,7 @@ public final class AdcHubConnection implements HubConnection {
     }
 
     private void closeQuietly() {
+        flood.close(); // lines still waiting are never sent
         final Socket s = socket;
         if (s == null) return;
         if (s instanceof javax.net.ssl.SSLSocket) {
