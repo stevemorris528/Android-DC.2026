@@ -47,10 +47,11 @@ saved hubs, survive a reinstall through the settings backup in `Download/Android
 - Preserved and extended the original AnDCpp networking library.
 - ADC, ADCS and NMDCS hubs (see above).
 
-- Add Verlihub hub admin controls
+- Add hub admin controls
 
-On Verlihub hubs, a "Hub admin" button opens a full-screen admin panel:
+On Verlihub and uHub hubs (detected automatically), a "Hub admin" button opens a full-screen admin panel:
 - Live hub stats: CPU, RAM, users, share, load, uptime
+- Shows only the features each hub supports (uHub does not send CPU and RAM, so those tiles are hidden)
 - Hub control: reload, restart, stop, hublist, broadcast, topic
 - User moderation: kick, ban, temp ban, gag, get IP, register, change class
 - Hub settings: name, description, owner, max users, min share

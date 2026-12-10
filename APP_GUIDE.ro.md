@@ -34,7 +34,7 @@ Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.
 10. [Mod activ și pasiv, VPN și PIA](#s10)
 11. [Rulare în fundal, notificări și oprire](#s11)
 12. [Backup, reinstalare și actualizări](#s12)
-13. [Add-on Verlihub și panoul Hub admin (operatori)](#s13)
+13. [Panoul Hub admin (operatori)](#s13)
 14. [Pagina AI bot (hub admin) — controlul botului AI](#s14)
 15. [Fișiere și foldere folosite de aplicație](#s15)
 16. [Întrebări frecvente și depanare](#s16)
@@ -146,7 +146,7 @@ Dacă nu e setat niciun nick pentru un hub (aici sau în Login), Connect deschid
 ### 3.4 Chat (chatul principal al hubului)
 - Arată chatul principal al hubului ales (cu mai multe huburi conectate, rămâne pe hubul ales).
 - Scrie în **Type a message...** și apasă **Send** (sau Send/Enter de pe tastatură). `/me` funcționează pe huburile ADC.
-- Un buton **Hub admin ›** apare deasupra chatului **doar pe huburile Verlihub unde ești Operator sau mai sus**
+- Un buton **Hub admin ›** apare deasupra chatului **doar pe huburile Verlihub și uHub unde ești Operator sau mai sus**
   ([secțiunea 13](#s13)).
 
 ### 3.5 Users
@@ -430,18 +430,18 @@ aplicație instalată din afara Play. Urmează pașii pe **telefon**.
 ---
 
 <a id="s13"></a>
-## 13. Add-on Verlihub și panoul Hub admin (operatori)
+## 13. Panoul Hub admin (operatori)
 
-Pentru huburile NMDC **Verlihub** (detectate după software-ul hubului). Totul se trimite prin conexiunea aplicației
+Pentru huburile **Verlihub** (NMDC) și **uHub** (ADC). Aplicația detectează software-ul fiecărui hub și alege automat Hub admin-ul potrivit, de la un hub la altul. Totul se trimite prin conexiunea aplicației
 la hub ca și comenzi normale de operator; nimic nu se trimite la alte huburi.
 
-### 13.1 Rangul tău
+### 13.1 Rangul tău — Verlihub
 La conectare aplicația trimite discret `+myinfo` și îți citește clasa. Clase: Guest, Registered, VIP, Operator,
 Cheef, Admin, Master. Dacă e necunoscută, folosește Operator când ești în lista de operatori, altfel Guest. Modul
 add-on pe hub: **Auto (only on Verlihub hubs)**, **Always on**, **Off**. Îți poți seta și manual rangul (doar
 nivelul tău sau mai jos).
 
-### 13.2 Comenzi de hub (fila Users → utilizator → Hub commands)
+### 13.2 Comenzi de hub (fila Users → utilizator → Hub commands) — Verlihub
 Comenzile permise de rangul tău apar sub **Verlihub ›**, de exemplu:
 - Toți: Help, My info, My IP, About this hub, Register me; Registered: Change my password.
 - VIP+: Kick. Operator+: Get IP / host / info, Kick, Drop, Gag/Ungag, Ban, Temp ban, Unban, Set topic, Hide me.
@@ -451,9 +451,13 @@ Comenzile permise de rangul tău apar sub **Verlihub ›**, de exemplu:
   pornit din aplicație).
 
 ### 13.3 Panoul Hub admin
-Se deschide cu butonul **Hub admin ›** de deasupra Chat-ului (Operator sau mai sus pe un hub Verlihub). Un panou
-pe tot ecranul "Verlihub Admin" cu un sertar **☰**, un punct de stare (Online / Connecting… / Offline / Error) și
+Se deschide cu butonul **Hub admin ›** de deasupra Chat-ului (Operator sau mai sus pe un hub Verlihub sau uHub). Un panou
+pe tot ecranul "Hub admin" cu un sertar **☰**, un punct de stare (Online / Connecting… / Offline / Error) și
 **⟳ Reload hub**. Include **controlul botului AI** (pagina AI bot, secțiunea 14). Pagini:
+
+Fiecare software de hub are funcții diferite; panoul arată doar paginile și casetele pe care hubul respectiv le acceptă.
+
+**Pe huburile Verlihub:**
 
 | Pagină | Ce poți face |
 |---|---|
@@ -467,6 +471,17 @@ pe tot ecranul "Verlihub Admin" cu un sertar **☰**, un punct de stare (Online 
 | **Chat & console** | Chatul principal, PM-urile și răspunsurile hubului într-un singur loc; trimiți în chatul principal, un PM sau o comandă de hub |
 | **Connection** | Adresa/nickul/parola vin din fila Hubs a aplicației; **Connect**, **Disconnect**; Avansat: nick de operator, nickul botului hubului, prefixul comenzilor, codificare, TLS (nmdcs) |
 | **AI bot** | **Controlul botului AI:** stare, repornirea botului, reîmprospătarea documentației; rulezi quizul și clasamentul; editezi informațiile suplimentare ale botului; setezi personalitatea, regulile și mesajele (10 limbi), cine poate vorbi cu el, modelul AI, limitele de cheltuieli și cheia API; chat de test și jurnalul de chat. Vezi [secțiunea 14](#s14) |
+
+**Pe huburile uHub:** uHub nu trimite CPU și RAM, așa că acele casete sunt ascunse. Nu există nici MOTD & docs, Welcome PM, Hublists, Hub settings, comenzile **Verlihub ›**, Restart hub sau Restart bot. Pagini:
+
+| Pagina | Ce poți face |
+|---|---|
+| **Dashboard** | Casete: Users online, Operators online, Total share, AI bot, Hub users / limit, Hub network, Hub uptime, Last hub reply. Acțiuni rapide: Broadcast, Change topic, Reset topic, Show topic, Kick / ban / redirect, Unban (nick, CID, IP), Registered users, Find by IP, AI bot, Chat history, Clear chat history, Hub log, Log level, Hub statistics, Uptime, Version, My IP, Commands, Reload hub, Shut down hub (Shut down hub cere confirmare; apoi hubul trebuie pornit din nou pe PC-ul hubului) |
+| **Users** | Apasă pe un utilizator: PM, IP, Register, Redirect (`adcs://host:port`), Kick, Ban (1 hour / 1 day / 1 week / 30 days / Permanent) — kick și ban cu motiv |
+| **Registered users** | Adaugă utilizator (nick, level, password, **Generate**), **⟳ Refresh**; apasă pe un cont: Change level, New password, Delete. Niveluri: `user`, `operator`, `super`, `admin`, `bot`, `ubot`, `opbot`, `opubot` |
+| **AI bot** | Vezi [secțiunea 14](#s14), fără Restart bot |
+| **Chat & console** | Chatul principal, comenzile hubului, PM-urile și răspunsurile hubului într-un singur loc |
+| **Connection** | Alege hubul; **Connect**, **Disconnect**; Advanced |
 
 ---
 
@@ -570,10 +585,11 @@ același lucru: ⋮ → bifează **WiFi Only** ca să blochezi descărcările ș
 mobile așteaptă.
 
 **Are aplicația un panou Hub admin? Suportă aplicația funcții de administrare a hubului?** Da. Android-DC++ are
-funcții de administrare a hubului: pe huburile Verlihub pentru Operator sau mai sus: butonul **Hub admin ›** de
+funcții de administrare a hubului: pe huburile Verlihub și uHub pentru Operator sau mai sus: butonul **Hub admin ›** de
 deasupra Chat-ului. Acoperă dashboard-ul, MOTD și documente, welcome PM, utilizatori și banuri, conturi
 înregistrate, hublist-uri, setările hubului, consola de chat și **controlul botului AI** (pornești/oprești botul AI
 al hubului și îl configurezi; modificările necesită clasa Master).
+Pe huburile uHub panoul arată doar ce acceptă uHub (fără casete CPU și RAM, MOTD, welcome PM, hublists sau setări ale hubului).
 
 **Întrebările despre „aplicație”, „ea” sau „Android-DC++”** se referă la aplicația Android-DC++, nu la hubul pe
 care discută utilizatorul. Răspunde ce poate face aplicația.
@@ -628,7 +644,7 @@ https://androiddc.ddns.net/
 
 **Unde găsesc CID-ul / keyprint-ul meu?** ⋮ → About → Copy CID & keyprint.
 
-**Nu apare butonul Hub admin** — doar pe huburile Verlihub unde ești Operator sau mai sus.
+**Nu apare butonul Hub admin** — doar pe huburile Verlihub și uHub unde ești Operator sau mai sus.
 
 **Schimb tema / culoarea?** Settings → Theme / Accent colour.
 

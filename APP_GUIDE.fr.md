@@ -35,7 +35,7 @@ Guide pour les utilisateurs, rédigé à partir du code source de l'appli, versi
 10. [Mode actif et passif, VPN et PIA](#s10)
 11. [Fonctionnement en arrière-plan, notifications et arrêt](#s11)
 12. [Sauvegarde, réinstallation et mises à jour](#s12)
-13. [Module Verlihub et panneau Hub admin (opérateurs)](#s13)
+13. [Panneau Hub admin (opérateurs)](#s13)
 14. [Page AI bot (hub admin) — contrôle du bot IA](#s14)
 15. [Fichiers et dossiers utilisés par l'appli](#s15)
 16. [FAQ et dépannage](#s16)
@@ -149,7 +149,7 @@ Si aucun pseudo n'est défini pour un hub (ici ou dans Login), Connect ouvre d'a
 - Affiche le chat principal du hub choisi (avec plusieurs hubs connectés, il reste sur celui que vous avez choisi).
 - Écrivez dans **Type a message...** et appuyez sur **Send** (ou Envoyer/Entrée du clavier). `/me` fonctionne sur
   les hubs ADC.
-- Un bouton **Hub admin ›** apparaît au-dessus du chat **seulement sur les hubs Verlihub où vous êtes Operator ou
+- Un bouton **Hub admin ›** apparaît au-dessus du chat **seulement sur les hubs Verlihub et uHub où vous êtes Operator ou
   plus** ([section 13](#s13)).
 
 ### 3.5 Users
@@ -442,18 +442,18 @@ pour toute appli installée hors de Play. Suivez ces étapes sur le **téléphon
 ---
 
 <a id="s13"></a>
-## 13. Module Verlihub et panneau Hub admin (opérateurs)
+## 13. Panneau Hub admin (opérateurs)
 
-Pour les hubs NMDC **Verlihub** (détectés d'après le logiciel du hub). Tout est envoyé par la connexion de l'appli au
+Pour les hubs **Verlihub** (NMDC) et **uHub** (ADC). L'appli détecte le logiciel de chaque hub et choisit automatiquement le bon Hub admin, d'un hub à l'autre. Tout est envoyé par la connexion de l'appli au
 hub sous forme de commandes d'opérateur normales ; rien n'est envoyé à d'autres hubs.
 
-### 13.1 Votre rang
+### 13.1 Votre rang — Verlihub
 À la connexion, l'appli envoie discrètement `+myinfo` et lit votre classe. Classes : Guest, Registered, VIP,
 Operator, Cheef, Admin, Master. Si elle est inconnue, Operator est utilisé quand vous êtes dans la liste des
 opérateurs, sinon Guest. Mode du module par hub : **Auto (only on Verlihub hubs)**, **Always on**, **Off**. Vous
 pouvez aussi fixer votre rang à la main (votre niveau ou inférieur seulement).
 
-### 13.2 Commandes du hub (onglet Users → utilisateur → Hub commands)
+### 13.2 Commandes du hub (onglet Users → utilisateur → Hub commands) — Verlihub
 Les commandes autorisées par votre rang sont sous **Verlihub ›**, par exemple :
 - Tous : Help, My info, My IP, About this hub, Register me ; Registered : Change my password.
 - VIP+ : Kick. Operator+ : Get IP / host / info, Kick, Drop, Gag/Ungag, Ban, Temp ban, Unban, Set topic, Hide me.
@@ -463,9 +463,13 @@ Les commandes autorisées par votre rang sont sous **Verlihub ›**, par exemple
   peut pas être redémarré depuis l'appli).
 
 ### 13.3 Panneau Hub admin
-S'ouvre avec le bouton **Hub admin ›** au-dessus du Chat (Operator ou plus sur un hub Verlihub). Un panneau plein
-écran "Verlihub Admin" avec un tiroir **☰**, un point d'état (Online / Connecting… / Offline / Error) et
+S'ouvre avec le bouton **Hub admin ›** au-dessus du Chat (Operator ou plus sur un hub Verlihub ou uHub). Un panneau plein
+écran "Hub admin" avec un tiroir **☰**, un point d'état (Online / Connecting… / Offline / Error) et
 **⟳ Reload hub**. Il comprend le **contrôle du bot IA** (la page AI bot, section 14). Pages :
+
+Chaque logiciel de hub a des fonctions différentes ; le panneau n'affiche que les pages et tuiles prises en charge par ce hub.
+
+**Sur les hubs Verlihub :**
 
 | Page | Ce que vous pouvez faire |
 |---|---|
@@ -479,6 +483,17 @@ S'ouvre avec le bouton **Hub admin ›** au-dessus du Chat (Operator ou plus sur
 | **Chat & console** | Chat principal, MP et réponses du hub au même endroit ; envoyer au chat principal, un MP ou une commande du hub |
 | **Connection** | Adresse/pseudo/mot de passe viennent de l'onglet Hubs de l'appli ; **Connect**, **Disconnect** ; Avancé : pseudo d'opérateur, pseudo du bot du hub, préfixe des commandes, encodage, TLS (nmdcs) |
 | **AI bot** | **Contrôle du bot IA :** état, redémarrer le bot, actualiser la documentation ; quiz et classement ; modifier les infos supplémentaires du bot ; personnalité, règles et messages (10 langues), qui peut lui parler, modèle d'IA, plafonds de dépenses et clé API ; chat de test et journal du chat. Voir [section 14](#s14) |
+
+**Sur les hubs uHub :** uHub n'envoie ni CPU ni RAM, ces tuiles sont donc masquées. MOTD & docs, Welcome PM, Hublists, Hub settings, les commandes **Verlihub ›**, Restart hub et Restart bot n'y sont pas non plus. Pages :
+
+| Page | Ce que vous pouvez faire |
+|---|---|
+| **Dashboard** | Tuiles: Users online, Operators online, Total share, AI bot, Hub users / limit, Hub network, Hub uptime, Last hub reply. Actions rapides: Broadcast, Change topic, Reset topic, Show topic, Kick / ban / redirect, Unban (nick, CID, IP), Registered users, Find by IP, AI bot, Chat history, Clear chat history, Hub log, Log level, Hub statistics, Uptime, Version, My IP, Commands, Reload hub, Shut down hub (Shut down hub demande confirmation ; le hub doit ensuite être relancé sur son PC) |
+| **Users** | Appuyez sur un utilisateur: PM, IP, Register, Redirect (`adcs://host:port`), Kick, Ban (1 hour / 1 day / 1 week / 30 days / Permanent) — kick et ban avec motif |
+| **Registered users** | Ajouter un utilisateur (nick, level, password, **Generate**), **⟳ Refresh**; appuyez sur un compte: Change level, New password, Delete. Niveaux: `user`, `operator`, `super`, `admin`, `bot`, `ubot`, `opbot`, `opubot` |
+| **AI bot** | Voir [section 14](#s14), sans Restart bot |
+| **Chat & console** | Chat principal, commandes du hub, MP et réponses du hub au même endroit |
+| **Connection** | Choisir le hub ; **Connect**, **Disconnect** ; Advanced |
 
 ---
 
@@ -584,10 +599,11 @@ dire la même chose : ⋮ → cochez **WiFi Only** pour limiter téléchargement
 mobiles, ils attendent.
 
 **L'appli a-t-elle un panneau Hub admin ? L'appli prend-elle en charge des fonctions d'administration de hub ?** Oui.
-Android-DC++ a des fonctions d'administration de hub : sur les hubs Verlihub pour Operator ou plus : bouton
+Android-DC++ a des fonctions d'administration de hub : sur les hubs Verlihub et uHub pour Operator ou plus : bouton
 **Hub admin ›** au-dessus du Chat. Il couvre le tableau de bord, MOTD et documents, welcome PM, utilisateurs et
 bannissements, comptes enregistrés, hublists, réglages du hub, console de chat et **contrôle du bot IA**
 (activer/désactiver le bot IA du hub et le configurer ; les modifications nécessitent la classe Master).
+Sur les hubs uHub, le panneau n'affiche que ce que uHub prend en charge (pas de tuiles CPU et RAM, MOTD, welcome PM, hublists ni réglages du hub).
 
 **Les questions sur « l'appli », « elle » ou « Android-DC++ »** portent sur l'appli Android-DC++, pas sur le hub où
 discute l'utilisateur. Répondez sur ce que l'appli sait faire.
@@ -646,7 +662,7 @@ https://androiddc.ddns.net/
 
 **Où trouver mon CID / keyprint ?** ⋮ → About → Copy CID & keyprint.
 
-**Le bouton Hub admin n'apparaît pas** — seulement sur les hubs Verlihub où vous êtes Operator ou plus.
+**Le bouton Hub admin n'apparaît pas** — seulement sur les hubs Verlihub et uHub où vous êtes Operator ou plus.
 
 **Changer de thème / couleur ?** Settings → Theme / Accent colour.
 

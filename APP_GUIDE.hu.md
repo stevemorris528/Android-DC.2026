@@ -34,7 +34,7 @@ A gombok, fülek és menük neve angolul maradt, ahogy az alkalmazásban is megj
 10. [Aktív és passzív mód, VPN és PIA](#s10)
 11. [Futás a háttérben, értesítések és leállítás](#s11)
 12. [Mentés, újratelepítés és frissítések](#s12)
-13. [Verlihub-bővítmény és a Hub admin panel (operátorok)](#s13)
+13. [Hub admin panel (operátorok)](#s13)
 14. [Az AI bot oldal (Hub admin) — AI bot vezérlés](#s14)
 15. [Az alkalmazás által használt fájlok és mappák](#s15)
 16. [GYIK és hibaelhárítás](#s16)
@@ -150,7 +150,7 @@ Ha a hubhoz nincs nick beállítva (sem itt, sem a Login fülön), a Connect el�
 - A kiválasztott hub fő chatjét mutatja (több csatlakozott hub esetén a választott hubon marad).
 - Írj a **Type a message...** mezőbe, és koppints a **Send** gombra (vagy a billentyűzet Küldés/Enter gombjára).
   ADC hubokon a `/me` is működik.
-- A chat fölött egy **Hub admin ›** gomb jelenik meg, **de csak Verlihub hubokon, ahol legalább Operator vagy**
+- A chat fölött egy **Hub admin ›** gomb jelenik meg, **de csak Verlihub és uHub hubokon, ahol legalább Operator vagy**
   ([13. rész](#s13)).
 
 ### 3.5 Users
@@ -433,18 +433,18 @@ telepített alkalmazásnál így van. Kövesd ezeket a lépéseket a **telefonon
 ---
 
 <a id="s13"></a>
-## 13. Verlihub-bővítmény és a Hub admin panel (operátorok)
+## 13. Hub admin panel (operátorok)
 
-**Verlihub** NMDC hubokhoz (a hub szoftveréből ismeri fel). Minden az alkalmazás saját hubkapcsolatán megy, normál
+**Verlihub** (NMDC) és **uHub** (ADC) hubokhoz. Az alkalmazás felismeri az egyes hubok szoftverét, és hubról hubra automatikusan a megfelelő Hub admint választja. Minden az alkalmazás saját hubkapcsolatán megy, normál
 operátorparancsként; más hubokra semmi nem kerül.
 
-### 13.1 A rangod
+### 13.1 A rangod — Verlihub
 Csatlakozáskor az alkalmazás csendben elküldi a `+myinfo` parancsot, és kiolvassa az osztályodat. Osztályok: Guest,
 Registered, VIP, Operator, Cheef, Admin, Master. Ha ismeretlen, Operatort használ, ha szerepelsz az op-listán, különben
 Guestet. A bővítmény módja hubonként: **Auto (only on Verlihub hubs)**, **Always on**, **Off**. A rangodat kézzel is
 beállíthatod (csak a saját szintedre vagy alacsonyabbra).
 
-### 13.2 Hubparancsok (Users fül → felhasználó → Hub commands)
+### 13.2 Hubparancsok (Users fül → felhasználó → Hub commands) — Verlihub
 A rangod által engedett parancsok a **Verlihub ›** alatt jelennek meg, például:
 - Mindenki: Help, My info, My IP, About this hub, Register me; Registered: Change my password.
 - VIP+: Kick. Operator+: Get IP / host / info, Kick, Drop, Gag/Ungag, Ban, Temp ban, Unban, Set topic, Hide me.
@@ -454,9 +454,13 @@ A rangod által engedett parancsok a **Verlihub ›** alatt jelennek meg, péld�
   indítható el az alkalmazásból).
 
 ### 13.3 Hub admin panel
-A Chat fölötti **Hub admin ›** gombbal nyílik (legalább Operator egy Verlihub hubon). Teljes képernyős
-"Verlihub Admin" panel **☰** oldalmenüvel, állapotjelzővel (Online / Connecting… / Offline / Error) és
+A Chat fölötti **Hub admin ›** gombbal nyílik (legalább Operator egy Verlihub vagy uHub hubon). Teljes képernyős
+"Hub admin" panel **☰** oldalmenüvel, állapotjelzővel (Online / Connecting… / Offline / Error) és
 **⟳ Reload hub** gombbal. Tartalmazza az **AI bot vezérlést** (az AI bot oldal, 14. rész). Oldalak:
+
+Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat és csempéket mutatja, amelyeket az adott hub támogat.
+
+**Verlihub hubokon:**
 
 | Oldal | Mit tehetsz |
 |---|---|
@@ -470,6 +474,17 @@ A Chat fölötti **Hub admin ›** gombbal nyílik (legalább Operator egy Verli
 | **Chat & console** | Fő chat, PM-ek és hubválaszok egy helyen; küldés a fő chatre, PM-ben vagy hubparancsként |
 | **Connection** | A cím/nick/jelszó az alkalmazás Hubs füléről jön; **Connect**, **Disconnect**; Advanced: operátor nick, hubbot nick, parancselőtag, kódolás, TLS (nmdcs) |
 | **AI bot** | **AI bot vezérlés:** állapot, bot újraindítása, dokumentumok frissítése; kvíz és ranglista; a bot kiegészítő információinak szerkesztése; személyiség, szabályok és üzenetek (10 nyelven), ki chatelhet vele, AI modell, költségkorlátok és API-kulcs; tesztchat és a chatnapló megtekintése. Lásd a [14. részt](#s14) |
+
+**uHub hubokon:** a uHub nem küld CPU- és RAM-adatot, ezért ezek a csempék rejtve vannak. A MOTD & docs, Welcome PM, Hublists, Hub settings, a **Verlihub ›** parancsok, a Restart hub és a Restart bot sincs ott. Oldalak:
+
+| Oldal | Mit tehetsz |
+|---|---|
+| **Dashboard** | Csempék: Users online, Operators online, Total share, AI bot, Hub users / limit, Hub network, Hub uptime, Last hub reply. Gyorsműveletek: Broadcast, Change topic, Reset topic, Show topic, Kick / ban / redirect, Unban (nick, CID, IP), Registered users, Find by IP, AI bot, Chat history, Clear chat history, Hub log, Log level, Hub statistics, Uptime, Version, My IP, Commands, Reload hub, Shut down hub (a Shut down hub előbb rákérdez; a hubot utána a hub PC-jén kell újraindítani) |
+| **Users** | Koppints egy felhasználóra: PM, IP, Register, Redirect (`adcs://host:port`), Kick, Ban (1 hour / 1 day / 1 week / 30 days / Permanent) — a kickhez és a banhoz indok adható |
+| **Registered users** | Új felhasználó hozzáadása (nick, level, password, **Generate**), **⟳ Refresh**; koppints egy fiókra: Change level, New password, Delete. Szintek: `user`, `operator`, `super`, `admin`, `bot`, `ubot`, `opbot`, `opubot` |
+| **AI bot** | Lásd a [14. részt](#s14), Restart bot nélkül |
+| **Chat & console** | Fő chat, hubparancsok, PM-ek és hubválaszok egy helyen |
+| **Connection** | Hub kiválasztása; **Connect**, **Disconnect**; Advanced |
 
 ---
 
@@ -566,7 +581,8 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 
 **Van az alkalmazásnak Wi-Fi zárja? (csak Wi-Fi)** Igen. Ebben az alkalmazásban a "Wi-Fi zár" és a "WiFi Only" ugyanazt jelenti: ⋮ → jelöld be a **WiFi Only** lehetőséget, hogy a letöltések és feltöltések csak Wi-Fi/Ethernet kapcsolaton menjenek. Mobiladaton várnak.
 
-**Van az alkalmazásnak Hub admin panelje? Támogatja a hubadminisztrációs funkciókat?** Igen. Az Android-DC++ hubadminisztrációs funkciókkal rendelkezik: Verlihub hubokon, legalább Operator rangtól: **Hub admin ›** gomb a Chat fölött. Tartalmazza a dashboardot, a MOTD-t és dokumentumokat, az üdvözlő PM-et, a felhasználókat és tiltásokat, a regisztrált fiókokat, a hublistákat, a hubbeállításokat, a chatkonzolt és az **AI bot vezérlést** (a hub AI botjának be-/kikapcsolása és beállítása; a módosításhoz Master osztály kell).
+**Van az alkalmazásnak Hub admin panelje? Támogatja a hubadminisztrációs funkciókat?** Igen. Az Android-DC++ hubadminisztrációs funkciókkal rendelkezik: Verlihub és uHub hubokon, legalább Operator rangtól: **Hub admin ›** gomb a Chat fölött. Tartalmazza a dashboardot, a MOTD-t és dokumentumokat, az üdvözlő PM-et, a felhasználókat és tiltásokat, a regisztrált fiókokat, a hublistákat, a hubbeállításokat, a chatkonzolt és az **AI bot vezérlést** (a hub AI botjának be-/kikapcsolása és beállítása; a módosításhoz Master osztály kell).
+uHub hubokon a panel csak azt mutatja, amit a uHub támogat (nincs CPU- és RAM-csempe, MOTD, üdvözlő PM, hublista és hubbeállítás).
 
 **Az "alkalmazásról", "róla" vagy az "Android-DC++"-ról szóló kérdések** az Android-DC++ alkalmazásra vonatkoznak, nem arra a hubra, amelyen a felhasználó éppen chatel. Arra válaszolj, amit az alkalmazás tud.
 
@@ -622,7 +638,7 @@ https://androiddc.ddns.net/
 
 **Hol találom a CID-emet / keyprintemet?** ⋮ → About → Copy CID & keyprint.
 
-**Nem látszik a Hub admin gomb** — csak Verlihub hubokon jelenik meg, ahol legalább Operator vagy.
+**Nem látszik a Hub admin gomb** — csak Verlihub és uHub hubokon jelenik meg, ahol legalább Operator vagy.
 
 **Téma / szín módosítása?** Settings → Theme / Accent colour.
 
