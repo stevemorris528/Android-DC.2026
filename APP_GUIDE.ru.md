@@ -146,7 +146,7 @@ Connect. Ошибки: "Invalid Nickname", "Invalid Address", "Please connect to
 ### 3.4 Chat (главный чат хаба)
 - Показывает главный чат выбранного хаба (при нескольких подключённых хабах остаётся на выбранном).
 - Пишите в **Type a message...** и нажмите **Send** (или Send/Enter на клавиатуре). `/me` работает на хабах ADC.
-- Кнопка **Hub admin ›** появляется над чатом **только на хабах Verlihub, uHub и YnHub, где вы Operator или выше**
+- Кнопка **Hub admin ›** появляется над чатом **только на хабах Verlihub, uHub, YnHub и PtokaX, где вы Operator или выше**
   ([раздел 13](#s13)).
 
 ### 3.5 Users
@@ -426,7 +426,7 @@ Android-DC++ нет в Google Play, поэтому Android показывает 
 
 *(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
-Для хабов **Verlihub** (NMDC), **uHub** (ADC) и **YnHub** (NMDC). Приложение определяет ПО каждого хаба и автоматически выбирает нужный Hub admin при переходе от хаба к хабу. Всё отправляется через подключение приложения к хабу как
+Для хабов **Verlihub** (NMDC), **uHub** (ADC), **YnHub** (NMDC) и **PtokaX** (NMDC). Приложение определяет ПО каждого хаба и автоматически выбирает нужный Hub admin при переходе от хаба к хабу. Всё отправляется через подключение приложения к хабу как
 обычные команды оператора; на другие хабы ничего не отправляется.
 
 ### 13.1 Ваш ранг — Verlihub
@@ -445,7 +445,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
   нельзя запустить из приложения).
 
 ### 13.3 Панель Hub admin
-Открывается кнопкой **Hub admin ›** над Chat (Operator или выше на хабе Verlihub, uHub или YnHub). Полноэкранная панель
+Открывается кнопкой **Hub admin ›** над Chat (Operator или выше на хабе Verlihub, uHub, YnHub или PtokaX). Полноэкранная панель
 "Hub admin" с выдвижным меню **☰**, точкой состояния (Online / Connecting… / Offline / Error) и
 **⟳ Reload hub**. Включает **управление ИИ-ботом** (страница AI bot, раздел 14). Страницы:
 
@@ -493,6 +493,29 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | MOTD и другие тексты хаба: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | См. [раздел 14](#s14), без Restart bot |
+| **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
+| **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
+
+**На хабах PtokaX:** Плитки CPU и RAM не показываются. Страница или кнопка появляется, только если ваш аккаунт может использовать её команду на этом хабе. Вверху нет кнопки перезагрузки; также нет MOTD & docs, Welcome PM, Hublists, Hub settings, команд **Verlihub ›** и Restart bot. В PtokaX нет TLS.
+
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
+
+**Для правильного редактирования пользователей PtokaX нужен скрипт.** Без [hubadmin.lua](https://github.com/stevemorris528/ptokax_hubadmin_lula-) на хабе приложение не может показать список аккаунтов хаба, сменить профиль, задать пароль другому пользователю или переименовать аккаунт. Установка:
+
+1. На ПК хаба скачайте `hubadmin.lua` с https://github.com/stevemorris528/ptokax_hubadmin_lula- и скопируйте в папку `scripts` PtokaX.
+2. В приложении откройте Hub admin → **Scripts**, введите `hubadmin.lua` и нажмите **Start** (если он уже запущен, нажмите рядом **Restart**).
+3. Откройте **Accounts** и нажмите **⟳ Refresh**.
+
+Редактировать могут только те, кому разрешено добавлять и удалять аккаунты; никто не может изменить аккаунт выше своего профиля или выдать более высокий. Пароли никогда не показываются.
+
+| Страница | Что можно делать |
+|---|---|
+| **Dashboard** | Плитки: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Быстрые действия: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
+| **Users** | Нажмите на пользователя: PM, Info, Kick (также банит на время по умолчанию хаба), Ban (по нику и IP, никто с этого IP или только ник; время, например 30m, 2h или 7d, пусто = навсегда). More: Drop, Disconnect, Redirect, Gag / Ungag, Make operator until they leave, Register |
+| **Accounts** | Без скрипта: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Нужен hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
+| **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
+| **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
 | **AI bot** | См. [раздел 14](#s14), без Restart bot |
 | **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
 | **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
@@ -600,12 +623,13 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 данных они ждут.
 
 **Есть ли в приложении панель Hub admin? Поддерживает ли приложение функции администрирования хаба?** Да.
-В Android-DC++ есть функции администрирования хаба: на хабах Verlihub, uHub и YnHub для Operator или выше — кнопка
+В Android-DC++ есть функции администрирования хаба: на хабах Verlihub, uHub, YnHub и PtokaX для Operator или выше — кнопка
 **Hub admin ›** над Chat. Включает dashboard, MOTD и документы, welcome PM, пользователей и баны,
 зарегистрированные аккаунты, хаблисты, настройки хаба, консоль чата и **управление ИИ-ботом** (включение/выключение
 ИИ-бота хаба и его настройка; изменения требуют класса Master).
 На хабах uHub панель показывает только то, что поддерживает uHub (без плиток CPU и RAM, MOTD, welcome PM, hublists и настроек хаба).
 На хабах YnHub панель показывает CPU и RAM, пользователей, аккаунты, баны, текстовые команды (MOTD), настройки хаба и ИИ-бота, насколько это разрешено вашему аккаунту.
+На хабах PtokaX панель показывает пользователей, аккаунты, баны, скрипты и ИИ-бота. **Для правильного редактирования пользователей PtokaX нужен скрипт hubadmin.lua на хабе** (список аккаунтов, смена профиля, пароля или ника): https://github.com/stevemorris528/ptokax_hubadmin_lula-
 *(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
 **Вопросы о «приложении», «нём» или «Android-DC++»** относятся к приложению Android-DC++, а не к хабу, в котором
@@ -662,7 +686,7 @@ https://androiddc.ddns.net/
 
 **Где найти мой CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
-**Нет кнопки Hub admin** — только на хабах Verlihub, uHub и YnHub, где вы Operator или выше.
+**Нет кнопки Hub admin** — только на хабах Verlihub, uHub, YnHub и PtokaX, где вы Operator или выше.
 
 **Сменить тему / цвет?** Settings → Theme / Accent colour.
 

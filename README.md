@@ -49,9 +49,10 @@ saved hubs, survive a reinstall through the settings backup in `Download/Android
 
 - Add hub admin controls
 
-On Verlihub, uHub and YnHub hubs (detected automatically), a "Hub admin" button opens a full-screen admin panel:
+On Verlihub, uHub, YnHub and PtokaX hubs (detected automatically), a "Hub admin" button opens a full-screen admin panel:
 - Live hub stats: CPU, RAM, users, share, load, uptime
-- Shows only the features each hub supports (uHub does not send CPU and RAM, so those tiles are hidden)
+- Shows only the features each hub supports (the CPU and RAM tiles are hidden on uHub and PtokaX)
+- PtokaX needs a script on the hub to edit users properly: [hubadmin.lua](https://github.com/stevemorris528/ptokax_hubadmin_lula-)
 - Hub control: reload, restart, stop, hublist, broadcast, topic
 - User moderation: kick, ban, temp ban, gag, get IP, register, change class
 - Hub settings: name, description, owner, max users, min share

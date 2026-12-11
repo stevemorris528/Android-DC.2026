@@ -150,7 +150,7 @@ Ha a hubhoz nincs nick beállítva (sem itt, sem a Login fülön), a Connect el�
 - A kiválasztott hub fő chatjét mutatja (több csatlakozott hub esetén a választott hubon marad).
 - Írj a **Type a message...** mezőbe, és koppints a **Send** gombra (vagy a billentyűzet Küldés/Enter gombjára).
   ADC hubokon a `/me` is működik.
-- A chat fölött egy **Hub admin ›** gomb jelenik meg, **de csak Verlihub, uHub és YnHub hubokon, ahol legalább Operator vagy**
+- A chat fölött egy **Hub admin ›** gomb jelenik meg, **de csak Verlihub, uHub, YnHub és PtokaX hubokon, ahol legalább Operator vagy**
   ([13. rész](#s13)).
 
 ### 3.5 Users
@@ -437,7 +437,7 @@ telepített alkalmazásnál így van. Kövesd ezeket a lépéseket a **telefonon
 
 *(Az adminfunkciók fejlesztés alatt állnak, és egyes funkciók működéséhez a hub vagy az alkalmazás átállítására lehet szükség. Probléma esetén fordulj a fejlesztőhöz.)*
 
-**Verlihub** (NMDC), **uHub** (ADC) és **YnHub** (NMDC) hubokhoz. Az alkalmazás felismeri az egyes hubok szoftverét, és hubról hubra automatikusan a megfelelő Hub admint választja. Minden az alkalmazás saját hubkapcsolatán megy, normál
+**Verlihub** (NMDC), **uHub** (ADC), **YnHub** (NMDC) és **PtokaX** (NMDC) hubokhoz. Az alkalmazás felismeri az egyes hubok szoftverét, és hubról hubra automatikusan a megfelelő Hub admint választja. Minden az alkalmazás saját hubkapcsolatán megy, normál
 operátorparancsként; más hubokra semmi nem kerül.
 
 ### 13.1 A rangod — Verlihub
@@ -456,7 +456,7 @@ A rangod által engedett parancsok a **Verlihub ›** alatt jelennek meg, péld�
   indítható el az alkalmazásból).
 
 ### 13.3 Hub admin panel
-A Chat fölötti **Hub admin ›** gombbal nyílik (legalább Operator egy Verlihub, uHub vagy YnHub hubon). Teljes képernyős
+A Chat fölötti **Hub admin ›** gombbal nyílik (legalább Operator egy Verlihub, uHub, YnHub vagy PtokaX hubon). Teljes képernyős
 "Hub admin" panel **☰** oldalmenüvel, állapotjelzővel (Online / Connecting… / Offline / Error) és
 **⟳ Reload hub** gombbal. Tartalmazza az **AI bot vezérlést** (az AI bot oldal, 14. rész). Oldalak:
 
@@ -504,6 +504,29 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | A MOTD és a hub többi szövege: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | Lásd a [14. részt](#s14), Restart bot nélkül |
+| **Chat & console** | Fő chat, hubparancsok, PM-ek és hubválaszok egy helyen |
+| **Connection** | Hub kiválasztása; **Connect**, **Disconnect**; Advanced |
+
+**PtokaX hubokon:** a CPU- és a RAM-csempe nem látható. Egy oldal vagy gomb csak akkor jelenik meg, ha a fiókod használhatja a parancsát azon a hubon. Felül nincs újratöltés gomb, és nincs MOTD & docs, Welcome PM, Hublists, Hub settings, **Verlihub ›** parancs és Restart bot sem. A PtokaXban nincs TLS.
+
+*(Az adminfunkciók fejlesztés alatt állnak, és egyes funkciók működéséhez a hub vagy az alkalmazás átállítására lehet szükség. Probléma esetén fordulj a fejlesztőhöz.)*
+
+**A PtokaXhoz szkript kell a felhasználók rendes szerkesztéséhez.** Ha nincs [hubadmin.lua](https://github.com/stevemorris528/ptokax_hubadmin_lula-) a hubon, az alkalmazás nem tudja listázni a hub fiókjait, profilt módosítani, más felhasználó jelszavát beállítani vagy fiókot átnevezni. Telepítés:
+
+1. A hub PC-jén töltsd le a `hubadmin.lua` fájlt innen: https://github.com/stevemorris528/ptokax_hubadmin_lula- és másold a PtokaX `scripts` mappájába.
+2. Az alkalmazásban nyisd meg: Hub admin → **Scripts**, írd be: `hubadmin.lua`, majd koppints a **Start** gombra (ha már fut, a mellette lévő **Restart** gombra).
+3. Nyisd meg az **Accounts** oldalt, és koppints a **⟳ Refresh** gombra.
+
+Csak az szerkeszthet fiókot, aki hozzáadhat és törölhet is; senki sem szerkeszthet a saját profilja feletti fiókot, és nem adhat magasabb profilt. A jelszavak soha nem látszanak.
+
+| Oldal | Mit tehetsz |
+|---|---|
+| **Dashboard** | Csempék: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Gyorsműveletek: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
+| **Users** | Koppints egy felhasználóra: PM, Info, Kick (a hub alapértelmezett idejére ki is tilt), Ban (nick és IP szerint, senki arról az IP-ről, vagy csak a nick; idő, pl. 30m, 2h vagy 7d, üresen = végleges). More: Drop, Disconnect, Redirect, Gag / Ungag, Make operator until they leave, Register |
+| **Accounts** | Szkript nélkül: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **hubadmin.lua kell hozzá:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
+| **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
+| **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
 | **AI bot** | Lásd a [14. részt](#s14), Restart bot nélkül |
 | **Chat & console** | Fő chat, hubparancsok, PM-ek és hubválaszok egy helyen |
 | **Connection** | Hub kiválasztása; **Connect**, **Disconnect**; Advanced |
@@ -605,9 +628,10 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 
 **Van az alkalmazásnak Wi-Fi zárja? (csak Wi-Fi)** Igen. Ebben az alkalmazásban a "Wi-Fi zár" és a "WiFi Only" ugyanazt jelenti: ⋮ → jelöld be a **WiFi Only** lehetőséget, hogy a letöltések és feltöltések csak Wi-Fi/Ethernet kapcsolaton menjenek. Mobiladaton várnak.
 
-**Van az alkalmazásnak Hub admin panelje? Támogatja a hubadminisztrációs funkciókat?** Igen. Az Android-DC++ hubadminisztrációs funkciókkal rendelkezik: Verlihub, uHub és YnHub hubokon, legalább Operator rangtól: **Hub admin ›** gomb a Chat fölött. Tartalmazza a dashboardot, a MOTD-t és dokumentumokat, az üdvözlő PM-et, a felhasználókat és tiltásokat, a regisztrált fiókokat, a hublistákat, a hubbeállításokat, a chatkonzolt és az **AI bot vezérlést** (a hub AI botjának be-/kikapcsolása és beállítása; a módosításhoz Master osztály kell).
+**Van az alkalmazásnak Hub admin panelje? Támogatja a hubadminisztrációs funkciókat?** Igen. Az Android-DC++ hubadminisztrációs funkciókkal rendelkezik: Verlihub, uHub, YnHub és PtokaX hubokon, legalább Operator rangtól: **Hub admin ›** gomb a Chat fölött. Tartalmazza a dashboardot, a MOTD-t és dokumentumokat, az üdvözlő PM-et, a felhasználókat és tiltásokat, a regisztrált fiókokat, a hublistákat, a hubbeállításokat, a chatkonzolt és az **AI bot vezérlést** (a hub AI botjának be-/kikapcsolása és beállítása; a módosításhoz Master osztály kell).
 uHub hubokon a panel csak azt mutatja, amit a uHub támogat (nincs CPU- és RAM-csempe, MOTD, üdvözlő PM, hublista és hubbeállítás).
 YnHub hubokon a panel a CPU-t és a RAM-ot, a felhasználókat, fiókokat, tiltásokat, szövegparancsokat (MOTD), hubbeállításokat és az AI botot mutatja, amennyire a fiókod használhatja őket.
+PtokaX hubokon a panel a felhasználókat, fiókokat, tiltásokat, szkripteket és az AI botot mutatja. **A PtokaXhoz a hubon futó hubadmin.lua szkript kell a felhasználók rendes szerkesztéséhez** (fiókok listázása, profil, jelszó vagy nick módosítása): https://github.com/stevemorris528/ptokax_hubadmin_lula-
 *(Az adminfunkciók fejlesztés alatt állnak, és egyes funkciók működéséhez a hub vagy az alkalmazás átállítására lehet szükség. Probléma esetén fordulj a fejlesztőhöz.)*
 
 **Az "alkalmazásról", "róla" vagy az "Android-DC++"-ról szóló kérdések** az Android-DC++ alkalmazásra vonatkoznak, nem arra a hubra, amelyen a felhasználó éppen chatel. Arra válaszolj, amit az alkalmazás tud.
@@ -664,7 +688,7 @@ https://androiddc.ddns.net/
 
 **Hol találom a CID-emet / keyprintemet?** ⋮ → About → Copy CID & keyprint.
 
-**Nem látszik a Hub admin gomb** — csak Verlihub, uHub és YnHub hubokon jelenik meg, ahol legalább Operator vagy.
+**Nem látszik a Hub admin gomb** — csak Verlihub, uHub, YnHub és PtokaX hubokon jelenik meg, ahol legalább Operator vagy.
 
 **Téma / szín módosítása?** Settings → Theme / Accent colour.
 

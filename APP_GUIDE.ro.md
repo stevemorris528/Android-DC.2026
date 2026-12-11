@@ -146,7 +146,7 @@ Dacă nu e setat niciun nick pentru un hub (aici sau în Login), Connect deschid
 ### 3.4 Chat (chatul principal al hubului)
 - Arată chatul principal al hubului ales (cu mai multe huburi conectate, rămâne pe hubul ales).
 - Scrie în **Type a message...** și apasă **Send** (sau Send/Enter de pe tastatură). `/me` funcționează pe huburile ADC.
-- Un buton **Hub admin ›** apare deasupra chatului **doar pe huburile Verlihub, uHub și YnHub unde ești Operator sau mai sus**
+- Un buton **Hub admin ›** apare deasupra chatului **doar pe huburile Verlihub, uHub, YnHub și PtokaX unde ești Operator sau mai sus**
   ([secțiunea 13](#s13)).
 
 ### 3.5 Users
@@ -434,7 +434,7 @@ aplicație instalată din afara Play. Urmează pașii pe **telefon**.
 
 *(Funcțiile de administrare sunt în dezvoltare, iar hubul sau aplicația ar putea necesita reconfigurare pentru ca unele funcții să meargă. Contactează dezvoltatorul dacă ai probleme.)*
 
-Pentru huburile **Verlihub** (NMDC), **uHub** (ADC) și **YnHub** (NMDC). Aplicația detectează software-ul fiecărui hub și alege automat Hub admin-ul potrivit, de la un hub la altul. Totul se trimite prin conexiunea aplicației
+Pentru huburile **Verlihub** (NMDC), **uHub** (ADC), **YnHub** (NMDC) și **PtokaX** (NMDC). Aplicația detectează software-ul fiecărui hub și alege automat Hub admin-ul potrivit, de la un hub la altul. Totul se trimite prin conexiunea aplicației
 la hub ca și comenzi normale de operator; nimic nu se trimite la alte huburi.
 
 ### 13.1 Rangul tău — Verlihub
@@ -453,7 +453,7 @@ Comenzile permise de rangul tău apar sub **Verlihub ›**, de exemplu:
   pornit din aplicație).
 
 ### 13.3 Panoul Hub admin
-Se deschide cu butonul **Hub admin ›** de deasupra Chat-ului (Operator sau mai sus pe un hub Verlihub, uHub sau YnHub). Un panou
+Se deschide cu butonul **Hub admin ›** de deasupra Chat-ului (Operator sau mai sus pe un hub Verlihub, uHub, YnHub sau PtokaX). Un panou
 pe tot ecranul "Hub admin" cu un sertar **☰**, un punct de stare (Online / Connecting… / Offline / Error) și
 **⟳ Reload hub**. Include **controlul botului AI** (pagina AI bot, secțiunea 14). Pagini:
 
@@ -501,6 +501,29 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | MOTD și celelalte texte ale hubului: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | Vezi [secțiunea 14](#s14), fără Restart bot |
+| **Chat & console** | Chatul principal, comenzile hubului, PM-urile și răspunsurile hubului într-un singur loc |
+| **Connection** | Alege hubul; **Connect**, **Disconnect**; Advanced |
+
+**Pe huburile PtokaX:** Casetele CPU și RAM nu sunt afișate. O pagină sau un buton apare doar dacă contul tău poate folosi comanda respectivă pe acel hub. Sus nu există buton de reîncărcare și nu există nici MOTD & docs, Welcome PM, Hublists, Hub settings, comenzile **Verlihub ›** sau Restart bot. PtokaX nu are TLS.
+
+*(Funcțiile de administrare sunt în dezvoltare, iar hubul sau aplicația ar putea necesita reconfigurare pentru ca unele funcții să meargă. Contactează dezvoltatorul dacă ai probleme.)*
+
+**PtokaX are nevoie de un script pentru a edita corect utilizatorii.** Fără [hubadmin.lua](https://github.com/stevemorris528/ptokax_hubadmin_lula-) pe hub, aplicația nu poate lista conturile hubului, schimba un profil, seta parola altui utilizator sau redenumi un cont. Instalare:
+
+1. Pe PC-ul hubului, descarcă `hubadmin.lua` de la https://github.com/stevemorris528/ptokax_hubadmin_lula- și copiază-l în folderul `scripts` al PtokaX.
+2. În aplicație, deschide Hub admin → **Scripts**, scrie `hubadmin.lua` și apasă **Start** (dacă rulează deja, apasă **Restart** lângă el).
+3. Deschide **Accounts** și apasă **⟳ Refresh**.
+
+Doar cine poate adăuga și șterge conturi le poate edita; nimeni nu poate edita un cont peste propriul profil sau acorda unul mai mare. Parolele nu sunt afișate niciodată.
+
+| Pagina | Ce poți face |
+|---|---|
+| **Dashboard** | Casete: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Acțiuni rapide: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
+| **Users** | Apasă pe un utilizator: PM, Info, Kick (banează și pentru durata implicită a hubului), Ban (după nick și IP, nimeni de pe acel IP sau doar nickul; un timp precum 30m, 2h sau 7d, gol = permanent). More: Drop, Disconnect, Redirect, Gag / Ungag, Make operator until they leave, Register |
+| **Accounts** | Fără script: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Necesită hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
+| **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
+| **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
 | **AI bot** | Vezi [secțiunea 14](#s14), fără Restart bot |
 | **Chat & console** | Chatul principal, comenzile hubului, PM-urile și răspunsurile hubului într-un singur loc |
 | **Connection** | Alege hubul; **Connect**, **Disconnect**; Advanced |
@@ -609,12 +632,13 @@ același lucru: ⋮ → bifează **WiFi Only** ca să blochezi descărcările ș
 mobile așteaptă.
 
 **Are aplicația un panou Hub admin? Suportă aplicația funcții de administrare a hubului?** Da. Android-DC++ are
-funcții de administrare a hubului: pe huburile Verlihub, uHub și YnHub pentru Operator sau mai sus: butonul **Hub admin ›** de
+funcții de administrare a hubului: pe huburile Verlihub, uHub, YnHub și PtokaX pentru Operator sau mai sus: butonul **Hub admin ›** de
 deasupra Chat-ului. Acoperă dashboard-ul, MOTD și documente, welcome PM, utilizatori și banuri, conturi
 înregistrate, hublist-uri, setările hubului, consola de chat și **controlul botului AI** (pornești/oprești botul AI
 al hubului și îl configurezi; modificările necesită clasa Master).
 Pe huburile uHub panoul arată doar ce acceptă uHub (fără casete CPU și RAM, MOTD, welcome PM, hublists sau setări ale hubului).
 Pe huburile YnHub panoul arată CPU și RAM, utilizatori, conturi, banuri, comenzi text (MOTD), setările hubului și botul AI, în măsura în care contul tău le poate folosi.
+Pe huburile PtokaX panoul arată utilizatori, conturi, banuri, scripturi și botul AI. **PtokaX are nevoie de scriptul hubadmin.lua pe hub pentru a edita corect utilizatorii** (listarea conturilor, schimbarea profilului, parolei sau nickului): https://github.com/stevemorris528/ptokax_hubadmin_lula-
 *(Funcțiile de administrare sunt în dezvoltare, iar hubul sau aplicația ar putea necesita reconfigurare pentru ca unele funcții să meargă. Contactează dezvoltatorul dacă ai probleme.)*
 
 **Întrebările despre „aplicație”, „ea” sau „Android-DC++”** se referă la aplicația Android-DC++, nu la hubul pe
@@ -670,7 +694,7 @@ https://androiddc.ddns.net/
 
 **Unde găsesc CID-ul / keyprint-ul meu?** ⋮ → About → Copy CID & keyprint.
 
-**Nu apare butonul Hub admin** — doar pe huburile Verlihub, uHub și YnHub unde ești Operator sau mai sus.
+**Nu apare butonul Hub admin** — doar pe huburile Verlihub, uHub, YnHub și PtokaX unde ești Operator sau mai sus.
 
 **Schimb tema / culoarea?** Settings → Theme / Accent colour.
 

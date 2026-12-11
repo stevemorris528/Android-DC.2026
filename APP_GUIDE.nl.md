@@ -146,7 +146,7 @@ Als er voor een hub geen nick is ingesteld (hier of in Login), opent Connect eer
 ### 3.4 Chat (hoofdchat van de hub)
 - Toont de hoofdchat van de gekozen hub (met meerdere verbonden hubs blijft hij op de gekozen hub).
 - Typ in **Type a message...** en tik op **Send** (of Verzenden/Enter op het toetsenbord). `/me` werkt op ADC-hubs.
-- Een knop **Hub admin ›** verschijnt boven de chat **alleen op Verlihub-, uHub- en YnHub-hubs waar je Operator of hoger bent**
+- Een knop **Hub admin ›** verschijnt boven de chat **alleen op Verlihub-, uHub-, YnHub- en PtokaX-hubs waar je Operator of hoger bent**
   ([sectie 13](#s13)).
 
 ### 3.5 Users
@@ -437,7 +437,7 @@ elke app van buiten Play. Volg deze stappen op de **telefoon**.
 
 *(De beheerfuncties zijn in ontwikkeling en de hub of app moet mogelijk anders worden ingesteld om sommige functies te laten werken. Neem bij problemen contact op met de ontwikkelaar.)*
 
-Voor hubs met **Verlihub** (NMDC), **uHub** (ADC) en **YnHub** (NMDC). De app herkent de software van elke hub en kiest van hub tot hub automatisch de juiste Hub admin. Alles wordt via de eigen hubverbinding van de app als
+Voor hubs met **Verlihub** (NMDC), **uHub** (ADC), **YnHub** (NMDC) en **PtokaX** (NMDC). De app herkent de software van elke hub en kiest van hub tot hub automatisch de juiste Hub admin. Alles wordt via de eigen hubverbinding van de app als
 gewone operatoropdrachten gestuurd; er gaat niets naar andere hubs.
 
 ### 13.1 Je rang — Verlihub
@@ -456,7 +456,7 @@ Opdrachten die je rang toestaat staan onder **Verlihub ›**, bijvoorbeeld:
   vanuit de app gestart worden).
 
 ### 13.3 Hub admin-paneel
-Open met de knop **Hub admin ›** boven de Chat (Operator of hoger op een Verlihub-, uHub- of YnHub-hub). Een paneel op volledig
+Open met de knop **Hub admin ›** boven de Chat (Operator of hoger op een Verlihub-, uHub-, YnHub- of PtokaX-hub). Een paneel op volledig
 scherm "Hub admin" met een **☰**-lade, een statusstip (Online / Connecting… / Offline / Error) en
 **⟳ Reload hub**. Het bevat de **AI-botbediening** (de AI bot-pagina, sectie 14). Pagina's:
 
@@ -504,6 +504,29 @@ Elke hubsoftware heeft andere functies; het paneel toont alleen de pagina's en t
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | De MOTD en de andere teksten van de hub: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | Zie [sectie 14](#s14), zonder Restart bot |
+| **Chat & console** | Hoofdchat, hubopdrachten, PM's en hubantwoorden op één plek |
+| **Connection** | Kies de hub; **Connect**, **Disconnect**; Advanced |
+
+**Op PtokaX-hubs:** De CPU- en RAM-tegels worden niet getoond. Een pagina of knop verschijnt alleen als je account de opdracht op die hub mag gebruiken. Bovenaan staat geen herlaadknop, en MOTD & docs, Welcome PM, Hublists, Hub settings, de **Verlihub ›**-opdrachten en Restart bot zijn er niet. PtokaX heeft geen TLS.
+
+*(De beheerfuncties zijn in ontwikkeling en de hub of app moet mogelijk anders worden ingesteld om sommige functies te laten werken. Neem bij problemen contact op met de ontwikkelaar.)*
+
+**PtokaX heeft een script nodig om gebruikers goed te bewerken.** Zonder [hubadmin.lua](https://github.com/stevemorris528/ptokax_hubadmin_lula-) op de hub kan de app de accounts van de hub niet weergeven, geen profiel wijzigen, geen wachtwoord van een andere gebruiker instellen en geen account hernoemen. Installeren:
+
+1. Download op de hub-pc `hubadmin.lua` van https://github.com/stevemorris528/ptokax_hubadmin_lula- en kopieer het naar de map `scripts` van PtokaX.
+2. Open in de app Hub admin → **Scripts**, typ `hubadmin.lua` en tik op **Start** (draait het al, tik dan ernaast op **Restart**).
+3. Open **Accounts** en tik op **⟳ Refresh**.
+
+Alleen wie accounts mag toevoegen en verwijderen kan ze bewerken; niemand kan een account boven het eigen profiel bewerken of een hoger profiel geven. Wachtwoorden worden nooit getoond.
+
+| Pagina | Wat je kunt doen |
+|---|---|
+| **Dashboard** | Tegels: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Snelle acties: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
+| **Users** | Tik op een gebruiker: PM, Info, Kick (bant ook voor de standaardtijd van de hub), Ban (op nick en IP, niemand vanaf dat IP, of alleen de nick; een tijd zoals 30m, 2h of 7d, leeg = permanent). More: Drop, Disconnect, Redirect, Gag / Ungag, Make operator until they leave, Register |
+| **Accounts** | Zonder het script: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Vereist hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
+| **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
+| **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
 | **AI bot** | Zie [sectie 14](#s14), zonder Restart bot |
 | **Chat & console** | Hoofdchat, hubopdrachten, PM's en hubantwoorden op één plek |
 | **Connection** | Kies de hub; **Connect**, **Disconnect**; Advanced |
@@ -610,11 +633,12 @@ downloadt de nieuwste APK. Downloadlink: https://androiddc.ddns.net/
 ⋮ → vink **WiFi Only** aan om downloads en uploads tot wifi/ethernet te beperken. Op mobiele data wachten ze.
 
 **Heeft de app een Hub admin-paneel? Ondersteunt de app hubbeheerfuncties?** Ja. Android-DC++ heeft
-hubbeheerfuncties: op Verlihub-, uHub- en YnHub-hubs voor Operator of hoger: knop **Hub admin ›** boven de Chat. Het omvat dashboard,
+hubbeheerfuncties: op Verlihub-, uHub-, YnHub- en PtokaX-hubs voor Operator of hoger: knop **Hub admin ›** boven de Chat. Het omvat dashboard,
 MOTD en documenten, welcome PM, gebruikers en bans, geregistreerde accounts, hublijsten, hubinstellingen, chatconsole
 en **AI-botbediening** (de AI-bot van de hub aan/uit zetten en instellen; wijzigingen vereisen de klasse Master).
 Op uHub-hubs toont het paneel alleen wat uHub ondersteunt (geen CPU- en RAM-tegels, MOTD, welcome PM, hublijsten of hubinstellingen).
 Op YnHub-hubs toont het paneel CPU en RAM, gebruikers, accounts, bans, tekstopdrachten (MOTD), hubinstellingen en de AI-bot, voor zover je account ze mag gebruiken.
+Op PtokaX-hubs toont het paneel gebruikers, accounts, bans, scripts en de AI-bot. **PtokaX heeft het script hubadmin.lua op de hub nodig om gebruikers goed te bewerken** (accounts weergeven, profiel, wachtwoord of nick wijzigen): https://github.com/stevemorris528/ptokax_hubadmin_lula-
 *(De beheerfuncties zijn in ontwikkeling en de hub of app moet mogelijk anders worden ingesteld om sommige functies te laten werken. Neem bij problemen contact op met de ontwikkelaar.)*
 
 **Vragen over "de app", "hij" of "Android-DC++"** gaan over de app Android-DC++, niet over de hub waarin de gebruiker
@@ -674,7 +698,7 @@ https://androiddc.ddns.net/
 
 **Waar vind ik mijn CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
-**Hub admin-knop niet zichtbaar** — alleen op Verlihub-, uHub- en YnHub-hubs waar je Operator of hoger bent.
+**Hub admin-knop niet zichtbaar** — alleen op Verlihub-, uHub-, YnHub- en PtokaX-hubs waar je Operator of hoger bent.
 
 **Thema / kleur wijzigen?** Settings → Theme / Accent colour.
 
