@@ -49,13 +49,15 @@ saved hubs, survive a reinstall through the settings backup in `Download/Android
 
 - Add hub admin controls
 
-On Verlihub and uHub hubs (detected automatically), a "Hub admin" button opens a full-screen admin panel:
+On Verlihub, uHub and YnHub hubs (detected automatically), a "Hub admin" button opens a full-screen admin panel:
 - Live hub stats: CPU, RAM, users, share, load, uptime
 - Shows only the features each hub supports (uHub does not send CPU and RAM, so those tiles are hidden)
 - Hub control: reload, restart, stop, hublist, broadcast, topic
 - User moderation: kick, ban, temp ban, gag, get IP, register, change class
 - Hub settings: name, description, owner, max users, min share
 - Your rank is detected from the hub; actions above your rank are shown locked with the rank they need
+
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
 
 See `CHANGELOG.md` for what changed in each version.
 

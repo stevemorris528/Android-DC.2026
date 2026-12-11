@@ -146,7 +146,7 @@ Connect. Ошибки: "Invalid Nickname", "Invalid Address", "Please connect to
 ### 3.4 Chat (главный чат хаба)
 - Показывает главный чат выбранного хаба (при нескольких подключённых хабах остаётся на выбранном).
 - Пишите в **Type a message...** и нажмите **Send** (или Send/Enter на клавиатуре). `/me` работает на хабах ADC.
-- Кнопка **Hub admin ›** появляется над чатом **только на хабах Verlihub и uHub, где вы Operator или выше**
+- Кнопка **Hub admin ›** появляется над чатом **только на хабах Verlihub, uHub и YnHub, где вы Operator или выше**
   ([раздел 13](#s13)).
 
 ### 3.5 Users
@@ -424,7 +424,9 @@ Android-DC++ нет в Google Play, поэтому Android показывает 
 <a id="s13"></a>
 ## 13. Панель Hub admin (операторы)
 
-Для хабов **Verlihub** (NMDC) и **uHub** (ADC). Приложение определяет ПО каждого хаба и автоматически выбирает нужный Hub admin при переходе от хаба к хабу. Всё отправляется через подключение приложения к хабу как
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
+
+Для хабов **Verlihub** (NMDC), **uHub** (ADC) и **YnHub** (NMDC). Приложение определяет ПО каждого хаба и автоматически выбирает нужный Hub admin при переходе от хаба к хабу. Всё отправляется через подключение приложения к хабу как
 обычные команды оператора; на другие хабы ничего не отправляется.
 
 ### 13.1 Ваш ранг — Verlihub
@@ -443,13 +445,15 @@ Cheef, Admin, Master. Если класс неизвестен, использу
   нельзя запустить из приложения).
 
 ### 13.3 Панель Hub admin
-Открывается кнопкой **Hub admin ›** над Chat (Operator или выше на хабе Verlihub или uHub). Полноэкранная панель
+Открывается кнопкой **Hub admin ›** над Chat (Operator или выше на хабе Verlihub, uHub или YnHub). Полноэкранная панель
 "Hub admin" с выдвижным меню **☰**, точкой состояния (Online / Connecting… / Offline / Error) и
 **⟳ Reload hub**. Включает **управление ИИ-ботом** (страница AI bot, раздел 14). Страницы:
 
 У каждого ПО хаба свои функции; панель показывает только те страницы и плитки, которые поддерживает этот хаб.
 
 **На хабах Verlihub:**
+
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
 | Страница | Что можно сделать |
 |---|---|
@@ -466,6 +470,8 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 
 **На хабах uHub:** uHub не передаёт CPU и RAM, поэтому эти плитки скрыты. Также нет MOTD & docs, Welcome PM, Hublists, Hub settings, команд **Verlihub ›**, Restart hub и Restart bot. Страницы:
 
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
+
 | Страница | Что можно делать |
 |---|---|
 | **Dashboard** | Плитки: Users online, Operators online, Total share, AI bot, Hub users / limit, Hub network, Hub uptime, Last hub reply. Быстрые действия: Broadcast, Change topic, Reset topic, Show topic, Kick / ban / redirect, Unban (nick, CID, IP), Registered users, Find by IP, AI bot, Chat history, Clear chat history, Hub log, Log level, Hub statistics, Uptime, Version, My IP, Commands, Reload hub, Shut down hub (Shut down hub сначала спрашивает; затем хаб нужно снова запустить на его ПК) |
@@ -475,10 +481,28 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
 | **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
 
+**На хабах YnHub:** CPU и RAM показываются. Страница или кнопка появляется, только если ваш аккаунт может использовать её команду на этом хабе. Вверху кнопка **⟳ Refresh** вместо Reload hub. Нет Welcome PM, Hublists, команд **Verlihub ›**, Restart hub и Restart bot. В YnHub нет TLS. Страницы:
+
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
+
+| Страница | Что можно делать |
+|---|---|
+| **Dashboard** | Плитки: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Быстрые действия: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (заблокированный хаб выглядит отключённым, и никто новый не может подключиться, включая вас, если связь прервётся) |
+| **Users** | Нажмите на пользователя: PM, Info, Register, Kick, Ban (By IP / Nick only; часы, пусто = навсегда). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; нажмите на аккаунт: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
+| **Text commands** | MOTD и другие тексты хаба: Open, **Save**, Turn on, Turn off |
+| **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | См. [раздел 14](#s14), без Restart bot |
+| **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
+| **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
+
 ---
 
 <a id="s14"></a>
 ## 14. Страница AI bot (hub admin) — управление ИИ-ботом
+
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
 Управляет ИИ-ботом чата хаба (скрипт на стороне хаба) через команды в личных сообщениях `botctl <команда>`,
 отправляемые на ник бота. Операторы видят его состояние; **изменять может только класс Master**.
@@ -576,11 +600,13 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 данных они ждут.
 
 **Есть ли в приложении панель Hub admin? Поддерживает ли приложение функции администрирования хаба?** Да.
-В Android-DC++ есть функции администрирования хаба: на хабах Verlihub и uHub для Operator или выше — кнопка
+В Android-DC++ есть функции администрирования хаба: на хабах Verlihub, uHub и YnHub для Operator или выше — кнопка
 **Hub admin ›** над Chat. Включает dashboard, MOTD и документы, welcome PM, пользователей и баны,
 зарегистрированные аккаунты, хаблисты, настройки хаба, консоль чата и **управление ИИ-ботом** (включение/выключение
 ИИ-бота хаба и его настройка; изменения требуют класса Master).
 На хабах uHub панель показывает только то, что поддерживает uHub (без плиток CPU и RAM, MOTD, welcome PM, hublists и настроек хаба).
+На хабах YnHub панель показывает CPU и RAM, пользователей, аккаунты, баны, текстовые команды (MOTD), настройки хаба и ИИ-бота, насколько это разрешено вашему аккаунту.
+*(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
 **Вопросы о «приложении», «нём» или «Android-DC++»** относятся к приложению Android-DC++, а не к хабу, в котором
 общается пользователь. Отвечайте, что умеет приложение.
@@ -636,7 +662,7 @@ https://androiddc.ddns.net/
 
 **Где найти мой CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
-**Нет кнопки Hub admin** — только на хабах Verlihub и uHub, где вы Operator или выше.
+**Нет кнопки Hub admin** — только на хабах Verlihub, uHub и YnHub, где вы Operator или выше.
 
 **Сменить тему / цвет?** Settings → Theme / Accent colour.
 

@@ -143,7 +143,7 @@ If no nick is set for a hub (here or on Login), Connect opens Edit Hub Details f
 ### 3.4 Chat (hub main chat)
 - Shows the main chat of the hub you picked (with several hubs connected, it stays on the hub you chose).
 - Type in **Type a message...** and tap **Send** (or the keyboard's Send/Enter). `/me` works on ADC hubs.
-- A **Hub admin ›** button appears above the chat **only on Verlihub and uHub hubs where you are Operator or higher**
+- A **Hub admin ›** button appears above the chat **only on Verlihub, uHub and YnHub hubs where you are Operator or higher**
   ([section 13](#13-hub-admin-panel-operators)).
 
 ### 3.5 Users
@@ -409,7 +409,9 @@ installed from outside Play. Follow these steps on your **phone**.
 
 ## 13. Hub admin panel (operators)
 
-For **Verlihub** (NMDC) and **uHub** (ADC) hubs. The app detects each hub's software and selects the right Hub admin automatically, from hub to hub. Everything is sent over the app's own hub
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
+
+For **Verlihub** (NMDC), **uHub** (ADC) and **YnHub** (NMDC) hubs. The app detects each hub's software and selects the right Hub admin automatically, from hub to hub. Everything is sent over the app's own hub
 connection as normal operator commands; nothing is sent to other hubs.
 
 ### 13.1 Your rank — Verlihub
@@ -428,13 +430,15 @@ Commands your rank allows appear under **Verlihub ›**, for example:
   started from the app).
 
 ### 13.3 Hub admin panel
-Open with the **Hub admin ›** button above the Chat (Operator or higher on a Verlihub or uHub hub). A full-screen
+Open with the **Hub admin ›** button above the Chat (Operator or higher on a Verlihub, uHub or YnHub hub). A full-screen
 "Hub admin" panel with a **☰** drawer, a status dot (Online / Connecting… / Offline / Error) and
 **⟳ Reload hub**. It includes **AI bot control** (the AI bot page, section 14). Pages:
 
 Each hub's software has different features, so the panel shows only the pages and tiles that hub supports.
 
 **On Verlihub hubs:**
+
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
 
 | Page | What you can do |
 |---|---|
@@ -451,6 +455,8 @@ Each hub's software has different features, so the panel shows only the pages an
 
 **On uHub hubs:** uHub doesn't send CPU and RAM, so those tiles are hidden. MOTD & docs, Welcome PM, Hublists, Hub settings, the **Verlihub ›** commands, Restart hub and Restart bot are not there either. Pages:
 
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
+
 | Page | What you can do |
 |---|---|
 | **Dashboard** | Tiles: Users online, Operators online, Total share, AI bot, Hub users / limit, Hub network, Hub uptime, Last hub reply. Quick actions: Broadcast, Change topic, Reset topic, Show topic, Kick / ban / redirect, Unban (nick, CID, IP), Registered users, Find by IP, AI bot, Chat history, Clear chat history, Hub log, Log level, Hub statistics, Uptime, Version, My IP, Commands, Reload hub, Shut down hub (Shut down hub asks first; the hub then has to be started again on the hub PC) |
@@ -460,9 +466,27 @@ Each hub's software has different features, so the panel shows only the pages an
 | **Chat & console** | Main chat, hub commands, PMs and hub replies in one place |
 | **Connection** | Pick the hub; **Connect**, **Disconnect**; Advanced |
 
+**On YnHub hubs:** CPU and RAM are shown. A page or button appears only if your account can use its command on that hub. The button at the top is **⟳ Refresh** instead of Reload hub. Welcome PM, Hublists, the **Verlihub ›** commands, Restart hub and Restart bot are not there. YnHub has no TLS. Pages:
+
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
+
+| Page | What you can do |
+|---|---|
+| **Dashboard** | Tiles: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Quick actions: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (a locked hub looks offline and nobody new can connect, including you if you get disconnected) |
+| **Users** | Tap a user: PM, Info, Register, Kick, Ban (By IP / Nick only; hours, empty = permanent). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; tap an account: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
+| **Text commands** | The MOTD and the hub's other texts: Open, **Save**, Turn on, Turn off |
+| **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
+| **AI bot** | See [section 14](#14-ai-bot-page-hub-admin--ai-bot-control), without Restart bot |
+| **Chat & console** | Main chat, hub commands, PMs and hub replies in one place |
+| **Connection** | Pick the hub; **Connect**, **Disconnect**; Advanced |
+
 ---
 
 ## 14. AI bot page (hub admin) — AI bot control
+
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
 
 Controls the hub's AI chat bot (a hub-side script) by private message commands `botctl <command>` sent to the
 bot's nick. Operators can see its status; **only Master class can change it**.
@@ -550,8 +574,10 @@ bot isn't online or its script doesn't support control commands.
 
 **Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
 
-**Does the app have a Hub admin panel? Does the app support hub admin functions?** Yes. Android-DC++ has hub admin functions: on Verlihub and uHub hubs for Operator or higher: **Hub admin ›** button above the Chat. It covers the dashboard, MOTD and docs, welcome PM, users and bans, registered accounts, hublists, hub settings, chat console, and **AI bot control** (turn the hub AI bot on/off and set it up; changes need Master class).
+**Does the app have a Hub admin panel? Does the app support hub admin functions?** Yes. Android-DC++ has hub admin functions: on Verlihub, uHub and YnHub hubs for Operator or higher: **Hub admin ›** button above the Chat. It covers the dashboard, MOTD and docs, welcome PM, users and bans, registered accounts, hublists, hub settings, chat console, and **AI bot control** (turn the hub AI bot on/off and set it up; changes need Master class).
 On uHub hubs the panel shows only the features uHub supports (no CPU and RAM tiles, MOTD, welcome PM, hublists or hub settings).
+On YnHub hubs the panel shows CPU and RAM, users, accounts, bans, text commands (MOTD), hub settings and the AI bot, as far as your account is allowed to use them.
+*(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)*
 
 **Questions about "the app", "it" or "Android-DC++"** are about the Android-DC++ app, not about the hub the user is chatting in. Answer what the app can do.
 
@@ -605,7 +631,7 @@ https://androiddc.ddns.net/
 
 **Where do I find my CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
-**Hub admin button not shown** — only on Verlihub and uHub hubs where you are Operator or higher.
+**Hub admin button not shown** — only on Verlihub, uHub and YnHub hubs where you are Operator or higher.
 
 **Change theme / colour?** Settings → Theme / Accent colour.
 
