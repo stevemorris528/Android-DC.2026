@@ -28,6 +28,8 @@ public class DCClient {
 	public DCDownloader downloadHandler;
 	/** The hub software named in its $Lock "Pk=" part, or null. */
 	public volatile String hubPk;
+	/** YnHub: the hub bot's nick (whoever says "YnHub version: ..." before login), or null. */
+	public volatile String hubBot;
 	/** Build m: register of pending download requests carried over from the previous hub connection. */
 	private DCDownloader keptDownloadHandler;
 
@@ -121,6 +123,12 @@ public class DCClient {
 	 */
 	public void connect(Socket connectedSocket, DCPreferences pref)
 			throws IOException, InterruptedException {
+		connect(connectedSocket, null, pref);
+	}
+
+	/** As above; {@code alreadyRead}: what was read from the socket already (the hub's $Lock), or null. */
+	public void connect(Socket connectedSocket, byte[] alreadyRead, DCPreferences pref)
+			throws IOException, InterruptedException {
 		DCConnectionSocket = connectedSocket;
 		DCConnectionSocket.setKeepAlive(true);
 		DCConnectionSocket.setTcpNoDelay(true);
@@ -130,7 +138,7 @@ public class DCClient {
 		// Removed automatic self_ip assignment from local address as it may be a private IP.
 		// DCPPService will handle external IP discovery and hub-reported IP ($UserIP).
 
-		handler = new MessageHandler(DCConnectionSocket);
+		handler = new MessageHandler(DCConnectionSocket, alreadyRead);
 		DCMessage lock = handler.getNextMessage();
 		if (lock == null || !"Lock".equals(lock.command)) {
 			throw new IOException("Failed to receive Lock from hub. Received: " + (lock != null ? lock.command : "null"));
@@ -147,7 +155,7 @@ public class DCClient {
 
 		hubPk = lock.key_s; // e.g. "Verlihub 1.6.0.0" (Verlihub add-on)
 		handler.send_supports(supported_methods);
-		handler.send_key(DCFunctions.convert_lock_to_key(lock.lock_s.getBytes()));
+		handler.send_key(DCFunctions.convert_lock_to_key(lock.lock_s.getBytes("ISO-8859-1")));
 
 		handler.send_validatenick(pref.getNick());
 
@@ -169,6 +177,11 @@ public class DCClient {
 			DCLogger.Log(msg.toString());
 			if ("BoardMessage".equals(msg.command) && msg.msg_s != null && !msg.msg_s.trim().isEmpty()) {
 				hubSaid = msg.msg_s.trim();
+				int gt = hubSaid.indexOf('>');
+				if (gt > 1 && hubPk != null && hubPk.toLowerCase(java.util.Locale.ROOT).contains("ynhub")
+						&& hubSaid.startsWith("<") && hubSaid.startsWith("YnHub version:", gt + 2)) {
+					hubBot = hubSaid.substring(1, gt);
+				}
 			} else if (msg.command == null && msg.msg_s != null) {
 				String raw = msg.msg_s.trim();
 				if (raw.startsWith("$ValidateDenide")) refusal = "Hub refused the nick " + pref.getNick() + " (taken or not allowed)";

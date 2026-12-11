@@ -2993,6 +2993,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			HubSession session = getSession(hubKey);
 			if (session != null) {
 				dcMessage.hubname_s = session.key(); // the Chat tab shows one hub, by port
+				if (verlihub.isYnHub(session.key())) {
+					// Hub Admin on YnHub: passwords become dots, and answers to its commands stay out of the chat.
+					if (ynHub.onMainChat(session.key(), dcMessage)) return;
+					aiBot.onMainChat(session.key(), dcMessage.msg_s);
+					if (session.board_message_handler != null) session.board_message_handler.onCommand(dcMessage);
+					return;
+				}
 				aiBot.onMainChat(session.key(), dcMessage.msg_s); // only watched (AI bot page: Refresh docs)
 				// Verlihub admin panel: replies to its commands are kept out of the chat (they show in its console).
 				if (verlihubAdmin.onMainChat(session.key(), dcMessage.msg_s)) return;
@@ -3010,12 +3017,19 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		@Override
 		public void onCommand(DCMessage dcMessage) {
 			HubSession session = getSession(hubKey);
+			final boolean yn = session != null && verlihub.isYnHub(session.key());
+			final String pmPlain = dcMessage.pm_text;
+			if (yn) ynHub.maskPrivateMessage(session.key(), dcMessage); // passwords become dots
 			// Every PM the hub sends us, before anything can drop it (a PM with no parsed sender is ignored below).
 			Log.i("andcpp", "[PM-IN] " + hubKey + " to=" + dcMessage.to_user + " from=" + dcMessage.pm_from
 					+ " text=" + dcMessage.pm_text + (session == null ? " (no session: dropped)" : ""));
 			if (session != null) {
 				dcMessage.hubname_s = session.hubIp;
 				aiBot.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_text); // only watched
+				if (yn) {
+					if (!ynHub.onPrivateMessage(session.key(), dcMessage.pm_from, pmPlain)) handleIncomingPrivateMessage(session, dcMessage);
+					return;
+				}
 				// Verlihub admin panel: a hub bot's PM answering one of its commands stays out of the PM tabs.
 				if (verlihubAdmin.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_text)) return;
 				handleIncomingPrivateMessage(session, dcMessage);
@@ -3033,6 +3047,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			// or replaced by its secure/plain twin), and that other hub would then be "reconnected".
 			HubSession session = sessions.get(hubKey);
 			if (session != null) verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
+			if (session != null) ynHub.reset(session.key());
 			if (session != null) aiBot.onDisconnected(session.key());
 			if (session != null && session.status != DCClientStatus.DISCONNECTED) {
 				handleConnectionFailure(hubKey, session, dcMessage.quit_s);
@@ -3306,7 +3321,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		HubConnection hub = session.hub;
 		if (client != null) {
 			for (DCMessage msg : client.getBoardMessages()) {
-				if (!verlihub.isHidden(session.key(), msg.msg_s)) ret.add(msg.msg_s);
+				if (!msg.hidden && !verlihub.isHidden(session.key(), msg.msg_s)) ret.add(msg.msg_s);
 			}
 		} else if (hub instanceof AdcHubConnection) {
 			for (String l : ((AdcHubConnection) hub).boardMessages()) {
@@ -4165,6 +4180,8 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	private static final long HUB_PROBE_AFTER_MILLIS = 5 * 60000L;
 	private static final long HUB_PROBE_MIN_INTERVAL_MILLIS = 10 * 60000L;
 	private static final long HUB_PROBE_REPLY_MILLIS = 90000L;
+	/** YnHub: a check this often; it allows $GetNickList once in 60 s (the login sends one). */
+	private static final long YNHUB_PROBE_MILLIS = 80000L;
 	/** Per hub: when we last sent the liveness probe (0 = none outstanding). */
 	private final Map<String, Long> hubProbeSentAt = new ConcurrentHashMap<>();
 	private final Object tickLock = new Object();
@@ -4208,8 +4225,9 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					try {
 						long lastProbe = probeAt == null ? 0 : Math.abs(probeAt);
 						boolean probeOutstanding = probeAt != null && probeAt > 0;
-						if (!probeOutstanding && silent > HUB_PROBE_AFTER_MILLIS
-								&& now - lastProbe > HUB_PROBE_MIN_INTERVAL_MILLIS) {
+						boolean yn = verlihub.isYnHub(session.key());
+						if (!probeOutstanding && (yn ? now - lastProbe >= YNHUB_PROBE_MILLIS : silent > HUB_PROBE_AFTER_MILLIS
+								&& now - lastProbe > HUB_PROBE_MIN_INTERVAL_MILLIS)) {
 							// One liveness check the hub must answer (NMDC: $GetNickList).
 							Log.d("andcpp", "[DLTRACE] tick(" + source + "): hub " + session.hubIp + " quiet for "
 									+ (silent / 1000) + "s; sending one liveness check");
@@ -4452,6 +4470,51 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			HubListFragment.removeSavedHub(this, twin.address().id());
 			shutdownSession(e.getKey());
 		}
+	}
+
+	/**
+	 * NMDCS login. YnHub has no TLS and bans whoever greets it with TLS, so an nmdcs:// hub whose certificate isn't
+	 * known yet is first listened to for 1.5 s on a plain connection, sending nothing: a YnHub says so in its $Lock,
+	 * and that plain connection is then used.
+	 */
+	private void connectNmdcs(HubSession session) throws Exception {
+		if (session.expectedKeyprint == null && KeyprintStore.get(this, session.address()) == null) {
+			java.net.Socket plain = new java.net.Socket();
+			boolean keep = false;
+			try {
+				plain.connect(new java.net.InetSocketAddress(session.hubIp, session.hubPort), 15000);
+				java.io.ByteArrayOutputStream got = new java.io.ByteArrayOutputStream();
+				long end = SystemClock.elapsedRealtime() + 1500;
+				try {
+					long left;
+					while (got.size() < 4096 && (left = end - SystemClock.elapsedRealtime()) > 0) {
+						plain.setSoTimeout((int) left);
+						int b = plain.getInputStream().read();
+						if (b < 0) break;
+						got.write(b);
+						if (b == '|') break;
+					}
+				} catch (java.io.IOException ignored) {
+					// silence: a TLS hub waits for us to speak first
+				}
+				String lock = got.toString("ISO-8859-1");
+				if (lock.startsWith("$Lock ") && lock.endsWith("|") && lock.contains("Pk=YnHub")) {
+					keep = true;
+					Log.w("andcpp", "[NMDCS] " + session.hubIp + ":" + session.hubPort + " is YnHub, which has no TLS: plain connection");
+					postHubStatus(session, "This hub runs YnHub, which has no TLS: connected without encryption");
+					session.client.connect(plain, got.toByteArray(), session.prefs);
+					return;
+				}
+			} finally {
+				if (!keep) {
+					try {
+						plain.close();
+					} catch (java.io.IOException ignored) {
+					}
+				}
+			}
+		}
+		session.client.connect(connectSecure(session, "[NMDCS]"), session.prefs);
 	}
 
 	/**
@@ -4795,12 +4858,16 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 				session.client.adoptDownloadHandler(session.keptDownloads); // build m: keep pending download requests
 				if (session.protocol.secure) {
 					// NMDCS: TLS first (keyprint checked), then the same NMDC login over it.
-					session.client.connect(connectSecure(session, "[NMDCS]"), session.prefs);
+					connectNmdcs(session);
 				} else {
 					session.client.connect(session.hubIp, session.hubPort, session.prefs);
 				}
 				
 				verlihub.onHubLock(session.key(), session.client.hubPk); // Verlihub add-on: "Pk=Verlihub ..."
+				if (verlihub.isYnHub(session.key())) {
+					ynHub.reset(session.key());
+					hubProbeSentAt.put(hubKey, -System.currentTimeMillis()); // the login sent $GetNickList
+				}
 				session.client.bootstrap(session.myuser);
 				session.client.setCustomUserChangeHandler(new MyUserHandler(hubKey));
 				session.client.setCustomBoardMessageHandler(new MyBoardMessageHandler(hubKey));
@@ -5007,6 +5074,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		}
 		if (session != null) {
 			verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
+			ynHub.reset(session.key());
 			aiBot.onDisconnected(session.key());
 			session.shutdown();
 		}
@@ -5146,6 +5214,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 
 	public VerlihubAdmin getVerlihubAdmin() {
 		return verlihubAdmin;
+	}
+
+	/** Hub Admin on YnHub: command queue and answers over the hub connection. */
+	final YnHubAdmin ynHub = new YnHubAdmin(this);
+
+	public YnHubAdmin getYnHub() {
+		return ynHub;
 	}
 
 	/** The hub's AI bot (admin panel "AI bot" page): botctl PMs on their own queue. */

@@ -3,6 +3,7 @@ package com.phinvader.libjdcpp.hub;
 import com.phinvader.libjdcpp.DCClient;
 import com.phinvader.libjdcpp.DCPreferences;
 import com.phinvader.libjdcpp.DCUser;
+import com.phinvader.libjdcpp.adc.FloodQueue;
 
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -20,6 +21,37 @@ public final class NmdcHubConnection implements HubConnection {
 
     private final HubAddress address;
     private final DCClient client;
+    /** YnHub: 3 chat lines (commands, chat, PMs) in any 10.5 seconds; it kicks for more. */
+    private final FloodQueue flood = new FloodQueue(3, 10500, FloodQueue.SYSTEM);
+
+    /** Told when a chat line is about to be sent (true), or that it never will be (false). */
+    public interface SendState {
+        void sending(boolean ok);
+    }
+
+    /** This hub runs YnHub: its $Lock says "Pk=YnHub". */
+    public boolean isYnHub() {
+        String pk = client != null ? client.hubPk : null;
+        return pk != null && pk.toLowerCase(java.util.Locale.ROOT).contains("ynhub");
+    }
+
+    /** Main chat, a command or a PM: sent at once, except on YnHub, where too many too fast wait their turn. */
+    private void sendChatLine(final String line, final SendState state) {
+        if (!isYnHub()) {
+            if (state != null) state.sending(true);
+            client.sendRaw(line);
+            return;
+        }
+        flood.add(ok -> {
+            if (state != null) state.sending(ok);
+            if (ok) client.sendRaw(line);
+        });
+    }
+
+    /** As sendMainChat; on YnHub the line may have to wait: {@code state} hears when it goes out. */
+    public void sendMainChat(DCUser me, String text, SendState state) {
+        sendChatLine(formatMainChat(me.nick, text), state);
+    }
 
     public NmdcHubConnection(HubAddress address, DCClient client) {
         this.address = address;
@@ -69,12 +101,12 @@ public final class NmdcHubConnection implements HubConnection {
 
     @Override
     public void sendMainChat(DCUser me, String text) {
-        client.sendRaw(formatMainChat(me.nick, text));
+        sendChatLine(formatMainChat(me.nick, text), null);
     }
 
     @Override
     public void sendPrivate(DCUser me, String toNick, String text) {
-        client.sendRaw(formatPrivateMessage(me.nick, toNick, text));
+        sendChatLine(formatPrivateMessage(me.nick, toNick, text), null);
     }
 
     @Override
@@ -99,11 +131,13 @@ public final class NmdcHubConnection implements HubConnection {
 
     @Override
     public void sendHubCommand(String rawCommand) {
-        client.sendRaw(rawCommand);
+        if (rawCommand != null && (rawCommand.startsWith("<") || rawCommand.startsWith("$To:"))) sendChatLine(rawCommand, null);
+        else client.sendRaw(rawCommand);
     }
 
     @Override
     public void close() {
+        flood.close();
         client.close();
     }
 

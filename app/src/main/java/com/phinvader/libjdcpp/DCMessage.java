@@ -89,6 +89,7 @@ public class DCMessage {
 	public String to_user; // $To: PM recipient
 	public String pm_from; // $To: PM sender nick
 	public String pm_text; // $To: PM message body
+	public boolean hidden; // main chat kept out of the Chat tab (Hub Admin on YnHub)
 	public String pm_sender; // $To: the <nick> inside the message (differs from pm_from in a chat room)
 
 	/**
