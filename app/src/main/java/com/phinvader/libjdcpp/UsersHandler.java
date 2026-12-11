@@ -17,6 +17,8 @@ public class UsersHandler implements DCCommand {
 	public final Set<DCUser> nick_q = new HashSet<DCUser>();
 	/** Nicks named in $OpList (NMDC operators). */
 	private final Set<String> opNicks = java.util.Collections.synchronizedSet(new HashSet<String>());
+	/** PtokaX: an operator who leaves is no longer one ("!op" lasts until they leave). */
+	public volatile boolean forgetOpsOnQuit;
 
 	/**
 	 * Add a user to the list-of-online-users Updated when there is a MYINFO
@@ -76,8 +78,10 @@ public class UsersHandler implements DCCommand {
 					}
 				}
 			}
-			if (nick_to_delete != null)
+			if (nick_to_delete != null) {
+				if (forgetOpsOnQuit) opNicks.remove(nick_to_delete);
 				deleteNick(nick_to_delete);
+			}
 		} else if (command.equals("MyINFO")) {
 			if (msg.myinfo != null) {
 				if (msg.myinfo.nick != null && opNicks.contains(msg.myinfo.nick)) msg.myinfo.op = true;

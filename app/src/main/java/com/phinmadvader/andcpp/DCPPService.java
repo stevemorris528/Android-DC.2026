@@ -3000,6 +3000,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					if (session.board_message_handler != null) session.board_message_handler.onCommand(dcMessage);
 					return;
 				}
+				if (verlihub.isPtokaX(session.key())) {
+					// Hub Admin on PtokaX: the same.
+					if (ptokaX.onMainChat(session.key(), dcMessage)) return;
+					aiBot.onMainChat(session.key(), dcMessage.msg_s);
+					if (session.board_message_handler != null) session.board_message_handler.onCommand(dcMessage);
+					return;
+				}
 				aiBot.onMainChat(session.key(), dcMessage.msg_s); // only watched (AI bot page: Refresh docs)
 				// Verlihub admin panel: replies to its commands are kept out of the chat (they show in its console).
 				if (verlihubAdmin.onMainChat(session.key(), dcMessage.msg_s)) return;
@@ -3019,7 +3026,9 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			HubSession session = getSession(hubKey);
 			final boolean yn = session != null && verlihub.isYnHub(session.key());
 			final String pmPlain = dcMessage.pm_text;
+			final boolean ptokax = session != null && verlihub.isPtokaX(session.key());
 			if (yn) ynHub.maskPrivateMessage(session.key(), dcMessage); // passwords become dots
+			if (ptokax) ptokaX.maskPrivateMessage(session.key(), dcMessage);
 			// Every PM the hub sends us, before anything can drop it (a PM with no parsed sender is ignored below).
 			Log.i("andcpp", "[PM-IN] " + hubKey + " to=" + dcMessage.to_user + " from=" + dcMessage.pm_from
 					+ " text=" + dcMessage.pm_text + (session == null ? " (no session: dropped)" : ""));
@@ -3028,6 +3037,10 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 				aiBot.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_text); // only watched
 				if (yn) {
 					if (!ynHub.onPrivateMessage(session.key(), dcMessage.pm_from, pmPlain)) handleIncomingPrivateMessage(session, dcMessage);
+					return;
+				}
+				if (ptokax) {
+					if (!ptokaX.onPrivateMessage(session.key(), dcMessage.pm_from, dcMessage.pm_sender, pmPlain)) handleIncomingPrivateMessage(session, dcMessage);
 					return;
 				}
 				// Verlihub admin panel: a hub bot's PM answering one of its commands stays out of the PM tabs.
@@ -3048,6 +3061,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			HubSession session = sessions.get(hubKey);
 			if (session != null) verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
 			if (session != null) ynHub.reset(session.key());
+			if (session != null) ptokaX.reset(session.key());
 			if (session != null) aiBot.onDisconnected(session.key());
 			if (session != null && session.status != DCClientStatus.DISCONNECTED) {
 				handleConnectionFailure(hubKey, session, dcMessage.quit_s);
@@ -4473,8 +4487,8 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	}
 
 	/**
-	 * NMDCS login. YnHub has no TLS and bans whoever greets it with TLS, so an nmdcs:// hub whose certificate isn't
-	 * known yet is first listened to for 1.5 s on a plain connection, sending nothing: a YnHub says so in its $Lock,
+	 * NMDCS login. YnHub and PtokaX have no TLS, and YnHub bans whoever greets it with TLS, so an nmdcs:// hub whose certificate isn't
+	 * known yet is first listened to for 1.5 s on a plain connection, sending nothing: they say so in their $Lock,
 	 * and that plain connection is then used.
 	 */
 	private void connectNmdcs(HubSession session) throws Exception {
@@ -4498,10 +4512,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					// silence: a TLS hub waits for us to speak first
 				}
 				String lock = got.toString("ISO-8859-1");
-				if (lock.startsWith("$Lock ") && lock.endsWith("|") && lock.contains("Pk=YnHub")) {
+				if (lock.startsWith("$Lock ") && lock.endsWith("|") && (lock.contains("Pk=YnHub") || lock.contains("Pk=PtokaX"))) {
 					keep = true;
-					Log.w("andcpp", "[NMDCS] " + session.hubIp + ":" + session.hubPort + " is YnHub, which has no TLS: plain connection");
-					postHubStatus(session, "This hub runs YnHub, which has no TLS: connected without encryption");
+					String software = lock.contains("Pk=YnHub") ? "YnHub" : "PtokaX";
+					Log.w("andcpp", "[NMDCS] " + session.hubIp + ":" + session.hubPort + " is " + software + ", which has no TLS: plain connection");
+					postHubStatus(session, "This hub runs " + software + ", which has no TLS: connected without encryption");
 					session.client.connect(plain, got.toByteArray(), session.prefs);
 					return;
 				}
@@ -4868,7 +4883,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					ynHub.reset(session.key());
 					hubProbeSentAt.put(hubKey, -System.currentTimeMillis()); // the login sent $GetNickList
 				}
+				final boolean ptokax = verlihub.isPtokaX(session.key());
+				if (ptokax) ptokaX.loggedIn(session.key(), session.client.hubGreeting);
 				session.client.bootstrap(session.myuser);
+				// PtokaX: lines with no command and no <nick>, such as what !me does.
+				if (ptokax) session.client.setCustomRawHandler(null, dcMessage -> ptokaX.onNoSender(session.key(), dcMessage.msg_s));
 				session.client.setCustomUserChangeHandler(new MyUserHandler(hubKey));
 				session.client.setCustomBoardMessageHandler(new MyBoardMessageHandler(hubKey));
 				session.client.setCustomSearchHandler(new MySearchHandler(hubKey));
@@ -5075,6 +5094,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		if (session != null) {
 			verlihubAdmin.onDisconnected(session.key()); // admin panel: drop waiting commands
 			ynHub.reset(session.key());
+			ptokaX.reset(session.key());
 			aiBot.onDisconnected(session.key());
 			session.shutdown();
 		}
@@ -5221,6 +5241,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 
 	public YnHubAdmin getYnHub() {
 		return ynHub;
+	}
+
+	/** Hub Admin on PtokaX: command queue and answers over the hub connection. */
+	final PtokaXAdmin ptokaX = new PtokaXAdmin(this);
+
+	public PtokaXAdmin getPtokaX() {
+		return ptokaX;
 	}
 
 	/** The hub's AI bot (admin panel "AI bot" page): botctl PMs on their own queue. */

@@ -30,6 +30,14 @@ public class DCClient {
 	public volatile String hubPk;
 	/** YnHub: the hub bot's nick (whoever says "YnHub version: ..." before login), or null. */
 	public volatile String hubBot;
+	/** PtokaX: its "<bot> This hub is running PtokaX ..." line, when it came before the login was done, or null. */
+	public volatile String hubGreeting;
+
+	/** This hub runs PtokaX: its $Lock says "Pk=PtokaX". */
+	private boolean isPtokaX() {
+		return hubPk != null && hubPk.toLowerCase(java.util.Locale.ROOT).contains("ptokax");
+	}
+
 	/** Build m: register of pending download requests carried over from the previous hub connection. */
 	private DCDownloader keptDownloadHandler;
 
@@ -182,6 +190,9 @@ public class DCClient {
 						&& hubSaid.startsWith("<") && hubSaid.startsWith("YnHub version:", gt + 2)) {
 					hubBot = hubSaid.substring(1, gt);
 				}
+				if (gt > 1 && isPtokaX() && hubSaid.startsWith("<") && hubSaid.startsWith("This hub is running PtokaX", gt + 2)) {
+					hubGreeting = hubSaid;
+				}
 			} else if (msg.command == null && msg.msg_s != null) {
 				String raw = msg.msg_s.trim();
 				if (raw.startsWith("$ValidateDenide")) refusal = "Hub refused the nick " + pref.getNick() + " (taken or not allowed)";
@@ -222,6 +233,7 @@ public class DCClient {
 	public void bootstrap(DCUser myuser) {
 		mainMessageRouter = new MessageRouter(handler);
 		mainUserHandler = new UsersHandler();
+		mainUserHandler.forgetOpsOnQuit = isPtokaX();
 		mainBoardMessageHandler = new DCHandlers.BoardMessageHandler();
 		downloadHandler = (keptDownloadHandler != null) ? keptDownloadHandler : new DCDownloader();
 		keptDownloadHandler = null;
