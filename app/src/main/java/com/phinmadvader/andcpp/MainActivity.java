@@ -91,7 +91,7 @@ public class MainActivity extends FragmentActivity implements
 		}
 
 		if (userlist_fragment != null) {
-			userlist_fragment.setHubIp(hostOf(hubIp)); // Users, PMs and file lists go by the host
+			userlist_fragment.setHubIp(hubIp); // the hub's own key: several hubs can share one host
 			tab_page_adapter.add_tab(TabPagerAdapter.TAB_USERLIST,
 					userlist_fragment, "Users", false);
 		}
@@ -1201,7 +1201,7 @@ public class MainActivity extends FragmentActivity implements
 			openChatForHub(userConnectKey); // the hub the user connected is up: its Chat and Users tabs, staying on Chat
 			// The hub sends its user list in the seconds after it reports connected, so Users would load
 			// (nearly) empty now: load it again a few times while it still shows this hub.
-			final String connectedHub = hubIp;
+			final String connectedHub = userConnectKey; // the Users tab holds the hub's key
 			Handler h = new Handler(Looper.getMainLooper());
 			for (long delay : new long[] {2000, 5000, 15000}) {
 				h.postDelayed(() -> {

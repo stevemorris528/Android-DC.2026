@@ -2866,7 +2866,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		public void onCommand(DCMessage dcMessage) {
 			HubSession session = getSession(hubKey);
 			if (session != null) {
-				dcMessage.hubname_s = session.hubIp;
+				dcMessage.hubname_s = session.key(); // the Users tab shows one hub, by port
 				if (session.user_handler != null)
 					session.user_handler.onCommand(dcMessage);
 			}

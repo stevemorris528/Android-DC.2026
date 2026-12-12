@@ -472,6 +472,10 @@ public final class AdcHubConnection implements HubConnection {
             }
         }
         DCUser u = userFromInf(sid, f);
+        synchronized (f) { // diagnostic: what the hub sends for active / passive
+            log("[INF] " + address.toUrl() + " " + u.nick + " SU=" + f.get("SU") + " I4=" + f.get("I4")
+                    + " I6=" + f.get("I6") + " -> " + (u.active ? "active" : "passive") + " | sent: " + params);
+        }
         if (u.nick == null) return; // not usable yet
         if ((u.ct & 32) != 0) { // the hub itself, listed like a user by some hubs
             users.remove(sid);

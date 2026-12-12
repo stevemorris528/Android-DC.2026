@@ -51,12 +51,22 @@ public class UserListFragment extends Fragment {
 		applyFilter();
 	};
 
+	/** The host of a hub key; a plain host stays as it is. */
+	private static String hostOf(String hub) {
+		if (hub == null || !hub.contains(":")) return hub;
+		com.phinvader.libjdcpp.hub.HubAddress a = com.phinvader.libjdcpp.hub.HubAddress.tryParse(hub);
+		return a != null ? a.host : hub;
+	}
+
 	public String getHubIp() {
 		return currentHubIp;
 	}
 
+	/** {@code hubIp}: the hub's key (host:port, nmdcs://host:port, adcs://host:port); a bare host becomes its key. */
 	public void setHubIp(String hubIp) {
-		this.currentHubIp = hubIp;
+		String key = hubIp != null && mainActivity != null && mainActivity.mService != null
+				? mainActivity.mService.hubKey(hubIp) : null;
+		this.currentHubIp = key != null ? key : hubIp;
 		if (is_ready) {
 			clearNicklistConstraints();
 		}
@@ -178,7 +188,7 @@ public class UserListFragment extends Fragment {
 						mainActivity.open_file_list(currentHubIp, user);
 						return true;
 					case 2:
-						mainActivity.open_private_chat(currentHubIp, user.nick);
+						mainActivity.open_private_chat(hostOf(currentHubIp), user.nick); // PMs go by the host, as before
 						return true;
 					case 3:
 						showHubCommandMenu(user, hubCommands, "");
@@ -342,7 +352,7 @@ public class UserListFragment extends Fragment {
 	public void addOneNick(DCMessage nick_msg) {
 		if (nick_msg == null) return;
 		if (currentHubIp != null && nick_msg.hubname_s != null) {
-			if (!currentHubIp.equals(nick_msg.hubname_s) && !currentHubIp.startsWith(nick_msg.hubname_s) && !nick_msg.hubname_s.startsWith(currentHubIp)) {
+			if (!currentHubIp.equals(nick_msg.hubname_s)) { // exact hub key: several hubs can share one host
 				return;
 			}
 		}
@@ -369,7 +379,7 @@ public class UserListFragment extends Fragment {
 	public void delNick(final DCMessage msg) {
 		if (msg == null) return;
 		if (currentHubIp != null && msg.hubname_s != null) {
-			if (!currentHubIp.equals(msg.hubname_s) && !currentHubIp.startsWith(msg.hubname_s) && !msg.hubname_s.startsWith(currentHubIp)) {
+			if (!currentHubIp.equals(msg.hubname_s)) { // exact hub key: several hubs can share one host
 				return;
 			}
 		}
@@ -385,7 +395,7 @@ public class UserListFragment extends Fragment {
 	public void markOps(final DCMessage msg) {
 		if (msg == null || msg.oplist == null) return;
 		if (currentHubIp != null && msg.hubname_s != null) {
-			if (!currentHubIp.equals(msg.hubname_s) && !currentHubIp.startsWith(msg.hubname_s) && !msg.hubname_s.startsWith(currentHubIp)) {
+			if (!currentHubIp.equals(msg.hubname_s)) { // exact hub key: several hubs can share one host
 				return;
 			}
 		}
@@ -414,8 +424,8 @@ public class UserListFragment extends Fragment {
 						&& !mainActivity.mService.getActiveSessions().isEmpty()) {
 					for (DCPPService.HubSession s : mainActivity.mService.getActiveSessions()) {
 						if (s.status == DCPPService.DCClientStatus.CONNECTED) {
-							nicks = mainActivity.mService.get_nick_list(s.hubIp);
-							if (currentHubIp == null) currentHubIp = s.hubIp;
+							nicks = mainActivity.mService.get_nick_list(s.key());
+							if (currentHubIp == null) currentHubIp = s.key();
 							break;
 						}
 					}

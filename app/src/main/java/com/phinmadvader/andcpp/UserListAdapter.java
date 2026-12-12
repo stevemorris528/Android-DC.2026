@@ -65,7 +65,11 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 				+ String.format("%.4g %s", fs.fileSize, fs.unit)  + "  " + (user.email != null ? user.email : "")
 				+ (comment.isEmpty() ? "" : "\n" + comment)
 				+ (tagLine.isEmpty() ? "" : "\n" + tagLine));
-		image.setImageResource(userIcon(user));
+		if (isOtherHybridSide(user)) {
+			image.setImageDrawable(blockedIcon(userIcon(user)));
+		} else {
+			image.setImageResource(userIcon(user));
+		}
 
 		View overflowMenu = convertView.findViewById(R.id.user_overflow_menu);
 		if (overflowMenu != null) {
@@ -84,6 +88,24 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 
 	private final java.util.Map<String, Integer> iconIds = new java.util.HashMap<String, Integer>();
 
+	/**
+	 * Hybrid hub (e.g. Verlihub with an ADCS and an NMDCS port) that tags each user's description with the side they
+	 * logged in on: NMDCS users can only download from NMDCS users, ADCS users only from ADCS users. True for a user
+	 * on the other side from this list: "[NMDCS]" in an ADC hub's list, "[ADCS]" in an NMDC hub's list.
+	 */
+	private static boolean isOtherHybridSide(DCUserComparable user) {
+		String d = user.description != null ? user.description.trim() : "";
+		return user.sid != null ? d.startsWith("[NMDCS]") : d.startsWith("[ADCS]");
+	}
+
+	/** The user's icon with the red ⊘ blocked badge over its corner. */
+	@SuppressWarnings("deprecation")
+	private android.graphics.drawable.Drawable blockedIcon(int iconId) {
+		android.content.res.Resources r = context.getResources();
+		return new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[] {
+				r.getDrawable(iconId), r.getDrawable(R.drawable.user_blocked_badge) });
+	}
+
 	/** ApexDC++ user icon (UserInfoBase::getImage), plus phone icons for this app's users. Names: USER_ICON_NAMES.md. */
 	private int userIcon(DCUserComparable user) {
 		boolean phone = (user.tag != null && user.tag.startsWith("<Android-DC++ "))
@@ -97,7 +119,9 @@ public class UserListAdapter extends ArrayAdapter<DCUserComparable> {
 
 		boolean adc = user.features.contains("ADC0") && user.features.contains("SEGA")
 				&& ((user.features.contains("TCP4") && user.features.contains("UDP4")) || user.features.contains("NAT0"));
-		boolean passive = !user.active && !user.features.contains("NAT0");
+		// ADC user the hub sent with no SU at all (e.g. Verlihub's NMDCS-side users): mode unknown, not passive.
+		boolean adcNoFeatures = user.sid != null && user.features.isEmpty();
+		boolean passive = !user.active && !user.features.contains("NAT0") && !adcNoFeatures;
 
 		StringBuilder name = new StringBuilder("user_").append(device);
 		if (user.away) name.append("_away");
