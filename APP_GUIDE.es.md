@@ -14,7 +14,7 @@ Guía para usuarios, escrita a partir del código fuente de la app, versión **2
 - **Basado en:** el proyecto open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Desarrollo posterior de stevemorris528 (PuffingMad).
 - **Licencia:** GNU GPL v3.0.
-- **Inicio:** https://androiddc.ddns.net/
+- **Inicio:** https://stevemorris528.github.io/
 - **Guardado automático:** tus ajustes, hubs y transferencias en curso se guardan automáticamente en el teléfono. Tras actualizar la app, o desinstalar y reinstalar, los ajustes y hubs se recargan automáticamente. Ver [sección 12](#s12).
 - **Requiere:** Android 4.1 o posterior. Las transferencias cifradas entre usuarios requieren Android 5 o posterior.
 
@@ -400,7 +400,7 @@ Android-DC++ no está en Google Play, así que Android muestra avisos al instala
 instalada fuera de Play. Sigue estos pasos en el **teléfono**.
 
 **1. Descarga el APK**
-- Abre **https://androiddc.ddns.net/** en el navegador del teléfono (p. ej. Chrome).
+- Abre **https://stevemorris528.github.io/** en el navegador del teléfono (p. ej. Chrome).
 - Descarga el archivo `.apk` más reciente.
 - Si Chrome dice **"El archivo puede ser dañino"**, toca **Descargar de todos modos**.
 
@@ -469,6 +469,9 @@ Cada software de hub tiene funciones distintas; el panel muestra solo las págin
 | **Users** | Usuarios en línea con filtro (nick, descripción, IP); Info, PM, Kick, Ban (1 hora / 1 día / 1 semana / 30 días / Permanent, con motivo), Copy |
 | **Registered users** | Cuentas del hub, filtro por nick/clase; **Register user** (nick, clase, contraseña con **Generate**); cambiar clase, poner contraseña, renombrar, activar/desactivar, borrar cuenta |
 | **Hublists** | Direcciones de hublists donde se registra el hub; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; registro manual o automático con intervalo; opciones (puerto, enviar compartido mínimo, enviar dirección del hub). Admin+ |
+| **Scripts** | Los scripts `.lua` de la carpeta de scripts del hub, en marcha o parados (con la memoria usada); **Start**, **Restart**, **Stop** (un script de bot sale del hub; el hub vuelve a iniciar todos los scripts al reiniciarse); iniciar un script por nombre de archivo o ruta completa (**Start script**); **Refresh** |
+| **Script settings** | Ajustes guardados por los scripts y plugins del hub; **Search settings**, cambia un valor y toca **Set**. Se guarda al instante; si nada cambia, reinicia el script en la página Scripts |
+| **Redirects** | Adónde envía el hub a los usuarios que rechaza. Cada redirección muestra When, Hours, Countries, Connection, Min share y Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Si encajan varias redirecciones, el hub elige una al azar. **Users without encryption:** adónde se envía a los usuarios que se conectan sin cifrado (vacío = no redirigir), **Set** |
 | **Hub settings** | Leer y cambiar los ajustes del hub (primero los comunes, buscar los demás). Admin+ (clase 5) |
 | **Chat & console** | Chat principal, PM y respuestas del hub en un solo sitio; enviar al chat principal, un PM o un comando del hub |
 | **Connection** | Dirección/nick/contraseña vienen de la pestaña Hubs de la app; **Connect**, **Disconnect**; Avanzado: nick de operador, nick del bot del hub, prefijo de comandos, codificación, TLS (nmdcs) |
@@ -624,7 +627,7 @@ el bot no está en línea o que su script no admite los comandos de control.
 **¿Cuántos slots tiene la app? ¿Cuál es el máximo?** Android-DC++ tiene 5 slots de subida y 5 slots de descarga.
 
 **¿Hay un enlace de descarga del APK en la app? ¿Dónde puedo descargar la app?** Sí. ⋮ → About → la flecha verde ⬇
-descarga el APK más reciente. Enlace de descarga: https://androiddc.ddns.net/
+descarga el APK más reciente. Enlace de descarga: https://stevemorris528.github.io/
 
 **¿Tiene la app un bloqueo Wi-Fi? (Wi-Fi only)** Sí. En esta app "bloqueo Wi-Fi" y "WiFi Only" son lo mismo:
 ⋮ → marca **WiFi Only** para limitar descargas y subidas a Wi-Fi/Ethernet. Con datos móviles esperan.
@@ -690,7 +693,7 @@ una descarga terminada en Transfers para abrirla.
 `Download/Android-DC++/.settings_backup` si existe.
 
 **¿Cómo actualizo?** Automáticamente (la app pregunta) o Settings → Check for updates. APK más reciente:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **¿Dónde encuentro mi CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

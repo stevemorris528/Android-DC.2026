@@ -14,7 +14,7 @@ Ghid pentru utilizatori, scris din codul sursă al aplicației, versiunea **2.1.
 - **Bazat pe:** proiectul open-source original AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Dezvoltare ulterioară de stevemorris528 (PuffingMad).
 - **Licență:** GNU GPL v3.0.
-- **Acasă:** https://androiddc.ddns.net/
+- **Acasă:** https://stevemorris528.github.io/
 - **Salvare automată:** setările, huburile și transferurile în curs sunt salvate automat pe telefon. După actualizarea aplicației sau dezinstalare și reinstalare, setările și huburile sunt reîncărcate automat. Vezi [secțiunea 12](#s12).
 - **Necesită:** Android 4.1 sau mai nou. Transferurile criptate între utilizatori necesită Android 5 sau mai nou.
 
@@ -402,7 +402,7 @@ Android-DC++ nu este pe Google Play, așa că Android afișează avertismente la
 aplicație instalată din afara Play. Urmează pașii pe **telefon**.
 
 **1. Descarcă APK-ul**
-- Deschide **https://androiddc.ddns.net/** în browserul telefonului (de ex. Chrome).
+- Deschide **https://stevemorris528.github.io/** în browserul telefonului (de ex. Chrome).
 - Descarcă cel mai nou fișier `.apk`.
 - Dacă Chrome spune **„Fișierul poate fi dăunător”**, apasă **Descarcă oricum**.
 
@@ -471,6 +471,9 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 | **Users** | Utilizatori online cu filtru (nick, descriere, IP); Info, PM, Kick, Ban (1 oră / 1 zi / 1 săptămână / 30 de zile / Permanent, cu motiv), Copy |
 | **Registered users** | Conturile de pe hub, filtru după nick/clasă; **Register user** (nick, clasă, parolă cu **Generate**); schimbi clasa, setezi parola, redenumești, activezi/dezactivezi, ștergi contul |
 | **Hublists** | Adresele hublist-urilor pe care se înregistrează hubul; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; înregistrare Manuală sau Automată cu interval; opțiuni (port, trimite share-ul minim, trimite adresa hubului). Admin+ |
+| **Scripts** | Scripturile `.lua` din folderul de scripturi al hubului, pornite sau oprite (cu memoria folosită); **Start**, **Restart**, **Stop** (un script de bot părăsește hubul; hubul pornește din nou toate scripturile când repornește); pornește un script după numele fișierului sau calea completă (**Start script**); **Refresh** |
+| **Script settings** | Setări salvate de scripturile și pluginurile hubului; **Search settings**, schimbă o valoare și apasă **Set**. Se salvează imediat; dacă nu se schimbă nimic, repornește scriptul din pagina Scripts |
+| **Redirects** | Unde trimite hubul utilizatorii pe care îi refuză. Fiecare redirecționare arată When, Hours, Countries, Connection, Min share și Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Dacă se potrivesc mai multe redirecționări, hubul alege una la întâmplare. **Users without encryption:** unde sunt trimiși utilizatorii care se conectează fără criptare (gol = fără redirecționare), **Set** |
 | **Hub settings** | Citești și schimbi setările hubului (cele obișnuite primele, cauți altele). Admin+ (clasa 5) |
 | **Chat & console** | Chatul principal, PM-urile și răspunsurile hubului într-un singur loc; trimiți în chatul principal, un PM sau o comandă de hub |
 | **Connection** | Adresa/nickul/parola vin din fila Hubs a aplicației; **Connect**, **Disconnect**; Avansat: nick de operator, nickul botului hubului, prefixul comenzilor, codificare, TLS (nmdcs) |
@@ -625,7 +628,7 @@ botul nu e online sau scriptul lui nu suportă comenzile de control.
 **Câte sloturi are aplicația? Care e maximul?** Android-DC++ are 5 sloturi de încărcare și 5 sloturi de descărcare.
 
 **Există în aplicație un link de descărcare a APK-ului? De unde pot descărca aplicația?** Da. ⋮ → About → săgeata
-verde ⬇ descarcă cel mai nou APK. Link de descărcare: https://androiddc.ddns.net/
+verde ⬇ descarcă cel mai nou APK. Link de descărcare: https://stevemorris528.github.io/
 
 **Are aplicația blocare Wi-Fi? (Wi-Fi only)** Da. În această aplicație „blocare Wi-Fi” și „WiFi Only” înseamnă
 același lucru: ⋮ → bifează **WiFi Only** ca să blochezi descărcările și încărcările pe Wi-Fi/Ethernet. Pe date
@@ -690,7 +693,7 @@ Apasă pe o descărcare terminată în Transfers ca s-o deschizi.
 `Download/Android-DC++/.settings_backup` dacă există.
 
 **Cum actualizez?** Automat (te întreabă) sau Settings → Check for updates. Cel mai nou APK:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **Unde găsesc CID-ul / keyprint-ul meu?** ⋮ → About → Copy CID & keyprint.
 

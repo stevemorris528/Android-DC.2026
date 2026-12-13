@@ -14,7 +14,7 @@ A gombok, fülek és menük neve angolul maradt, ahogy az alkalmazásban is megj
 - **Alapja:** az eredeti nyílt forráskódú AnDCpp projekt (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Továbbfejlesztés: stevemorris528 (PuffingMad).
 - **Licenc:** GNU GPL v3.0.
-- **Főoldal:** https://androiddc.ddns.net/
+- **Főoldal:** https://stevemorris528.github.io/
 - **Automatikus mentés:** a beállításaid, hubjaid és a futó átvitelek automatikusan mentődnek a telefonra. Alkalmazásfrissítés, vagy eltávolítás és újratelepítés után a beállítások és hubok automatikusan újratöltődnek. Lásd a [12. részt](#s12).
 - **Követelmény:** Android 4.1 vagy újabb. A felhasználók közötti titkosított átvitelhez Android 5 vagy újabb kell.
 
@@ -405,7 +405,7 @@ Az Android-DC++ nincs fent a Google Playen, ezért az Android figyelmeztetéseke
 telepített alkalmazásnál így van. Kövesd ezeket a lépéseket a **telefonon**.
 
 **1. Töltsd le az APK-t**
-- Nyisd meg a **https://androiddc.ddns.net/** címet a telefon böngészőjében (pl. Chrome).
+- Nyisd meg a **https://stevemorris528.github.io/** címet a telefon böngészőjében (pl. Chrome).
 - Töltsd le a legújabb `.apk` fájlt.
 - Ha a Chrome azt írja: **„A fájl ártalmas lehet”**, koppints a **Letöltés mindenképp** gombra.
 
@@ -474,6 +474,9 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 | **Users** | Online felhasználók szűrővel (nick, leírás, IP); Info, PM, Kick, Ban (1 óra / 1 nap / 1 hét / 30 nap / végleges, indokkal), Copy |
 | **Registered users** | Fiókok a hubon, szűrés nick/osztály szerint; **Register user** (nick, osztály, jelszó **Generate** gombbal); osztály módosítása, jelszó beállítása, átnevezés, engedélyezés/tiltás, fiók törlése |
 | **Hublists** | Hublista-címek, ahová a hub regisztrál; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; kézi vagy automatikus regisztráció időközzel; beállítások (port, min. megosztás küldése, hubcím küldése). Admin+ |
+| **Scripts** | A hub scripts mappájában lévő `.lua` szkriptek, futó vagy leállított állapotban (memóriahasználattal); **Start**, **Restart**, **Stop** (a bot szkript kilép a hubról; a hub újraindításkor minden szkriptet újra elindít); szkript indítása fájlnévvel vagy teljes útvonallal (**Start script**); **Refresh** |
+| **Script settings** | A hub szkriptjei és bővítményei által mentett beállítások; **Search settings**, módosítsd az értéket, és koppints a **Set** gombra. Azonnal mentődik; ha nem változik semmi, indítsd újra a szkriptet a Scripts oldalon |
+| **Redirects** | Hová küldi a hub az általa elutasított felhasználókat. Minden átirányításnál látszik: When, Hours, Countries, Connection, Min share és Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Ha több átirányítás is illik, a hub véletlenszerűen választ egyet. **Users without encryption:** hová kerülnek a titkosítás nélkül csatlakozó felhasználók (üresen = nincs átirányítás), **Set** |
 | **Hub settings** | A hub beállításainak olvasása és módosítása (a gyakoriak elöl, a többi kereshető). Admin+ (5-ös osztály) |
 | **Chat & console** | Fő chat, PM-ek és hubválaszok egy helyen; küldés a fő chatre, PM-ben vagy hubparancsként |
 | **Connection** | A cím/nick/jelszó az alkalmazás Hubs füléről jön; **Connect**, **Disconnect**; Advanced: operátor nick, hubbot nick, parancselőtag, kódolás, TLS (nmdcs) |
@@ -624,7 +627,7 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 
 **Hány slotja van az alkalmazásnak? Mennyi a maximum?** Az Android-DC++-nak 5 feltöltési és 5 letöltési slotja van.
 
-**Van APK letöltési link az alkalmazásban? Honnan tölthetem le az alkalmazást?** Igen. ⋮ → About → a zöld ⬇ nyíl letölti a legújabb APK-t. Letöltési link: https://androiddc.ddns.net/
+**Van APK letöltési link az alkalmazásban? Honnan tölthetem le az alkalmazást?** Igen. ⋮ → About → a zöld ⬇ nyíl letölti a legújabb APK-t. Letöltési link: https://stevemorris528.github.io/
 
 **Van az alkalmazásnak Wi-Fi zárja? (csak Wi-Fi)** Igen. Ebben az alkalmazásban a "Wi-Fi zár" és a "WiFi Only" ugyanazt jelenti: ⋮ → jelöld be a **WiFi Only** lehetőséget, hogy a letöltések és feltöltések csak Wi-Fi/Ethernet kapcsolaton menjenek. Mobiladaton várnak.
 
@@ -684,7 +687,7 @@ Használd a ⋮ → Shutdown App menüt, vagy az értesítés **Stop DC++** gomb
 `Download/Android-DC++/.settings_backup` fájlból, ha az létezik.
 
 **Hogyan frissítek?** Automatikusan (rákérdez), vagy Settings → Check for updates. A legújabb APK:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **Hol találom a CID-emet / keyprintemet?** ⋮ → About → Copy CID & keyprint.
 

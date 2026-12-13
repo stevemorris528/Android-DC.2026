@@ -14,7 +14,7 @@ Handleiding voor gebruikers, geschreven op basis van de broncode van de app, ver
 - **Gebaseerd op:** het oorspronkelijke open-sourceproject AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Verder ontwikkeld door stevemorris528 (PuffingMad).
 - **Licentie:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Home:** https://stevemorris528.github.io/
 - **Automatisch opslaan:** je instellingen, hubs en lopende overdrachten worden automatisch op je telefoon opgeslagen. Na app-update, of verwijderen en opnieuw installeren, worden instellingen & hubs automatisch herladen. Zie [sectie 12](#s12).
 - **Vereist:** Android 4.1 of nieuwer. Versleutelde overdrachten tussen gebruikers vereisen Android 5 of nieuwer.
 
@@ -405,7 +405,7 @@ Android-DC++ staat niet in Google Play, dus Android toont waarschuwingen bij het
 elke app van buiten Play. Volg deze stappen op de **telefoon**.
 
 **1. Download de APK**
-- Open **https://androiddc.ddns.net/** in de browser van je telefoon (bijv. Chrome).
+- Open **https://stevemorris528.github.io/** in de browser van je telefoon (bijv. Chrome).
 - Download het nieuwste `.apk`-bestand.
 - Als Chrome **"Bestand kan schadelijk zijn"** meldt, tik op **Toch downloaden**.
 
@@ -474,6 +474,9 @@ Elke hubsoftware heeft andere functies; het paneel toont alleen de pagina's en t
 | **Users** | Gebruikers online met filter (nick, beschrijving, IP); Info, PM, Kick, Ban (1 uur / 1 dag / 1 week / 30 dagen / Permanent, met reden), Copy |
 | **Registered users** | Accounts op de hub, filter op nick/klasse; **Register user** (nick, klasse, wachtwoord met **Generate**); klasse wijzigen, wachtwoord instellen, hernoemen, in-/uitschakelen, account verwijderen |
 | **Hublists** | Hublijstadressen waar de hub zich registreert; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; handmatige of automatische registratie met interval; opties (poort, minimale gedeelde grootte meesturen, hubadres meesturen). Admin+ |
+| **Scripts** | De `.lua`-scripts in de scriptsmap van de hub, actief of gestopt (met geheugengebruik); **Start**, **Restart**, **Stop** (een botscript verlaat de hub; de hub start alle scripts opnieuw bij een herstart); een script starten op bestandsnaam of volledig pad (**Start script**); **Refresh** |
+| **Script settings** | Instellingen die scripts en plug-ins van de hub hebben opgeslagen; **Search settings**, wijzig een waarde en tik op **Set**. Direct opgeslagen; verandert er niets, herstart dan het script op de pagina Scripts |
+| **Redirects** | Waarheen de hub gebruikers stuurt die hij weigert. Elke omleiding toont When, Hours, Countries, Connection, Min share en Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Passen meerdere omleidingen, dan kiest de hub er willekeurig één. **Users without encryption:** waar gebruikers zonder versleuteling heen worden gestuurd (leeg = niet omleiden), **Set** |
 | **Hub settings** | Hubinstellingen lezen en wijzigen (de gebruikelijke eerst, de rest zoeken). Admin+ (klasse 5) |
 | **Chat & console** | Hoofdchat, PM's en antwoorden van de hub op één plek; naar de hoofdchat, een PM of een hubopdracht sturen |
 | **Connection** | Adres/nick/wachtwoord komen van het tabblad Hubs van de app; **Connect**, **Disconnect**; Geavanceerd: operatornick, nick van de hubbot, opdrachtprefix, codering, TLS (nmdcs) |
@@ -627,7 +630,7 @@ bot niet online is of dat zijn script de bedieningsopdrachten niet ondersteunt.
 **Hoeveel slots heeft de app? Wat is het maximum?** Android-DC++ heeft 5 uploadslots en 5 downloadslots.
 
 **Zit er een APK-downloadlink in de app? Waar kan ik de app downloaden?** Ja. ⋮ → About → de groene ⬇-pijl
-downloadt de nieuwste APK. Downloadlink: https://androiddc.ddns.net/
+downloadt de nieuwste APK. Downloadlink: https://stevemorris528.github.io/
 
 **Heeft de app een wifi-slot? (Wi-Fi only)** Ja. In deze app betekenen "wifi-slot" en "WiFi Only" hetzelfde:
 ⋮ → vink **WiFi Only** aan om downloads en uploads tot wifi/ethernet te beperken. Op mobiele data wachten ze.
@@ -694,7 +697,7 @@ Delete File.
 `Download/Android-DC++/.settings_backup` als dat bestaat.
 
 **Hoe werk ik bij?** Automatisch (de app vraagt het) of Settings → Check for updates. Nieuwste APK:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **Waar vind ik mijn CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

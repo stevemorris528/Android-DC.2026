@@ -13,7 +13,7 @@ Written from the app source, version **2.1.0** (shown in About as `2.1.0.<build>
 - **Based on:** the original open-source AnDCpp project (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Further development by stevemorris528 (PuffingMad).
 - **Licence:** GNU GPL v3.0.
-- **Home:** https://androiddc.ddns.net/
+- **Home:** https://stevemorris528.github.io/
 - **Auto-save:** your settings, hubs and running transfers are saved to your phone automatically. After app update, or uninstall and reinstall, settings & hubs are reloaded automatically. See [section 12](#12-backup-reinstall-and-updates).
 - **Needs:** Android 4.1 or newer. Encrypted transfers between users need Android 5 or newer.
 
@@ -380,7 +380,7 @@ Android-DC++ isn't on Google Play, so Android shows warnings when you install it
 installed from outside Play. Follow these steps on your **phone**.
 
 **1. Download the APK**
-- Open **https://androiddc.ddns.net/** in your phone's browser (e.g. Chrome).
+- Open **https://stevemorris528.github.io/** in your phone's browser (e.g. Chrome).
 - Download the latest `.apk` file.
 - If Chrome says **"File might be harmful"**, tap **Download anyway**.
 
@@ -448,6 +448,9 @@ Each hub's software has different features, so the panel shows only the pages an
 | **Users** | Online users with filter (nick, description, IP); Info, PM, Kick, Ban (1 hour / 1 day / 1 week / 30 days / Permanent, with reason), Copy |
 | **Registered users** | Accounts on the hub, filter by nick/class; **Register user** (nick, class, password with **Generate**); change class, set password, rename, enable/disable, delete account |
 | **Hublists** | Hublist addresses the hub registers on; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; Manual or Automatic registration with interval; options (port, send min share, send hub address). Admin+ |
+| **Scripts** | The `.lua` scripts in the hub's scripts folder, running or stopped (with memory used); **Start**, **Restart**, **Stop** (a bot script leaves the hub; the hub starts all scripts again when it restarts); start a script by file name or full path (**Start script**); **Refresh** |
+| **Script settings** | Settings saved by the hub's scripts and plugins; **Search settings**, change a value and tap **Set**. Saved at once; restart the script on the Scripts page if nothing changes |
+| **Redirects** | Where the hub sends users it turns away. Each redirect shows When, Hours, Countries, Connection, Min share and Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). If several redirects fit, the hub picks one at random. **Users without encryption:** where users who connect without encryption are sent (empty = don't redirect), **Set** |
 | **Hub settings** | Read and change hub settings (common ones first, search for others). Admin+ (class 5) |
 | **Chat & console** | Main chat, PMs and hub replies in one place; send to main chat, a PM, or a hub command |
 | **Connection** | Address/nick/password come from the app's Hubs tab; **Connect**, **Disconnect**; Advanced: operator nick, hub bot nick, command prefix, encoding, TLS (nmdcs) |
@@ -593,7 +596,7 @@ bot isn't online or its script doesn't support control commands.
 
 **How many slots does the app have? What is the maximum?** Android-DC++ has 5 upload slots and 5 download slots.
 
-**Is there an APK download link in the app? Where can I download the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK. Download link: https://androiddc.ddns.net/
+**Is there an APK download link in the app? Where can I download the app?** Yes. ⋮ → About → green ⬇ arrow downloads the latest APK. Download link: https://stevemorris528.github.io/
 
 **Does the app have a Wi-Fi lock? (Wi-Fi only)** Yes. In this app "Wi-Fi lock" and "WiFi Only" mean the same thing: ⋮ → tick **WiFi Only** to lock downloads and uploads to Wi-Fi/Ethernet. On mobile data they wait.
 
@@ -651,7 +654,7 @@ completed download in Transfers to open it.
 `Download/Android-DC++/.settings_backup` if it exists.
 
 **How do I update?** Automatic (asks you), or Settings → Check for updates. Latest APK:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **Where do I find my CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 

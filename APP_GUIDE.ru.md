@@ -14,7 +14,7 @@
 - **Основано на:** оригинальном open-source проекте AnDCpp (Anish Shankar, Lakshminarayanan Srinivasan,
   Madhavan Malolan). Дальнейшая разработка: stevemorris528 (PuffingMad).
 - **Лицензия:** GNU GPL v3.0.
-- **Главная:** https://androiddc.ddns.net/
+- **Главная:** https://stevemorris528.github.io/
 - **Автосохранение:** настройки, хабы и текущие передачи автоматически сохраняются на телефоне. После обновления приложения или удаления и повторной установки настройки и хабы загружаются автоматически. См. [раздел 12](#s12).
 - **Требуется:** Android 4.1 или новее. Для шифрованной передачи файлов между пользователями нужен Android 5 или новее.
 
@@ -394,7 +394,7 @@ Android-DC++ нет в Google Play, поэтому Android показывает 
 приложения не из Play. Выполните шаги на **телефоне**.
 
 **1. Скачайте APK**
-- Откройте **https://androiddc.ddns.net/** в браузере телефона (например, Chrome).
+- Откройте **https://stevemorris528.github.io/** в браузере телефона (например, Chrome).
 - Скачайте последний файл `.apk`.
 - Если Chrome пишет **«Файл может быть опасен»**, нажмите **Всё равно скачать**.
 
@@ -463,6 +463,9 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Users** | Пользователи онлайн с фильтром (ник, описание, IP); Info, PM, Kick, Ban (1 час / 1 день / 1 неделя / 30 дней / Permanent, с причиной), Copy |
 | **Registered users** | Аккаунты на хабе, фильтр по нику/классу; **Register user** (ник, класс, пароль с **Generate**); смена класса, установка пароля, переименование, включение/отключение, удаление аккаунта |
 | **Hublists** | Адреса хаблистов, где регистрируется хаб; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; ручная или автоматическая регистрация с интервалом; параметры (порт, отправка мин. шары, отправка адреса хаба). Admin+ |
+| **Scripts** | Скрипты `.lua` в папке скриптов хаба, запущенные или остановленные (с занятой памятью); **Start**, **Restart**, **Stop** (скрипт-бот покидает хаб; при перезапуске хаб снова запускает все скрипты); запуск скрипта по имени файла или полному пути (**Start script**); **Refresh** |
+| **Script settings** | Настройки, сохранённые скриптами и плагинами хаба; **Search settings**, измените значение и нажмите **Set**. Сохраняется сразу; если ничего не меняется, перезапустите скрипт на странице Scripts |
+| **Redirects** | Куда хаб отправляет пользователей, которых не пускает. У каждого перенаправления видны When, Hours, Countries, Connection, Min share и Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Если подходят несколько перенаправлений, хаб выбирает одно случайно. **Users without encryption:** куда отправляются пользователи, подключающиеся без шифрования (пусто = не перенаправлять), **Set** |
 | **Hub settings** | Чтение и изменение настроек хаба (сначала основные, поиск остальных). Admin+ (класс 5) |
 | **Chat & console** | Главный чат, ЛС и ответы хаба в одном месте; отправка в главный чат, ЛС или команды хаба |
 | **Connection** | Адрес/ник/пароль берутся с вкладки Hubs приложения; **Connect**, **Disconnect**; Дополнительно: ник оператора, ник бота хаба, префикс команд, кодировка, TLS (nmdcs) |
@@ -616,7 +619,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 **Сколько слотов у приложения? Какой максимум?** У Android-DC++ 5 слотов раздачи и 5 слотов загрузки.
 
 **Есть ли в приложении ссылка на скачивание APK? Где скачать приложение?** Да. ⋮ → About → зелёная стрелка ⬇
-скачивает последний APK. Ссылка: https://androiddc.ddns.net/
+скачивает последний APK. Ссылка: https://stevemorris528.github.io/
 
 **Есть ли в приложении блокировка Wi-Fi? (Wi-Fi only)** Да. В этом приложении «блокировка Wi-Fi» и «WiFi Only» —
 одно и то же: ⋮ → отметьте **WiFi Only**, чтобы загрузки и раздачи шли только по Wi-Fi/Ethernet. На мобильных
@@ -682,7 +685,7 @@ forwarded port или PIA port forwarding.
 `Download/Android-DC++/.settings_backup`, если файл есть.
 
 **Как обновить?** Автоматически (приложение спросит) или Settings → Check for updates. Последний APK:
-https://androiddc.ddns.net/
+https://stevemorris528.github.io/
 
 **Где найти мой CID / keyprint?** ⋮ → About → Copy CID & keyprint.
 
