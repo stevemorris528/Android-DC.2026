@@ -11,10 +11,10 @@ public class Constants {
     public static String dcFileListDirectory = "filelists";
     public static String PREFS_NAME = "ANDROIDDCPPSETTINGS";
     public static String SETTINGS_IP_KEY = "dcipaddr";
-    public static String DEFAULT_FAVORITE_HUB = "nmdcs://bigbuds.servebeer.com:1069";
+    public static String DEFAULT_FAVORITE_HUB = "adcs://bigbuds.zapto.org:1067";
     public static String SETTINGS_NICK_KEY = "dcnick";
     public static String SETTINGS_DESCRIPTION_KEY = "dcdescription"; // login-screen description, used on every hub without its own
-    public static String DEFAULT_DESCRIPTION = "https://androiddc.ddns.net"; // until the user saves their own
+    public static String DEFAULT_DESCRIPTION = "adcs://bigbuds.zapto.org:1067"; // until the user saves their own
     public static String SETTINGS_ACTIVE_KEY = "dcactive";
     public static String SETTINGS_PORT_KEY = "dcport";
     public static String SETTINGS_UPLOAD_SLOTS_KEY = "dcuploadslots";
