@@ -471,12 +471,19 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 | **Dashboard** | Online felhasználók, online operátorok, összes megosztás, hubinfó, a hub utolsó válasza; gyorsműveletek: Broadcast, Change topic, Kick/ban, Unban, Edit MOTD, Edit rules, Welcome PM, Reload hub, Restart hub, Broadcast to hublists, AI bot állapota |
 | **MOTD & docs** | A hub dokumentumai (MOTD, szabályok, súgó…); **+ New doc**; szöveg szerkesztése, ki kapja meg (osztálytól/-ig), küldés PM-ként, küldés belépéskor, megjelenés a +help-ben, küldő nick; **Save**, **Reload from hub**, **Delete** |
 | **Welcome PM** | A minden csatlakozáskor küldött PM be-/kikapcsolása, megírása (pl. `Welcome %[NICK]!`), **Save welcome PM**; a belépéskor küldött többi üzenet megtekintése |
-| **Users** | Online felhasználók szűrővel (nick, leírás, IP); Info, PM, Kick, Ban (1 óra / 1 nap / 1 hét / 30 nap / végleges, indokkal), Copy |
-| **Registered users** | Fiókok a hubon, szűrés nick/osztály szerint; **Register user** (nick, osztály, jelszó **Generate** gombbal); osztály módosítása, jelszó beállítása, átnevezés, engedélyezés/tiltás, fiók törlése |
+| **Users** | Online felhasználók szűrővel (nick, leírás, IP); Info, PM, Kick, Ban (1 óra / 1 nap / 1 hét / 30 nap / végleges, indokkal), Copy; **More…**: Show IP, Show host, Drop (disconnect, no ban), Change class for now, Protect from kicks for now, Hide their kicks, Show their kicks again, Gag (VIP gag), Ungag, User rights…, Find users on the same IP |
+| **Registered users** | Fiókok a hubon, szűrés nick/osztály szerint; **Register user** (nick, osztály, jelszó **Generate** gombbal); osztály módosítása, jelszó beállítása, átnevezés, engedélyezés/tiltás, fiók törlése; **More…**: Protect from kicks by a class, Hide their kicks from a class, Operator note, User note, E-mail, Only allow login from this IP, Alternate IP, IP shown to others, Hide their share, Hide main chat from them, Hide their kicks, Hide their operator key, Show operator key below operator class, Hide connection messages |
 | **Hublists** | Hublista-címek, ahová a hub regisztrál; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; kézi vagy automatikus regisztráció időközzel; beállítások (port, min. megosztás küldése, hubcím küldése). Admin+ |
-| **Scripts** | A hub scripts mappájában lévő `.lua` szkriptek, futó vagy leállított állapotban (memóriahasználattal); **Start**, **Restart**, **Stop** (a bot szkript kilép a hubról; a hub újraindításkor minden szkriptet újra elindít); szkript indítása fájlnévvel vagy teljes útvonallal (**Start script**); **Refresh** |
+| **Scripts** | A hub scripts mappájában lévő `.lua` szkriptek, futó vagy leállított állapotban (memóriahasználattal); **Start**, **Restart**, **Stop** (a bot szkript kilép a hubról; a hub újraindításkor minden szkriptet újra elindít); szkript indítása fájlnévvel vagy teljes útvonallal (**Start script**); **Refresh**; **Lua plugin**: Log level, Error class, **Lua plugin info**, **Lua version** |
 | **Script settings** | A hub szkriptjei és bővítményei által mentett beállítások; **Search settings**, módosítsd az értéket, és koppints a **Set** gombra. Azonnal mentődik; ha nem változik semmi, indítsd újra a szkriptet a Scripts oldalon |
 | **Redirects** | Hová küldi a hub az általa elutasított felhasználókat. Minden átirányításnál látszik: When, Hours, Countries, Connection, Min share és Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Ha több átirányítás is illik, a hub véletlenszerűen választ egyet. **Users without encryption:** hová kerülnek a titkosítás nélkül csatlakozó felhasználók (üresen = nincs átirányítás), **Set** |
+| **Bans** | A hub összes tiltása (legalább Operator); How long üresen = végleges. **Add a ban**: Ban by (Online user (nick + IP), Nick, IP address, IP range, Nick prefix, Exact share size (bytes), Host level 1 / 2 / 3, Reverse host), Who, Reason, How long; Show the newest 100 / 500 / 2000, Filter…, **Details**, **Remove**; **Temporary bans**: Look up, Remove; **Clear lists**: Clear all bans, Clear temporary bans, Clear unban history, Clear kick history, Clear temporary rights, Clear everything |
+| **User rights** | Egy jog elvétele vagy megadása egy felhasználónak egy időre (legalább Operator; jog megadásához több kell); For how long üresen = 7 nap. Nick, What (Block main chat, Block private messages, Block main chat and PMs, Block downloading, Block search, Block changing their info, Allow hiding their share, Allow kicking others, Allow registering others, Allow operator chat, Allow changing info, Make a VIP that may kick, Clear all their temporary rights), For how long; **Apply**, **Undo it** |
+| **Find users** | Online felhasználók keresése (legalább Operator). Find by: IP address, IP range, Country code, City, Hub port they used, Hub address they used, Encryption (TLS version), Supports flag, NMDC version, Text in their info; **Find** |
+| **Connection types** | Slot- és feltöltési szabályok kapcsolattípusonként (pl. DSL); a törölt típus felhasználóira az alapszabályok vonatkoznak. Slots, Upload limit, Upload per slot, Description; **Edit**, **Delete**, **Add a connection type** |
+| **Client rules** | Mely DC kliensek és verziók használhatják a hubot (legalább Admin). Client name, Client ID in its tag, Ban every version, Lowest / Highest version allowed, Lowest version to search and download, Rule turned on; **Edit**, **Turn on** / **Turn off**, **Delete**, **Add a client rule** |
+| **Plugins** | A hub bővítményei (Plugman): listázáshoz Operator, módosításhoz a hub bővítményosztálya kell (alapból Admin); a Delete a fájlt a hub PC-jén hagyja. State, Start (When the hub starts / By hand), File; **Load**, **Reload**, **Unload**, **Edit**, **Delete**, **Add a plugin**, **Show plugin callbacks** |
+| **Hub tools** | További információs oldalak és hubvezérlők; a Stop the hub előbb rákérdez, utána a hubot a hub PC-jén kell újraindítani. **Information**: Hub, Server, System, Ports, Hub addresses, Protocol, Buffers, GeoIP database, Process, Compression. **Controls**: Change user limit for a while, Hide my kicks, Check for hub updates, Update GeoIP database, **Stop the hub**. **Message by country**: Countries (e.g. `:US:GB:`), Message, **Send** |
 | **Hub settings** | A hub beállításainak olvasása és módosítása (a gyakoriak elöl, a többi kereshető). Admin+ (5-ös osztály) |
 | **Chat & console** | Fő chat, PM-ek és hubválaszok egy helyen; küldés a fő chatre, PM-ben vagy hubparancsként |
 | **Connection** | A cím/nick/jelszó az alkalmazás Hubs füléről jön; **Connect**, **Disconnect**; Advanced: operátor nick, hubbot nick, parancselőtag, kódolás, TLS (nmdcs) |
@@ -503,7 +510,7 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 |---|---|
 | **Dashboard** | Csempék: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Gyorsműveletek: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (a zárolt hub offline-nak látszik, és senki új nem tud csatlakozni, te sem, ha megszakad a kapcsolatod) |
 | **Users** | Koppints egy felhasználóra: PM, Info, Register, Kick, Ban (By IP / Nick only; óra, üresen = végleges). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
-| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; koppints egy fiókra: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; koppints egy fiókra: Details, Change level, New password, Show password, Rename, Allowed IPs, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | A MOTD és a hub többi szövege: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
@@ -511,7 +518,7 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 | **Chat & console** | Fő chat, hubparancsok, PM-ek és hubválaszok egy helyen |
 | **Connection** | Hub kiválasztása; **Connect**, **Disconnect**; Advanced |
 
-**PtokaX hubokon:** a CPU- és a RAM-csempe nem látható. Egy oldal vagy gomb csak akkor jelenik meg, ha a fiókod használhatja a parancsát azon a hubon. Felül nincs újratöltés gomb, és nincs MOTD & docs, Welcome PM, Hublists, Hub settings, **Verlihub ›** parancs és Restart bot sem. A PtokaXban nincs TLS.
+**PtokaX hubokon:** a CPU- és a RAM-csempe nem látható. Egy oldal vagy gomb csak akkor jelenik meg, ha a fiókod használhatja a parancsát azon a hubon. Felül nincs újratöltés gomb, és nincs MOTD & docs, Welcome PM, **Verlihub ›** parancs és Restart bot sem. A PtokaXban nincs TLS.
 
 *(Az adminfunkciók fejlesztés alatt állnak, és egyes funkciók működéséhez a hub vagy az alkalmazás átállítására lehet szükség. Probléma esetén fordulj a fejlesztőhöz.)*
 
@@ -523,6 +530,8 @@ Minden hubszoftver más funkciókat tud, ezért a panel csak azokat az oldalakat
 
 Csak az szerkeszthet fiókot, aki hozzáadhat és törölhet is; senki sem szerkeszthet a saját profilja feletti fiókot, és nem adhat magasabb profilt. A jelszavak soha nem látszanak.
 
+**A Hub settings, Redirects, Hublists, MOTD és Profiles** PtokaX-en szintén a hubadmin.lua-n keresztül működik, és annak legújabb verziója kell; csak a hub legfelső profilja használhatja őket.
+
 | Oldal | Mit tehetsz |
 |---|---|
 | **Dashboard** | Csempék: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Gyorsműveletek: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
@@ -530,6 +539,11 @@ Csak az szerkeszthet fiókot, aki hozzáadhat és törölhet is; senki sem szerk
 | **Accounts** | Szkript nélkül: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **hubadmin.lua kell hozzá:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
 | **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
 | **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
+| **Hub settings** | A hub összes beállítása, csoportokban: On / off, Numbers, Texts; **Search settings**, **Save** |
+| **Redirects** | Hová küldi a hub a felhasználókat okonként (üres cím = fő cím): Main redirect address, Everybody who connects, Hub is full, Not registered (registered-only hub), Share too small or too big, Too few or too many slots, Hubs/slots ratio, In too many hubs, Nick too short or too long, Temporarily banned, Permanently banned, No client tag; **Redirect**, Send them to, **Save** |
+| **Hublists** | Hublisták, ahová a hub regisztrál, automatikus regisztráció be/ki: **+ Add**, **Edit**, **Turn on** / **Turn off**, **Remove** |
+| **MOTD** | A hub napi üzenetének szerkesztése; kikapcsolás vagy küldés PM-ként; **Save MOTD** |
+| **Profiles** | A hub profiljai (rangjai) és hogy mit tehet mindegyik; profil nem törölhető, amíg egy fióknak az van: **+ Add profile**, ↑ / ↓, **Permissions**, **Delete** |
 | **AI bot** | Lásd a [14. részt](#s14), Restart bot nélkül |
 | **Chat & console** | Fő chat, hubparancsok, PM-ek és hubválaszok egy helyen |
 | **Connection** | Hub kiválasztása; **Connect**, **Disconnect**; Advanced |
@@ -635,6 +649,7 @@ jelentik, hogy a bot nincs online, vagy a szkriptje nem támogatja a vezérlőpa
 uHub hubokon a panel csak azt mutatja, amit a uHub támogat (nincs CPU- és RAM-csempe, MOTD, üdvözlő PM, hublista és hubbeállítás).
 YnHub hubokon a panel a CPU-t és a RAM-ot, a felhasználókat, fiókokat, tiltásokat, szövegparancsokat (MOTD), hubbeállításokat és az AI botot mutatja, amennyire a fiókod használhatja őket.
 PtokaX hubokon a panel a felhasználókat, fiókokat, tiltásokat, szkripteket és az AI botot mutatja. **A PtokaXhoz a hubon futó hubadmin.lua szkript kell a felhasználók rendes szerkesztéséhez** (fiókok listázása, profil, jelszó vagy nick módosítása): https://github.com/stevemorris528/ptokax_hubadmin_lula-
+**A Hub settings, Redirects, Hublists, MOTD és Profiles** PtokaX-en szintén a hubadmin.lua-n keresztül működik, és annak legújabb verziója kell; csak a hub legfelső profilja használhatja őket.
 *(Az adminfunkciók fejlesztés alatt állnak, és egyes funkciók működéséhez a hub vagy az alkalmazás átállítására lehet szükség. Probléma esetén fordulj a fejlesztőhöz.)*
 
 **Az "alkalmazásról", "róla" vagy az "Android-DC++"-ról szóló kérdések** az Android-DC++ alkalmazásra vonatkoznak, nem arra a hubra, amelyen a felhasználó éppen chatel. Arra válaszolj, amit az alkalmazás tud.

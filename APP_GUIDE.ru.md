@@ -460,12 +460,19 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Dashboard** | Пользователи онлайн, операторы онлайн, общий объём шары, информация о хабе, последний ответ хаба; быстрые действия: Broadcast, Change topic, Kick/ban, Unban, Edit MOTD, Edit rules, Welcome PM, Reload hub, Restart hub, Broadcast to hublists, состояние ИИ-бота |
 | **MOTD & docs** | Список документов хаба (MOTD, правила, справка…); **+ New doc**; правка текста, кто получает (класс от/до), отправка как ЛС, отправка при входе, показ в +help, ник отправителя; **Save**, **Reload from hub**, **Delete** |
 | **Welcome PM** | Включение/выключение ЛС при каждом подключении, его текст (например `Welcome %[NICK]!`), **Save welcome PM**; другие сообщения, отправляемые при входе |
-| **Users** | Пользователи онлайн с фильтром (ник, описание, IP); Info, PM, Kick, Ban (1 час / 1 день / 1 неделя / 30 дней / Permanent, с причиной), Copy |
-| **Registered users** | Аккаунты на хабе, фильтр по нику/классу; **Register user** (ник, класс, пароль с **Generate**); смена класса, установка пароля, переименование, включение/отключение, удаление аккаунта |
+| **Users** | Пользователи онлайн с фильтром (ник, описание, IP); Info, PM, Kick, Ban (1 час / 1 день / 1 неделя / 30 дней / Permanent, с причиной), Copy; **More…**: Show IP, Show host, Drop (disconnect, no ban), Change class for now, Protect from kicks for now, Hide their kicks, Show their kicks again, Gag (VIP gag), Ungag, User rights…, Find users on the same IP |
+| **Registered users** | Аккаунты на хабе, фильтр по нику/классу; **Register user** (ник, класс, пароль с **Generate**); смена класса, установка пароля, переименование, включение/отключение, удаление аккаунта; **More…**: Protect from kicks by a class, Hide their kicks from a class, Operator note, User note, E-mail, Only allow login from this IP, Alternate IP, IP shown to others, Hide their share, Hide main chat from them, Hide their kicks, Hide their operator key, Show operator key below operator class, Hide connection messages |
 | **Hublists** | Адреса хаблистов, где регистрируется хаб; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; ручная или автоматическая регистрация с интервалом; параметры (порт, отправка мин. шары, отправка адреса хаба). Admin+ |
-| **Scripts** | Скрипты `.lua` в папке скриптов хаба, запущенные или остановленные (с занятой памятью); **Start**, **Restart**, **Stop** (скрипт-бот покидает хаб; при перезапуске хаб снова запускает все скрипты); запуск скрипта по имени файла или полному пути (**Start script**); **Refresh** |
+| **Scripts** | Скрипты `.lua` в папке скриптов хаба, запущенные или остановленные (с занятой памятью); **Start**, **Restart**, **Stop** (скрипт-бот покидает хаб; при перезапуске хаб снова запускает все скрипты); запуск скрипта по имени файла или полному пути (**Start script**); **Refresh**; **Lua plugin**: Log level, Error class, **Lua plugin info**, **Lua version** |
 | **Script settings** | Настройки, сохранённые скриптами и плагинами хаба; **Search settings**, измените значение и нажмите **Set**. Сохраняется сразу; если ничего не меняется, перезапустите скрипт на странице Scripts |
 | **Redirects** | Куда хаб отправляет пользователей, которых не пускает. У каждого перенаправления видны When, Hours, Countries, Connection, Min share и Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Если подходят несколько перенаправлений, хаб выбирает одно случайно. **Users without encryption:** куда отправляются пользователи, подключающиеся без шифрования (пусто = не перенаправлять), **Set** |
+| **Bans** | Все баны хаба (Operator или выше); How long пусто = навсегда. **Add a ban**: Ban by (Online user (nick + IP), Nick, IP address, IP range, Nick prefix, Exact share size (bytes), Host level 1 / 2 / 3, Reverse host), Who, Reason, How long; Show the newest 100 / 500 / 2000, Filter…, **Details**, **Remove**; **Temporary bans**: Look up, Remove; **Clear lists**: Clear all bans, Clear temporary bans, Clear unban history, Clear kick history, Clear temporary rights, Clear everything |
+| **User rights** | Отнять или дать пользователю право на время (Operator или выше; для выдачи прав нужно больше); For how long пусто = 7 дней. Nick, What (Block main chat, Block private messages, Block main chat and PMs, Block downloading, Block search, Block changing their info, Allow hiding their share, Allow kicking others, Allow registering others, Allow operator chat, Allow changing info, Make a VIP that may kick, Clear all their temporary rights), For how long; **Apply**, **Undo it** |
+| **Find users** | Поиск пользователей онлайн (Operator или выше). Find by: IP address, IP range, Country code, City, Hub port they used, Hub address they used, Encryption (TLS version), Supports flag, NMDC version, Text in their info; **Find** |
+| **Connection types** | Правила слотов и отдачи для каждого типа соединения (например, DSL); пользователи удалённого типа следуют правилам по умолчанию. Slots, Upload limit, Upload per slot, Description; **Edit**, **Delete**, **Add a connection type** |
+| **Client rules** | Какие DC-клиенты и версии могут пользоваться хабом (Admin или выше). Client name, Client ID in its tag, Ban every version, Lowest / Highest version allowed, Lowest version to search and download, Rule turned on; **Edit**, **Turn on** / **Turn off**, **Delete**, **Add a client rule** |
+| **Plugins** | Плагины хаба (Plugman): для списка нужен Operator, для изменений — класс плагинов хаба (по умолчанию Admin); Delete оставляет файл на ПК хаба. State, Start (When the hub starts / By hand), File; **Load**, **Reload**, **Unload**, **Edit**, **Delete**, **Add a plugin**, **Show plugin callbacks** |
+| **Hub tools** | Другие информационные экраны и управление хабом; Stop the hub сначала спрашивает, затем хаб нужно снова запустить на его ПК. **Information**: Hub, Server, System, Ports, Hub addresses, Protocol, Buffers, GeoIP database, Process, Compression. **Controls**: Change user limit for a while, Hide my kicks, Check for hub updates, Update GeoIP database, **Stop the hub**. **Message by country**: Countries (e.g. `:US:GB:`), Message, **Send** |
 | **Hub settings** | Чтение и изменение настроек хаба (сначала основные, поиск остальных). Admin+ (класс 5) |
 | **Chat & console** | Главный чат, ЛС и ответы хаба в одном месте; отправка в главный чат, ЛС или команды хаба |
 | **Connection** | Адрес/ник/пароль берутся с вкладки Hubs приложения; **Connect**, **Disconnect**; Дополнительно: ник оператора, ник бота хаба, префикс команд, кодировка, TLS (nmdcs) |
@@ -492,7 +499,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 |---|---|
 | **Dashboard** | Плитки: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Быстрые действия: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (заблокированный хаб выглядит отключённым, и никто новый не может подключиться, включая вас, если связь прервётся) |
 | **Users** | Нажмите на пользователя: PM, Info, Register, Kick, Ban (By IP / Nick only; часы, пусто = навсегда). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
-| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; нажмите на аккаунт: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; нажмите на аккаунт: Details, Change level, New password, Show password, Rename, Allowed IPs, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | MOTD и другие тексты хаба: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
@@ -500,7 +507,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
 | **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
 
-**На хабах PtokaX:** Плитки CPU и RAM не показываются. Страница или кнопка появляется, только если ваш аккаунт может использовать её команду на этом хабе. Вверху нет кнопки перезагрузки; также нет MOTD & docs, Welcome PM, Hublists, Hub settings, команд **Verlihub ›** и Restart bot. В PtokaX нет TLS.
+**На хабах PtokaX:** Плитки CPU и RAM не показываются. Страница или кнопка появляется, только если ваш аккаунт может использовать её команду на этом хабе. Вверху нет кнопки перезагрузки; также нет MOTD & docs, Welcome PM, команд **Verlihub ›** и Restart bot. В PtokaX нет TLS.
 
 *(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
@@ -512,6 +519,8 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 
 Редактировать могут только те, кому разрешено добавлять и удалять аккаунты; никто не может изменить аккаунт выше своего профиля или выдать более высокий. Пароли никогда не показываются.
 
+**Hub settings, Redirects, Hublists, MOTD и Profiles** на PtokaX тоже работают через hubadmin.lua и требуют его новейшей версии; пользоваться ими может только высший профиль хаба.
+
 | Страница | Что можно делать |
 |---|---|
 | **Dashboard** | Плитки: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Быстрые действия: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
@@ -519,6 +528,11 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 | **Accounts** | Без скрипта: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Нужен hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
 | **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
 | **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
+| **Hub settings** | Все настройки хаба, по группам: On / off, Numbers, Texts; **Search settings**, **Save** |
+| **Redirects** | Куда хаб отправляет пользователей по каждой причине (пустой адрес = главный адрес): Main redirect address, Everybody who connects, Hub is full, Not registered (registered-only hub), Share too small or too big, Too few or too many slots, Hubs/slots ratio, In too many hubs, Nick too short or too long, Temporarily banned, Permanently banned, No client tag; **Redirect**, Send them to, **Save** |
+| **Hublists** | Хаблисты, где регистрируется хаб, с автоматической регистрацией вкл./выкл.: **+ Add**, **Edit**, **Turn on** / **Turn off**, **Remove** |
+| **MOTD** | Правка сообщения дня хаба; отключить или отправлять как ЛС; **Save MOTD** |
+| **Profiles** | Профили (ранги) хаба и что может каждый; профиль нельзя удалить, пока он есть у какого-либо аккаунта: **+ Add profile**, ↑ / ↓, **Permissions**, **Delete** |
 | **AI bot** | См. [раздел 14](#s14), без Restart bot |
 | **Chat & console** | Главный чат, команды хаба, ЛС и ответы хаба в одном месте |
 | **Connection** | Выбор хаба; **Connect**, **Disconnect**; Advanced |
@@ -633,6 +647,7 @@ Cheef, Admin, Master. Если класс неизвестен, использу
 На хабах uHub панель показывает только то, что поддерживает uHub (без плиток CPU и RAM, MOTD, welcome PM, hublists и настроек хаба).
 На хабах YnHub панель показывает CPU и RAM, пользователей, аккаунты, баны, текстовые команды (MOTD), настройки хаба и ИИ-бота, насколько это разрешено вашему аккаунту.
 На хабах PtokaX панель показывает пользователей, аккаунты, баны, скрипты и ИИ-бота. **Для правильного редактирования пользователей PtokaX нужен скрипт hubadmin.lua на хабе** (список аккаунтов, смена профиля, пароля или ника): https://github.com/stevemorris528/ptokax_hubadmin_lula-
+**Hub settings, Redirects, Hublists, MOTD и Profiles** на PtokaX тоже работают через hubadmin.lua и требуют его новейшей версии; пользоваться ими может только высший профиль хаба.
 *(Функции администрирования находятся в разработке; для работы некоторых из них может потребоваться перенастройка хаба или приложения. При проблемах обращайтесь к разработчику.)*
 
 **Вопросы о «приложении», «нём» или «Android-DC++»** относятся к приложению Android-DC++, а не к хабу, в котором

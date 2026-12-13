@@ -466,12 +466,19 @@ Ogni software hub ha funzioni diverse; il pannello mostra solo le pagine e i riq
 | **Dashboard** | Utenti online, operatori online, condivisione totale, info sull'hub, ultima risposta dell'hub; azioni rapide: Broadcast, Change topic, Kick/ban, Unban, Edit MOTD, Edit rules, Welcome PM, Reload hub, Restart hub, Broadcast to hublists, stato del bot IA |
 | **MOTD & docs** | Elenco dei documenti dell'hub (MOTD, regole, aiuto…); **+ New doc**; modifica del testo, chi lo riceve (classe da/a), invio come PM, invio al login, elenco in +help, nick del mittente; **Save**, **Reload from hub**, **Delete** |
 | **Welcome PM** | Attiva/disattiva il PM inviato a ogni connessione, scrivilo (es. `Welcome %[NICK]!`), **Save welcome PM**; vedi gli altri messaggi inviati al login |
-| **Users** | Utenti online con filtro (nick, descrizione, IP); Info, PM, Kick, Ban (1 ora / 1 giorno / 1 settimana / 30 giorni / Permanent, con motivo), Copy |
-| **Registered users** | Account sull'hub, filtro per nick/classe; **Register user** (nick, classe, password con **Generate**); cambia classe, imposta password, rinomina, abilita/disabilita, elimina account |
+| **Users** | Utenti online con filtro (nick, descrizione, IP); Info, PM, Kick, Ban (1 ora / 1 giorno / 1 settimana / 30 giorni / Permanent, con motivo), Copy; **More…**: Show IP, Show host, Drop (disconnect, no ban), Change class for now, Protect from kicks for now, Hide their kicks, Show their kicks again, Gag (VIP gag), Ungag, User rights…, Find users on the same IP |
+| **Registered users** | Account sull'hub, filtro per nick/classe; **Register user** (nick, classe, password con **Generate**); cambia classe, imposta password, rinomina, abilita/disabilita, elimina account; **More…**: Protect from kicks by a class, Hide their kicks from a class, Operator note, User note, E-mail, Only allow login from this IP, Alternate IP, IP shown to others, Hide their share, Hide main chat from them, Hide their kicks, Hide their operator key, Show operator key below operator class, Hide connection messages |
 | **Hublists** | Indirizzi delle hublist su cui si registra l'hub; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; registrazione manuale o automatica con intervallo; opzioni (porta, invia condivisione minima, invia indirizzo dell'hub). Admin+ |
-| **Scripts** | Gli script `.lua` nella cartella degli script dell'hub, in esecuzione o fermi (con la memoria usata); **Start**, **Restart**, **Stop** (uno script bot lascia l'hub; l'hub riavvia tutti gli script quando si riavvia); avvia uno script per nome file o percorso completo (**Start script**); **Refresh** |
+| **Scripts** | Gli script `.lua` nella cartella degli script dell'hub, in esecuzione o fermi (con la memoria usata); **Start**, **Restart**, **Stop** (uno script bot lascia l'hub; l'hub riavvia tutti gli script quando si riavvia); avvia uno script per nome file o percorso completo (**Start script**); **Refresh**; **Lua plugin**: Log level, Error class, **Lua plugin info**, **Lua version** |
 | **Script settings** | Impostazioni salvate dagli script e dai plugin dell'hub; **Search settings**, cambia un valore e tocca **Set**. Salvato subito; se non cambia nulla, riavvia lo script nella pagina Scripts |
 | **Redirects** | Dove l'hub manda gli utenti che respinge. Ogni reindirizzamento mostra When, Hours, Countries, Connection, Min share e Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Se più reindirizzamenti corrispondono, l'hub ne sceglie uno a caso. **Users without encryption:** dove vengono mandati gli utenti che si connettono senza crittografia (vuoto = nessun reindirizzamento), **Set** |
+| **Bans** | Tutti i ban dell'hub (Operator o superiore); How long vuoto = permanente. **Add a ban**: Ban by (Online user (nick + IP), Nick, IP address, IP range, Nick prefix, Exact share size (bytes), Host level 1 / 2 / 3, Reverse host), Who, Reason, How long; Show the newest 100 / 500 / 2000, Filter…, **Details**, **Remove**; **Temporary bans**: Look up, Remove; **Clear lists**: Clear all bans, Clear temporary bans, Clear unban history, Clear kick history, Clear temporary rights, Clear everything |
+| **User rights** | Togliere o dare un diritto a un utente per un periodo (Operator o superiore; dare diritti richiede di più); For how long vuoto = 7 giorni. Nick, What (Block main chat, Block private messages, Block main chat and PMs, Block downloading, Block search, Block changing their info, Allow hiding their share, Allow kicking others, Allow registering others, Allow operator chat, Allow changing info, Make a VIP that may kick, Clear all their temporary rights), For how long; **Apply**, **Undo it** |
+| **Find users** | Trovare utenti online (Operator o superiore). Find by: IP address, IP range, Country code, City, Hub port they used, Hub address they used, Encryption (TLS version), Supports flag, NMDC version, Text in their info; **Find** |
+| **Connection types** | Regole di slot e upload per tipo di connessione (es. DSL); gli utenti di un tipo eliminato seguono le regole predefinite. Slots, Upload limit, Upload per slot, Description; **Edit**, **Delete**, **Add a connection type** |
+| **Client rules** | Quali client DC e versioni possono usare l'hub (Admin o superiore). Client name, Client ID in its tag, Ban every version, Lowest / Highest version allowed, Lowest version to search and download, Rule turned on; **Edit**, **Turn on** / **Turn off**, **Delete**, **Add a client rule** |
+| **Plugins** | I plugin dell'hub (Plugman): elencarli richiede Operator, modificarli la classe plugin dell'hub (Admin di default); Delete lascia il file sul PC dell'hub. State, Start (When the hub starts / By hand), File; **Load**, **Reload**, **Unload**, **Edit**, **Delete**, **Add a plugin**, **Show plugin callbacks** |
+| **Hub tools** | Altre schermate di informazioni e controlli dell'hub; Stop the hub chiede conferma, poi l'hub va riavviato sul suo PC. **Information**: Hub, Server, System, Ports, Hub addresses, Protocol, Buffers, GeoIP database, Process, Compression. **Controls**: Change user limit for a while, Hide my kicks, Check for hub updates, Update GeoIP database, **Stop the hub**. **Message by country**: Countries (e.g. `:US:GB:`), Message, **Send** |
 | **Hub settings** | Leggi e cambia le impostazioni dell'hub (prima le comuni, cerca le altre). Admin+ (classe 5) |
 | **Chat & console** | Chat principale, PM e risposte dell'hub in un unico posto; invia alla chat principale, un PM o un comando dell'hub |
 | **Connection** | Indirizzo/nick/password vengono dalla scheda Hubs dell'app; **Connect**, **Disconnect**; Avanzate: nick operatore, nick del bot dell'hub, prefisso dei comandi, codifica, TLS (nmdcs) |
@@ -498,7 +505,7 @@ Ogni software hub ha funzioni diverse; il pannello mostra solo le pagine e i riq
 |---|---|
 | **Dashboard** | Riquadri: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Azioni rapide: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (un hub bloccato sembra offline e nessun nuovo utente può connettersi, nemmeno tu se ti disconnetti) |
 | **Users** | Tocca un utente: PM, Info, Register, Kick, Ban (By IP / Nick only; ore, vuoto = permanente). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
-| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; tocca un account: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; tocca un account: Details, Change level, New password, Show password, Rename, Allowed IPs, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | Il MOTD e gli altri testi dell'hub: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
@@ -506,7 +513,7 @@ Ogni software hub ha funzioni diverse; il pannello mostra solo le pagine e i riq
 | **Chat & console** | Chat principale, comandi dell'hub, PM e risposte dell'hub in un unico posto |
 | **Connection** | Scegli l'hub; **Connect**, **Disconnect**; Advanced |
 
-**Sugli hub PtokaX:** I riquadri CPU e RAM non sono mostrati. Una pagina o un pulsante appare solo se il tuo account può usare il relativo comando su quell'hub. In alto non c'è il pulsante di ricarica e non ci sono MOTD & docs, Welcome PM, Hublists, Hub settings, i comandi **Verlihub ›** e Restart bot. PtokaX non ha TLS.
+**Sugli hub PtokaX:** I riquadri CPU e RAM non sono mostrati. Una pagina o un pulsante appare solo se il tuo account può usare il relativo comando su quell'hub. In alto non c'è il pulsante di ricarica e non ci sono MOTD & docs, Welcome PM, i comandi **Verlihub ›** e Restart bot. PtokaX non ha TLS.
 
 *(Le funzioni di amministrazione sono in fase di sviluppo e potrebbe essere necessario riconfigurare l'hub o l'app perché alcune funzionino. Contatta lo sviluppatore in caso di problemi.)*
 
@@ -518,6 +525,8 @@ Ogni software hub ha funzioni diverse; il pannello mostra solo le pagine e i riq
 
 Solo chi può aggiungere e rimuovere account può modificarli; nessuno può modificare un account superiore al proprio profilo o assegnarne uno più alto. Le password non vengono mai mostrate.
 
+**Hub settings, Redirects, Hublists, MOTD e Profiles** su PtokaX funzionano anch'essi tramite hubadmin.lua e richiedono la sua versione più recente; solo il profilo più alto dell'hub può usarli.
+
 | Pagina | Cosa puoi fare |
 |---|---|
 | **Dashboard** | Riquadri: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Azioni rapide: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
@@ -525,6 +534,11 @@ Solo chi può aggiungere e rimuovere account può modificarli; nessuno può modi
 | **Accounts** | Senza lo script: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Richiede hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
 | **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
 | **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
+| **Hub settings** | Tutte le impostazioni dell'hub, per gruppi: On / off, Numbers, Texts; **Search settings**, **Save** |
+| **Redirects** | Dove l'hub manda gli utenti per ogni motivo (indirizzo vuoto = indirizzo principale): Main redirect address, Everybody who connects, Hub is full, Not registered (registered-only hub), Share too small or too big, Too few or too many slots, Hubs/slots ratio, In too many hubs, Nick too short or too long, Temporarily banned, Permanently banned, No client tag; **Redirect**, Send them to, **Save** |
+| **Hublists** | Hublist su cui l'hub si registra, con registrazione automatica on/off: **+ Add**, **Edit**, **Turn on** / **Turn off**, **Remove** |
+| **MOTD** | Modificare il messaggio del giorno dell'hub; disattivarlo o inviarlo come PM; **Save MOTD** |
+| **Profiles** | I profili (gradi) dell'hub e cosa può fare ciascuno; un profilo non si può eliminare finché un account lo ha: **+ Add profile**, ↑ / ↓, **Permissions**, **Delete** |
 | **AI bot** | Vedi [sezione 14](#s14), senza Restart bot |
 | **Chat & console** | Chat principale, comandi dell'hub, PM e risposte dell'hub in un unico posto |
 | **Connection** | Scegli l'hub; **Connect**, **Disconnect**; Advanced |
@@ -638,6 +652,7 @@ richiedono la classe Master).
 Sugli hub uHub il pannello mostra solo ciò che uHub supporta (niente riquadri CPU e RAM, MOTD, welcome PM, hublist o impostazioni dell'hub).
 Sugli hub YnHub il pannello mostra CPU e RAM, utenti, account, ban, comandi di testo (MOTD), impostazioni dell'hub e il bot IA, secondo ciò che il tuo account può usare.
 Sugli hub PtokaX il pannello mostra utenti, account, ban, script e il bot IA. **PtokaX ha bisogno dello script hubadmin.lua sull'hub per modificare correttamente gli utenti** (elencare gli account, cambiare profilo, password o nick): https://github.com/stevemorris528/ptokax_hubadmin_lula-
+**Hub settings, Redirects, Hublists, MOTD e Profiles** su PtokaX funzionano anch'essi tramite hubadmin.lua e richiedono la sua versione più recente; solo il profilo più alto dell'hub può usarli.
 *(Le funzioni di amministrazione sono in fase di sviluppo e potrebbe essere necessario riconfigurare l'hub o l'app perché alcune funzionino. Contatta lo sviluppatore in caso di problemi.)*
 
 **Le domande su "l'app", "essa" o "Android-DC++"** riguardano l'app Android-DC++, non l'hub in cui l'utente sta

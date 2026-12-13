@@ -468,12 +468,19 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 | **Dashboard** | Utilizatori online, operatori online, total partajat, info hub, ultimul răspuns al hubului; acțiuni rapide: Broadcast, Change topic, Kick/ban, Unban, Edit MOTD, Edit rules, Welcome PM, Reload hub, Restart hub, Broadcast to hublists, starea botului AI |
 | **MOTD & docs** | Lista documentelor hubului (MOTD, reguli, help…); **+ New doc**; editezi textul, cine îl primește (clasa de la/până la), trimitere ca PM, trimitere la login, listare în +help, nickul expeditorului; **Save**, **Reload from hub**, **Delete** |
 | **Welcome PM** | Pornești/oprești PM-ul trimis la fiecare conectare, îl scrii (de ex. `Welcome %[NICK]!`), **Save welcome PM**; vezi alte mesaje trimise la login |
-| **Users** | Utilizatori online cu filtru (nick, descriere, IP); Info, PM, Kick, Ban (1 oră / 1 zi / 1 săptămână / 30 de zile / Permanent, cu motiv), Copy |
-| **Registered users** | Conturile de pe hub, filtru după nick/clasă; **Register user** (nick, clasă, parolă cu **Generate**); schimbi clasa, setezi parola, redenumești, activezi/dezactivezi, ștergi contul |
+| **Users** | Utilizatori online cu filtru (nick, descriere, IP); Info, PM, Kick, Ban (1 oră / 1 zi / 1 săptămână / 30 de zile / Permanent, cu motiv), Copy; **More…**: Show IP, Show host, Drop (disconnect, no ban), Change class for now, Protect from kicks for now, Hide their kicks, Show their kicks again, Gag (VIP gag), Ungag, User rights…, Find users on the same IP |
+| **Registered users** | Conturile de pe hub, filtru după nick/clasă; **Register user** (nick, clasă, parolă cu **Generate**); schimbi clasa, setezi parola, redenumești, activezi/dezactivezi, ștergi contul; **More…**: Protect from kicks by a class, Hide their kicks from a class, Operator note, User note, E-mail, Only allow login from this IP, Alternate IP, IP shown to others, Hide their share, Hide main chat from them, Hide their kicks, Hide their operator key, Show operator key below operator class, Hide connection messages |
 | **Hublists** | Adresele hublist-urilor pe care se înregistrează hubul; **+ Add**, Remove, **⟳ Check which are live**, **⌖ Register now (!hublist)**; înregistrare Manuală sau Automată cu interval; opțiuni (port, trimite share-ul minim, trimite adresa hubului). Admin+ |
-| **Scripts** | Scripturile `.lua` din folderul de scripturi al hubului, pornite sau oprite (cu memoria folosită); **Start**, **Restart**, **Stop** (un script de bot părăsește hubul; hubul pornește din nou toate scripturile când repornește); pornește un script după numele fișierului sau calea completă (**Start script**); **Refresh** |
+| **Scripts** | Scripturile `.lua` din folderul de scripturi al hubului, pornite sau oprite (cu memoria folosită); **Start**, **Restart**, **Stop** (un script de bot părăsește hubul; hubul pornește din nou toate scripturile când repornește); pornește un script după numele fișierului sau calea completă (**Start script**); **Refresh**; **Lua plugin**: Log level, Error class, **Lua plugin info**, **Lua version** |
 | **Script settings** | Setări salvate de scripturile și pluginurile hubului; **Search settings**, schimbă o valoare și apasă **Set**. Se salvează imediat; dacă nu se schimbă nimic, repornește scriptul din pagina Scripts |
 | **Redirects** | Unde trimite hubul utilizatorii pe care îi refuză. Fiecare redirecționare arată When, Hours, Countries, Connection, Min share și Used; **Edit**, **Turn on** / **Turn off**, **Delete**, **Refresh**. **Add redirect**: Send them to, Connection (Any / Encrypted only / Not encrypted only), Minimum share in GB, From hour / To hour, Countries (e.g. `:US:GB:`), When (Banned or kicked, Hub is full, Share too small or too big, Wrong or missing tag, Wrong password, Invalid key, Hub is busy, Reconnecting too fast, Bad or taken nick, Clone, Same user connecting twice). Dacă se potrivesc mai multe redirecționări, hubul alege una la întâmplare. **Users without encryption:** unde sunt trimiși utilizatorii care se conectează fără criptare (gol = fără redirecționare), **Set** |
+| **Bans** | Toate banurile hubului (Operator sau mai sus); How long gol = permanent. **Add a ban**: Ban by (Online user (nick + IP), Nick, IP address, IP range, Nick prefix, Exact share size (bytes), Host level 1 / 2 / 3, Reverse host), Who, Reason, How long; Show the newest 100 / 500 / 2000, Filter…, **Details**, **Remove**; **Temporary bans**: Look up, Remove; **Clear lists**: Clear all bans, Clear temporary bans, Clear unban history, Clear kick history, Clear temporary rights, Clear everything |
+| **User rights** | Ia sau dă un drept unui utilizator pentru un timp (Operator sau mai sus; acordarea de drepturi cere mai mult); For how long gol = 7 zile. Nick, What (Block main chat, Block private messages, Block main chat and PMs, Block downloading, Block search, Block changing their info, Allow hiding their share, Allow kicking others, Allow registering others, Allow operator chat, Allow changing info, Make a VIP that may kick, Clear all their temporary rights), For how long; **Apply**, **Undo it** |
+| **Find users** | Caută utilizatori online (Operator sau mai sus). Find by: IP address, IP range, Country code, City, Hub port they used, Hub address they used, Encryption (TLS version), Supports flag, NMDC version, Text in their info; **Find** |
+| **Connection types** | Reguli de sloturi și upload pentru fiecare tip de conexiune (ex. DSL); utilizatorii unui tip șters urmează regulile implicite. Slots, Upload limit, Upload per slot, Description; **Edit**, **Delete**, **Add a connection type** |
+| **Client rules** | Ce clienți DC și versiuni pot folosi hubul (Admin sau mai sus). Client name, Client ID in its tag, Ban every version, Lowest / Highest version allowed, Lowest version to search and download, Rule turned on; **Edit**, **Turn on** / **Turn off**, **Delete**, **Add a client rule** |
+| **Plugins** | Pluginurile hubului (Plugman): listarea cere Operator, modificarea cere clasa de pluginuri a hubului (implicit Admin); Delete lasă fișierul pe PC-ul hubului. State, Start (When the hub starts / By hand), File; **Load**, **Reload**, **Unload**, **Edit**, **Delete**, **Add a plugin**, **Show plugin callbacks** |
+| **Hub tools** | Alte ecrane de informații și comenzi ale hubului; Stop the hub cere confirmare, apoi hubul trebuie pornit din nou pe PC-ul hubului. **Information**: Hub, Server, System, Ports, Hub addresses, Protocol, Buffers, GeoIP database, Process, Compression. **Controls**: Change user limit for a while, Hide my kicks, Check for hub updates, Update GeoIP database, **Stop the hub**. **Message by country**: Countries (e.g. `:US:GB:`), Message, **Send** |
 | **Hub settings** | Citești și schimbi setările hubului (cele obișnuite primele, cauți altele). Admin+ (clasa 5) |
 | **Chat & console** | Chatul principal, PM-urile și răspunsurile hubului într-un singur loc; trimiți în chatul principal, un PM sau o comandă de hub |
 | **Connection** | Adresa/nickul/parola vin din fila Hubs a aplicației; **Connect**, **Disconnect**; Avansat: nick de operator, nickul botului hubului, prefixul comenzilor, codificare, TLS (nmdcs) |
@@ -500,7 +507,7 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 |---|---|
 | **Dashboard** | Casete: Users online, Operators online, Hub users / limit, Hub CPU, Hub RAM, Hub uptime, Last hub reply. Acțiuni rapide: Send message, Change topic, Main chat (Open to everyone / Locked), Kick / ban / mute, Bans, Unban, Accounts, Text commands, Hub settings, AI bot, User info, IP info, Nicks on an IP, Traffic statistics, Chat history, Hub info, Core info, Hide me, Hide my share, Commands, Save settings, Lock hub, Redirect everyone (un hub blocat pare offline și nimeni nou nu se poate conecta, nici tu dacă te deconectezi) |
 | **Users** | Apasă pe un utilizator: PM, Info, Register, Kick, Ban (By IP / Nick only; ore, gol = permanent). More: Warn, PM from the hub bot, Drop, Mute / Unmute, Block / Unblock searching and downloading, Kennylize, Lunarize, Allow / Don't allow to talk while main chat is locked, Redirect, Speak in main chat as this user, Traffic |
-| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; apasă pe un cont: Details, Change level, New password, Show password, Rename, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
+| **Accounts** | Accounts, Registered nicks; Add an account / Add a registered nick (**Generate**), **⟳ Refresh**; apasă pe un cont: Details, Change level, New password, Show password, Rename, Allowed IPs, Only allow these IPs, Expiry date, Comment, Greeting, Owner, Delete |
 | **Bans** | Nicks, IPs, DNS, Clients, Temporary: + Add ban, Remove ban, Clear all |
 | **Text commands** | MOTD și celelalte texte ale hubului: Open, **Save**, Turn on, Turn off |
 | **Hub settings** | Limits (User limit, Minimum / Maximum share, Maximum hubs, Minimum / Maximum slots, Slot ratio, Work pace), Redirects, Chat rooms, ISPs |
@@ -508,7 +515,7 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 | **Chat & console** | Chatul principal, comenzile hubului, PM-urile și răspunsurile hubului într-un singur loc |
 | **Connection** | Alege hubul; **Connect**, **Disconnect**; Advanced |
 
-**Pe huburile PtokaX:** Casetele CPU și RAM nu sunt afișate. O pagină sau un buton apare doar dacă contul tău poate folosi comanda respectivă pe acel hub. Sus nu există buton de reîncărcare și nu există nici MOTD & docs, Welcome PM, Hublists, Hub settings, comenzile **Verlihub ›** sau Restart bot. PtokaX nu are TLS.
+**Pe huburile PtokaX:** Casetele CPU și RAM nu sunt afișate. O pagină sau un buton apare doar dacă contul tău poate folosi comanda respectivă pe acel hub. Sus nu există buton de reîncărcare și nu există nici MOTD & docs, Welcome PM, comenzile **Verlihub ›** sau Restart bot. PtokaX nu are TLS.
 
 *(Funcțiile de administrare sunt în dezvoltare, iar hubul sau aplicația ar putea necesita reconfigurare pentru ca unele funcții să meargă. Contactează dezvoltatorul dacă ai probleme.)*
 
@@ -520,6 +527,8 @@ Fiecare software de hub are funcții diferite; panoul arată doar paginile și c
 
 Doar cine poate adăuga și șterge conturi le poate edita; nimeni nu poate edita un cont peste propriul profil sau acorda unul mai mare. Parolele nu sunt afișate niciodată.
 
+**Hub settings, Redirects, Hublists, MOTD și Profiles** pe PtokaX funcționează tot prin hubadmin.lua și au nevoie de cea mai nouă versiune a lui; doar cel mai înalt profil al hubului le poate folosi.
+
 | Pagina | Ce poți face |
 |---|---|
 | **Dashboard** | Casete: Users online, Operators online, Total share, AI bot, Hub uptime, Last hub reply. Acțiuni rapide: Send message, Change topic, Kick / ban / gag, Bans, Unban, Accounts, Scripts, AI bot, User info, IP info, Speak in 3rd person, My IP, Commands, Reload text files, Restart hub |
@@ -527,6 +536,11 @@ Doar cine poate adăuga și șterge conturi le poate edita; nimeni nu poate edit
 | **Accounts** | Fără script: Add account (**Generate**), Register somebody who is online, Remove account, My own password. **Necesită hubadmin.lua:** ⟳ Refresh, Filter by nick or profile, Profile, Password, Rename |
 | **Bans** | Nicks and IPs, IP ranges: + Add ban, Check a ban, ⟳ Refresh, Unban, Clear temporary, Clear permanent |
 | **Scripts** | ⟳ Refresh, Start, Stop, Restart, Restart all scripts |
+| **Hub settings** | Toate setările hubului, pe grupe: On / off, Numbers, Texts; **Search settings**, **Save** |
+| **Redirects** | Unde trimite hubul utilizatorii pentru fiecare motiv (adresă goală = adresa principală): Main redirect address, Everybody who connects, Hub is full, Not registered (registered-only hub), Share too small or too big, Too few or too many slots, Hubs/slots ratio, In too many hubs, Nick too short or too long, Temporarily banned, Permanently banned, No client tag; **Redirect**, Send them to, **Save** |
+| **Hublists** | Hublisturile pe care se înregistrează hubul, cu înregistrare automată pornită/oprită: **+ Add**, **Edit**, **Turn on** / **Turn off**, **Remove** |
+| **MOTD** | Editează mesajul zilei al hubului; oprește-l sau trimite-l ca PM; **Save MOTD** |
+| **Profiles** | Profilurile (rangurile) hubului și ce poate face fiecare; un profil nu poate fi șters cât timp un cont îl are: **+ Add profile**, ↑ / ↓, **Permissions**, **Delete** |
 | **AI bot** | Vezi [secțiunea 14](#s14), fără Restart bot |
 | **Chat & console** | Chatul principal, comenzile hubului, PM-urile și răspunsurile hubului într-un singur loc |
 | **Connection** | Alege hubul; **Connect**, **Disconnect**; Advanced |
@@ -642,6 +656,7 @@ al hubului și îl configurezi; modificările necesită clasa Master).
 Pe huburile uHub panoul arată doar ce acceptă uHub (fără casete CPU și RAM, MOTD, welcome PM, hublists sau setări ale hubului).
 Pe huburile YnHub panoul arată CPU și RAM, utilizatori, conturi, banuri, comenzi text (MOTD), setările hubului și botul AI, în măsura în care contul tău le poate folosi.
 Pe huburile PtokaX panoul arată utilizatori, conturi, banuri, scripturi și botul AI. **PtokaX are nevoie de scriptul hubadmin.lua pe hub pentru a edita corect utilizatorii** (listarea conturilor, schimbarea profilului, parolei sau nickului): https://github.com/stevemorris528/ptokax_hubadmin_lula-
+**Hub settings, Redirects, Hublists, MOTD și Profiles** pe PtokaX funcționează tot prin hubadmin.lua și au nevoie de cea mai nouă versiune a lui; doar cel mai înalt profil al hubului le poate folosi.
 *(Funcțiile de administrare sunt în dezvoltare, iar hubul sau aplicația ar putea necesita reconfigurare pentru ca unele funcții să meargă. Contactează dezvoltatorul dacă ai probleme.)*
 
 **Întrebările despre „aplicație”, „ea” sau „Android-DC++”** se referă la aplicația Android-DC++, nu la hubul pe
