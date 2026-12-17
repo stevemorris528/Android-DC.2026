@@ -31,12 +31,13 @@ public class HubListFragment extends Fragment {
     /**
      * Adds a hub to the saved hubs unless it is already there. Any address form is accepted; it is stored as
      * {@link HubAddress#id()} ("host" / "host:port" for NMDC, "adc://host:port" etc. for other protocols).
-     * For NMDC a bare "host" and "host:port" count as the same hub (old behaviour).
+     * For NMDC a bare "host" is the hub on port 411; the same host on another port is a different hub.
      * Returns true when it was added.
      */
     public static boolean saveHub(Context c, String hubId) {
         HubAddress addr = HubAddress.tryParse(hubId);
         if (addr == null) return false;
+        final String typed = hubId;
         hubId = addr.id();
         SharedPreferences prefs = c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
         Set<String> favorites = new HashSet<>(prefs.getStringSet(FAVORITE_HUBS_PREF, new HashSet<String>()));
@@ -44,14 +45,23 @@ public class HubListFragment extends Fragment {
             if (f.equals(hubId)) return false;
             HubAddress saved = HubAddress.tryParse(f);
             if (saved == null || saved.protocol != addr.protocol || !saved.host.equalsIgnoreCase(addr.host)) continue;
-            if (addr.protocol == HubAddress.Protocol.NMDC && (!saved.portExplicit || !addr.portExplicit)) return false;
             if (saved.port == addr.port) return false;
         }
         favorites.add(hubId);
         HubAutoConnect.set(c, hubId, false); // a newly saved hub starts unticked: auto-connect is the user's choice
         prefs.edit().putStringSet(FAVORITE_HUBS_PREF, favorites).apply();
+        if (typed.contains("://")) rememberTypedPrefix(prefs, addr, typed);
         android.util.Log.i("andcpp", "Saved hub " + hubId);
         return true;
+    }
+
+    /** The saved hub with this protocol, host and port, as it was saved; null if there is none. */
+    static HubAddress savedHub(SharedPreferences prefs, HubAddress addr) {
+        for (String f : prefs.getStringSet(FAVORITE_HUBS_PREF, new HashSet<String>())) {
+            HubAddress saved = HubAddress.tryParse(f);
+            if (addr.sameHub(saved)) return saved;
+        }
+        return null;
     }
 
     /** Removes a hub from the saved hubs (every saved form of the same protocol, host and port). */
@@ -68,6 +78,7 @@ public class HubListFragment extends Fragment {
             }
         }
         HubAutoConnect.set(c, hubId, false);
+        forgetLoginDetails(prefs, addr);
         if (changed) {
             prefs.edit().putStringSet(FAVORITE_HUBS_PREF, favorites).apply();
             android.util.Log.i("andcpp", "Removed saved hub " + hubId);
@@ -93,6 +104,150 @@ public class HubListFragment extends Fragment {
             return;
         }
         for (String k : addr.prefKeysToWrite()) editor.putString(prefix + k, value);
+        if (addr.protocol == HubAddress.Protocol.NMDC && !addr.portExplicit) {
+            editor.putString(prefix + addr.host + ":" + addr.port, value); // read first by a running session
+        }
+    }
+
+    private static final String[] DETAIL_PREFIXES = {"favorite_nicks_", "favorite_passwords_", "favorite_descriptions_",
+            "favorite_connections_", "hub_name_"};
+
+    /** Delete Hub: takes the hub off the saved hubs and deletes everything stored for it. */
+    static void deleteHub(Context c, String hubId) {
+        HubAddress addr = HubAddress.tryParse(hubId);
+        if (addr == null) return;
+        removeSavedHub(c, hubId);
+        SharedPreferences prefs = c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
+        if (addr.protocol == HubAddress.Protocol.NMDC) {
+            // Plain hubs also store details under the bare host, which the delete clears. Another saved hub on the
+            // same host that relies on those first gets them under its own host:port.
+            SharedPreferences.Editor editor = prefs.edit();
+            for (String f : prefs.getStringSet(FAVORITE_HUBS_PREF, new HashSet<String>())) {
+                HubAddress o = HubAddress.tryParse(f);
+                if (o == null || o.protocol != HubAddress.Protocol.NMDC || !o.host.equalsIgnoreCase(addr.host)) continue;
+                for (String prefix : DETAIL_PREFIXES) {
+                    String shared = prefs.getString(prefix + o.host, "");
+                    String own = prefs.getString(prefix + o.host + ":" + o.port, "");
+                    String deleted = prefs.getString(prefix + addr.host + ":" + addr.port, "");
+                    if (!shared.isEmpty() && own.isEmpty() && (!o.portExplicit || !shared.equals(deleted))) {
+                        editor.putString(prefix + o.host + ":" + o.port, shared);
+                    }
+                }
+            }
+            editor.commit();
+        }
+        deleteStoredData(c, addr);
+    }
+
+    /** Once: deletes what hubs deleted before this version left behind. */
+    static void deleteLeftoversOnce(Context c) {
+        SharedPreferences prefs = c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
+        if (prefs.getBoolean("deleted_hub_leftovers_removed", false)) return;
+        deleteStoredData(c, null);
+        prefs.edit().putBoolean("deleted_hub_leftovers_removed", true).apply();
+    }
+
+    /** Deletes all stored data of {@code deleted}, or with null of every hub that isn't saved. */
+    private static void deleteStoredData(Context c, HubAddress deleted) {
+        List<HubAddress> saved = new ArrayList<>();
+        for (String f : c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE)
+                .getStringSet(FAVORITE_HUBS_PREF, new HashSet<String>())) {
+            HubAddress a = HubAddress.tryParse(f);
+            if (a != null) saved.add(a);
+        }
+        String[][] stores = {
+                {Constants.PREFS_NAME, "favorite_nicks_", "favorite_passwords_", "favorite_descriptions_",
+                        "favorite_connections_", "hub_name_", "hub_kp_", KEPT_NICK, KEPT_DESCRIPTION, "hloff:", "pxhloff:"},
+                {"verlihub_addon", "mode_", "class_"},
+                {"verlihub_admin", "prefix_", "bot_"},
+                {"ai_bot", "nick_", "ok_", "botscript:", "quizauto:"},
+        };
+        for (String[] store : stores) {
+            SharedPreferences prefs = c.getSharedPreferences(store[0], Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            for (String key : prefs.getAll().keySet()) {
+                for (int i = 1; i < store.length; i++) {
+                    if (!key.startsWith(store[i])) continue;
+                    HubAddress owner = HubAddress.tryParse(key.substring(store[i].length()));
+                    if (owner == null) continue;
+                    boolean remove = deleted == null || belongsTo(owner, deleted, store[0]);
+                    if (remove && (deleted == null || store[0].equals("ai_bot"))) { // AI bot: one key for all protocols
+                        for (HubAddress s : saved) if (belongsTo(owner, s, store[0])) remove = false;
+                    }
+                    if (remove) editor.remove(key);
+                }
+            }
+            editor.commit();
+        }
+    }
+
+    /** True if data stored under the address {@code owner} is (or may be) used by {@code hub}. */
+    private static boolean belongsTo(HubAddress owner, HubAddress hub, String store) {
+        if (owner.sameHub(hub)) return true;
+        if (owner.protocol != HubAddress.Protocol.NMDC || !owner.host.equalsIgnoreCase(hub.host)) return false;
+        if (!owner.portExplicit) return hub.protocol == HubAddress.Protocol.NMDC || !store.equals(Constants.PREFS_NAME);
+        return store.equals("ai_bot") && owner.port == hub.port;
+    }
+
+    /** Per-hub copies of the login window's nick and description, so later login window entries can't change a saved hub. */
+    private static final String KEPT_NICK = "kept_login_nick_";
+    private static final String KEPT_DESCRIPTION = "kept_login_description_";
+
+    /** "dchub://" or "nmdc://" as the user typed it: a plain hub is stored as host:port, so it is kept separately. */
+    private static final String TYPED_PREFIX = "typed_prefix_";
+
+    static void rememberTypedPrefix(SharedPreferences prefs, HubAddress addr, String typed) {
+        if (addr.protocol != HubAddress.Protocol.NMDC) return; // the others are stored with their prefix
+        String t = typed.trim();
+        int sep = t.indexOf("://");
+        prefs.edit().putString(TYPED_PREFIX + keptKey(addr), sep >= 0 ? t.substring(0, sep + 3) : "").apply();
+    }
+
+    /** A hub's address for display, with the prefix it was entered with. */
+    static String shownAddress(SharedPreferences prefs, String hubId) {
+        HubAddress addr = HubAddress.tryParse(hubId);
+        if (addr == null || addr.protocol != HubAddress.Protocol.NMDC || hubId.contains("://")) return hubId;
+        return prefs.getString(TYPED_PREFIX + keptKey(addr), "") + hubId;
+    }
+
+    private static String keptKey(HubAddress addr) {
+        return (addr.protocol == HubAddress.Protocol.NMDC ? addr.host + ":" + addr.port : addr.prefKey())
+                .toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /** The login nick this saved hub was saved with; "" if none is kept. */
+    static String keptNick(SharedPreferences prefs, HubAddress addr) {
+        return addr == null ? "" : prefs.getString(KEPT_NICK + keptKey(addr), "");
+    }
+
+    /** The login description this saved hub was saved with (may be blank); null if none is kept. */
+    static String keptDescription(SharedPreferences prefs, HubAddress addr) {
+        return addr == null ? null : prefs.getString(KEPT_DESCRIPTION + keptKey(addr), null);
+    }
+
+    static void keepLoginDetails(SharedPreferences.Editor editor, HubAddress addr, String nick, String description) {
+        if (addr == null) return;
+        if (nick != null && !nick.trim().isEmpty()) editor.putString(KEPT_NICK + keptKey(addr), nick.trim());
+        editor.putString(KEPT_DESCRIPTION + keptKey(addr), description == null ? "" : description.trim());
+    }
+
+    /** Call before the login window stores new entries: saved hubs still using the old ones keep them. */
+    static void keepLoginDetailsForSavedHubs(SharedPreferences prefs) {
+        String nick = prefs.getString(Constants.SETTINGS_NICK_KEY, "");
+        if (nick.trim().isEmpty()) return; // the login window has not been used yet
+        String description = prefs.getString(Constants.SETTINGS_DESCRIPTION_KEY, Constants.DEFAULT_DESCRIPTION);
+        SharedPreferences.Editor editor = prefs.edit();
+        for (String hub : prefs.getStringSet(FAVORITE_HUBS_PREF, new HashSet<String>())) {
+            HubAddress addr = HubAddress.tryParse(hub);
+            if (addr != null && keptDescription(prefs, addr) == null) keepLoginDetails(editor, addr, nick, description);
+        }
+        editor.commit();
+    }
+
+    private static void forgetLoginDetails(SharedPreferences prefs, HubAddress addr) {
+        if (addr == null) return;
+        prefs.edit().remove(KEPT_NICK + keptKey(addr)).remove(KEPT_DESCRIPTION + keptKey(addr))
+                .remove(TYPED_PREFIX + keptKey(addr)).apply();
     }
 
     /**
@@ -179,7 +334,7 @@ public class HubListFragment extends Fragment {
         final String[] options = optionsList.toArray(new String[0]);
 
         new AlertDialog.Builder(getActivity())
-                .setTitle(entry.hubIp)
+                .setTitle(shownAddress(prefs, entry.hubIp))
                 .setItems(options, (dialog, which) -> {
                     String selected = options[which];
                     switch (selected) {
@@ -205,6 +360,8 @@ public class HubListFragment extends Fragment {
                             }
                             delPrefs.edit().putStringSet(FAVORITE_HUBS_PREF, delFavorites).apply();
                             HubAutoConnect.set(mainActivity, entry.hubIp, false);
+                            deleteHub(mainActivity, entry.hubIp);
+                            LoginFragment.clearAddressBox(mainActivity);
                             refresh();
                             Toast.makeText(getActivity(), "Hub deleted", Toast.LENGTH_SHORT).show();
                             break;
@@ -289,7 +446,8 @@ public class HubListFragment extends Fragment {
         addrInput.setHint("Hub address (e.g. host:port, adcs://host:port)");
         addrInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         addrInput.setSingleLine(true);
-        addrInput.setText(hubIp);
+        final String shown = shownAddress(mainActivity.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE), hubIp);
+        addrInput.setText(shown);
         addFieldLabel(layout, "Hub address");
         layout.addView(addrInput);
 
@@ -297,6 +455,11 @@ public class HubListFragment extends Fragment {
         nickInput.setHint("Enter nickname for this hub");
         SharedPreferences prefs = mainActivity.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
         String savedNick = getHubPref(prefs, "favorite_nicks_", hubIp);
+        final HubAddress savedAddr = HubAddress.tryParse(hubIp);
+        final String keptDesc = keptDescription(prefs, savedAddr);
+        if (savedNick.isEmpty()) {
+            savedNick = keptNick(prefs, savedAddr);
+        }
         if (savedNick.isEmpty()) {
             savedNick = prefs.getString(Constants.SETTINGS_NICK_KEY, "");
         }
@@ -315,7 +478,8 @@ public class HubListFragment extends Fragment {
         final android.widget.EditText descInput = new android.widget.EditText(getActivity());
         descInput.setHint("Description (shown next to your nick)");
         descInput.setSingleLine(true);
-        descInput.setText(getHubPref(prefs, "favorite_descriptions_", hubIp));
+        String savedDesc = getHubPref(prefs, "favorite_descriptions_", hubIp);
+        descInput.setText(savedDesc.isEmpty() && keptDesc != null ? keptDesc : savedDesc);
         addFieldLabel(layout, "Description");
         layout.addView(descInput);
 
@@ -327,7 +491,7 @@ public class HubListFragment extends Fragment {
         layout.addView(connInput);
 
         new AlertDialog.Builder(getActivity())
-                .setTitle("Edit Hub Details for " + hubIp)
+                .setTitle("Edit Hub Details for " + shown)
                 .setView(layout)
                 .setPositiveButton("Save", (dialog, which) -> {
                     String nick = nickInput.getText().toString();
@@ -336,12 +500,14 @@ public class HubListFragment extends Fragment {
                     String conn = connInput.getText().toString().trim();
 
                     String newRaw = addrInput.getText().toString().trim();
-                    if (!newRaw.equals(hubIp)) {
-                        HubAddress newAddr = HubAddress.tryParse(newRaw);
-                        if (newAddr == null) {
-                            Toast.makeText(getActivity(), "Invalid Hub Address", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
+                    HubAddress newAddr = newRaw.equals(shown) ? savedAddr : HubAddress.tryParse(newRaw);
+                    if (newAddr == null && !newRaw.equals(shown)) {
+                        Toast.makeText(getActivity(), "Invalid Hub Address", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    if (newAddr != null && !newRaw.equals(shown) && newAddr.id().equals(hubIp)) {
+                        rememberTypedPrefix(prefs, newAddr, newRaw); // same hub, only the prefix was changed
+                    } else if (!newRaw.equals(shown)) {
                         String newId = newAddr.id();
                         // Replace the saved hub with the new address, keeping its auto-connect tick.
                         boolean wasAuto = HubAutoConnect.isOn(mainActivity, hubIp);
@@ -351,11 +517,13 @@ public class HubListFragment extends Fragment {
                         putHubPref(editor, "favorite_passwords_", newId, pass);
                         putHubPref(editor, "favorite_descriptions_", newId, desc);
                         putHubPref(editor, "favorite_connections_", newId, conn);
+                        if (keptDesc != null) keepLoginDetails(editor, newAddr, nick, desc);
                         editor.apply();
                         saveHub(mainActivity, newId);
+                        rememberTypedPrefix(prefs, newAddr, newRaw);
                         HubAutoConnect.set(mainActivity, newId, wasAuto);
                         refresh();
-                        Toast.makeText(getActivity(), "Saved details for " + newId, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Saved details for " + shownAddress(prefs, newId), Toast.LENGTH_SHORT).show();
                         return;
                     }
 
@@ -365,6 +533,7 @@ public class HubListFragment extends Fragment {
                     putHubPref(editor, "favorite_passwords_", hubIp, pass);
                     putHubPref(editor, "favorite_descriptions_", hubIp, desc);
                     putHubPref(editor, "favorite_connections_", hubIp, conn);
+                    if (keptDesc != null) keepLoginDetails(editor, savedAddr, nick, desc);
                     editor.apply();
                     saveHub(mainActivity, hubIp); // details saved for a hub = keep the hub in the list
                     refresh();
@@ -382,7 +551,7 @@ public class HubListFragment extends Fragment {
                             mainActivity.mService.onConnectionChanged(session, conn);
                         }
                     }
-                    Toast.makeText(getActivity(), "Saved details for " + hubIp, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "Saved details for " + shownAddress(prefs, hubIp), Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
@@ -458,31 +627,24 @@ public class HubListFragment extends Fragment {
                 activeSessions = mainActivity.mService.getActiveSessions();
             }
 
-            Set<String> processedIps = new HashSet<>();
-
             for (DCPPService.HubSession session : activeSessions) {
                 // NMDC: "host[:port]" as before; NMDCS: "nmdcs://host:port", matching its saved entry.
                 String hubIdentifier = session.address().id();
-                boolean nmdc = session.protocol == HubAddress.Protocol.NMDC;
-                newEntries.add(new HubEntry(hubIdentifier, session,
-                        (nmdc && favorites.contains(session.hubIp)) || favorites.contains(hubIdentifier)));
-                if (nmdc) processedIps.add(session.hubIp);
-                processedIps.add(hubIdentifier);
+                newEntries.add(new HubEntry(hubIdentifier, session, savedHub(prefs, session.address()) != null));
             }
 
             for (String favIp : favorites) {
-                if (!processedIps.contains(favIp)) {
-                    // Check if favIp contains port already or if we can find matching active session
-                    boolean alreadyAdded = false;
-                    for (HubEntry e : newEntries) {
-                        if (e.hubIp.startsWith(favIp) || favIp.startsWith(e.hubIp)) {
-                            alreadyAdded = true;
-                            break;
-                        }
+                // Already listed only if it is the same protocol, host and port: another port is another hub.
+                HubAddress fav = HubAddress.tryParse(favIp);
+                boolean alreadyAdded = false;
+                for (HubEntry e : newEntries) {
+                    if (e.hubIp.equals(favIp) || (fav != null && fav.sameHub(HubAddress.tryParse(e.hubIp)))) {
+                        alreadyAdded = true;
+                        break;
                     }
-                    if (!alreadyAdded) {
-                        newEntries.add(new HubEntry(favIp, null, true));
-                    }
+                }
+                if (!alreadyAdded) {
+                    newEntries.add(new HubEntry(favIp, null, true));
                 }
             }
             // Alphabetical by hub address (without "nmdcs://" etc.), so a hub keeps its place whether it is
@@ -552,7 +714,8 @@ public class HubListFragment extends Fragment {
 
             if (entry.session != null) {
                 String hubNameStr = entry.session.hubName;
-                String hubAddressStr = entry.session.hubIp + ":" + entry.session.hubPort
+                String hubAddressStr = shownAddress(mainActivity.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE),
+                        entry.session.address().sessionKey()).replaceFirst("^(nmdcs|adcs?)://", "")
                         + (entry.session.protocol.secure ? " 🔒 " + entry.session.protocol.label
                         : entry.session.protocol.isAdc() ? " " + entry.session.protocol.label : "");
                 String statusStr = entry.session.blockedReason != null
@@ -597,9 +760,9 @@ public class HubListFragment extends Fragment {
                 String state = unsupported ? addr.unsupportedReason() : "OFFLINE";
                 if (!savedName.trim().isEmpty()) {
                     address.setText(savedName.trim() + favIndicator);
-                    status.setText(entry.hubIp + " (" + state + ")");
+                    status.setText(shownAddress(prefs, entry.hubIp) + " (" + state + ")");
                 } else {
-                    address.setText(entry.hubIp + favIndicator);
+                    address.setText(shownAddress(prefs, entry.hubIp) + favIndicator);
                     status.setText(unsupported ? state : "OFFLINE (Favorite)");
                 }
                 info.setText(addr != null ? "Protocol: " + addr.protocol.label : "");

@@ -4117,10 +4117,12 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		}
 	}
 
-	/** The hub's own saved description, or else the login-screen description. */
+	/** The hub's own saved description, else the login description it was saved with, else the login screen's. */
 	private static String descriptionFor(HubSession s, SharedPreferences prefs) {
 		String d = s.hubPref(prefs, "favorite_descriptions_");
 		if (!d.isEmpty()) return d;
+		String kept = HubListFragment.keptDescription(prefs, s.address());
+		if (kept != null) return kept;
 		String global = prefs.getString(Constants.SETTINGS_DESCRIPTION_KEY, Constants.DEFAULT_DESCRIPTION);
 		return global != null ? global.trim() : "";
 	}
@@ -4426,6 +4428,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			long sharedSize = (uploadManager != null) ? uploadManager.getSharedSize() : (17000L * 1024 * 1024);
 			
 			String savedNick = session.hubPref(prefs, "favorite_nicks_");
+			if (savedNick.isEmpty()) savedNick = HubListFragment.keptNick(prefs, session.address());
 			if (!savedNick.isEmpty()) {
 				nick = savedNick;
 			}
@@ -4462,12 +4465,13 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 	/**
 	 * The same hub (host:port) reached over the other protocol, e.g. nmdcs://hub:411 while hub:411 runs plain:
 	 * the hub allows our nick once, so the two logins kick each other forever (and the hub bot's welcome PM
-	 * arrives on every login). Connecting one replaces the other: its session is closed, its saved entry
-	 * removed, and its saved nick/password carried over when the new address has none.
+	 * arrives on every login). Connecting one closes the other's session. Saved hubs are never changed here: an
+	 * address that isn't saved yet starts with a copy of the other's nick/password, when it has none.
 	 */
 	private void replaceTwinSessions(String hubKey, HubAddress.Protocol protocol, String ip, int port) {
 		HubAddress target = HubAddress.of(protocol, ip, port);
 		SharedPreferences prefs = getSharedPreferences(Constants.PREFS_NAME, 0);
+		boolean targetSaved = HubListFragment.savedHub(prefs, target) != null;
 		for (Map.Entry<String, HubSession> e : new ArrayList<>(sessions.entrySet())) {
 			HubSession twin = e.getValue();
 			if (e.getKey().equals(hubKey) || twin.protocol == protocol || twin.hubPort != port
@@ -4476,12 +4480,11 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 			SharedPreferences.Editor ed = prefs.edit();
 			for (String prefix : new String[] {"favorite_nicks_", "favorite_passwords_", "favorite_descriptions_", "favorite_connections_"}) {
 				String v = twin.hubPref(prefs, prefix);
-				if (!v.isEmpty() && prefs.getString(prefix + target.prefKey(), "").isEmpty()) {
-					for (String k : target.prefKeysToWrite()) ed.putString(prefix + k, v);
+				if (!targetSaved && !v.isEmpty() && prefs.getString(prefix + target.prefKey(), "").isEmpty()) {
+					ed.putString(prefix + target.prefKey(), v); // only its own key: the bare host is shared with other saved hubs
 				}
 			}
 			ed.apply();
-			HubListFragment.removeSavedHub(this, twin.address().id());
 			shutdownSession(e.getKey());
 		}
 	}
@@ -4696,7 +4699,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 		adc.connect(socket, session.prefs.getNick(), session.prefs.password, session.prefs.getShare_size(), 30000);
 		if (adc.hubName() != null) rememberHubName(session, adc.hubName());
 		session.hubSoftware = adc.hubSoftware();
-		verlihub.onAdcHubSoftware(session.key(), adc.hubSoftware()); // Verlihub add-on: IINF VE "Verlihub ..."
+		verlihub.onAdcHubSoftware(session.key(), adc.hubApp(), adc.hubSoftware()); // Verlihub add-on: IINF AP or VE "Verlihub ..."
 		verlihub.onAdcHubIsUhub(session.key(), adc.isUhub()); // hub admin panel: IINF AP "uhub"
 		Log.i("andcpp", "[ADC] " + session.address().toUrl() + ": logged in, " + adc.users().size() + " users"
 				+ (adc.hubSoftware() != null ? ", hub software " + adc.hubSoftware() : ""));
@@ -4858,6 +4861,7 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 					if (session.myuser != null) session.myuser.description = session.prefs.description;
 					session.prefs.connection = session.hubPref(prefs, "favorite_connections_");
 					String savedNick = session.hubPref(prefs, "favorite_nicks_");
+					if (savedNick.isEmpty()) savedNick = HubListFragment.keptNick(prefs, session.address());
 					if (!savedNick.isEmpty()) {
 						session.prefs.nick = savedNick;
 						if (session.myuser != null) {
@@ -4911,7 +4915,12 @@ public class DCPPService extends Service implements PeerConnectionHandler.Upload
 				postHubStatus(session, "Connected to " + session.address().toUrl());
 				verlihub.onConnected(session); // Verlihub add-on: find our class (NMDC and ADC)
 				// A hub we connected to stays in the saved hubs list (until "Delete Hub"), so it survives restarts.
-				HubListFragment.saveHub(DCPPService.this, session.address().id()); // NMDC: host[:port] as before
+				if (HubListFragment.saveHub(DCPPService.this, session.address().id())) { // NMDC: host[:port] as before
+					// Newly saved: it keeps the nick and description it was saved with.
+					SharedPreferences.Editor keep = getSharedPreferences(Constants.PREFS_NAME, 0).edit();
+					HubListFragment.keepLoginDetails(keep, session.address(), session.prefs.nick, session.prefs.description);
+					keep.apply();
+				}
 				ensureForeground(session.hubIp);
 				mySendBroadcast(session.hubIp, false, true);
 				manageWakeLock();

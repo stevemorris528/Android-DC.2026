@@ -1000,9 +1000,16 @@ public class MainActivity extends FragmentActivity implements
 				else if (!hostOnly.contains(id)) hostOnly.add(id);
 			}
 			for (String id : withPort) HubListFragment.saveHub(this, id);
-			for (String id : hostOnly) HubListFragment.saveHub(this, id); // skipped when host:port is saved
+			for (String id : hostOnly) { // skipped when host:port is saved
+				boolean hasPort = false;
+				for (String saved : prefs.getStringSet("favorite_hubs", new HashSet<String>())) {
+					if (saved.toLowerCase(java.util.Locale.ROOT).startsWith(id.toLowerCase(java.util.Locale.ROOT) + ":")) hasPort = true;
+				}
+				if (!hasPort) HubListFragment.saveHub(this, id);
+			}
 			prefs.edit().putBoolean("repaired_hubs_with_details", true).apply();
 		}
+		HubListFragment.deleteLeftoversOnce(this);
 	}
 
 	/**
@@ -1016,6 +1023,8 @@ public class MainActivity extends FragmentActivity implements
 			String n = prefs.getString("favorite_nicks_" + k, "");
 			if (n != null && !n.trim().isEmpty()) return n.trim();
 		}
+		String kept = HubListFragment.keptNick(prefs, addr);
+		if (!kept.isEmpty()) return kept;
 		String global = prefs.getString(Constants.SETTINGS_NICK_KEY, "");
 		return global != null ? global.trim() : "";
 	}

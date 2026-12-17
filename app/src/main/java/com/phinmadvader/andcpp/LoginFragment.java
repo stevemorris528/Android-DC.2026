@@ -58,7 +58,6 @@ public class LoginFragment extends Fragment {
 		// Get preference
 		String ip = mainActivity.getprefs().getString(
 				Constants.SETTINGS_IP_KEY, Constants.DEFAULT_FAVORITE_HUB);
-		if (ip.isEmpty()) ip = Constants.DEFAULT_FAVORITE_HUB;
 		String nick = mainActivity.getprefs().getString(
 				Constants.SETTINGS_NICK_KEY, "");
 		boolean active = mainActivity.getprefs().getBoolean(
@@ -77,7 +76,36 @@ public class LoginFragment extends Fragment {
 		else
 			Log.d("andcpp", "LoginFragment recreated with save state");
 		setViewState(is_connected);
+		shown.add(this);
 		return rootView;
+	}
+
+	/** Login windows that have their views now. */
+	private static final java.util.Set<LoginFragment> shown = new java.util.HashSet<>();
+	/** The address box was cleared while no login window had its views: don't bring its old text back. */
+	private static boolean clearOnRestore;
+
+	/** Delete Hub: empties the address box, whatever text is in it, and the copy stored for the next start. */
+	static void clearAddressBox(Context c) {
+		c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE).edit()
+				.putString(Constants.SETTINGS_IP_KEY, "").apply();
+		for (LoginFragment f : shown) f.ipText.setText("");
+		clearOnRestore = shown.isEmpty();
+	}
+
+	@Override
+	public void onViewStateRestored(Bundle savedInstanceState) {
+		super.onViewStateRestored(savedInstanceState);
+		if (clearOnRestore) {
+			clearOnRestore = false;
+			ipText.setText("");
+		}
+	}
+
+	@Override
+	public void onDestroyView() {
+		shown.remove(this);
+		super.onDestroyView();
 	}
 
 	/**
@@ -169,6 +197,12 @@ public class LoginFragment extends Fragment {
 			return;
 		}
 		
+		// Saved hubs keep the details they were saved with: only "Edit Hub Details" changes them.
+		HubListFragment.keepLoginDetailsForSavedHubs(mainActivity.getprefs());
+		HubAddress saved = HubListFragment.savedHub(mainActivity.getprefs(), addr);
+		if (saved != null) addr = saved; // its own address, so a ?kp= typed here can't replace its trusted keyprint
+		else HubListFragment.rememberTypedPrefix(mainActivity.getprefs(), addr, ip_original); // dchub:// stays as typed
+
 		// Store in preference
 		SharedPreferences.Editor editor = mainActivity.getprefs().edit();
 		editor.putString(Constants.SETTINGS_NICK_KEY, nick);
