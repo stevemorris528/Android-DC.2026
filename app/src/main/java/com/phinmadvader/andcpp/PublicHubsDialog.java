@@ -36,11 +36,15 @@ import java.util.List;
 
 public class PublicHubsDialog {
     private static final String TAG = "PublicHubsDialog";
+    /** Top hub list (selected by default) on a fresh install. */
+    public static final String UHUB_HUBLIST_URL = "https://hublist.uhub.org/hublist.xml.bz2";
     public static final String DEFAULT_HUBLIST_URL = "http://hublist.pwiam.com/hublist.xml.bz2";
-    /** Second hub list saved on a fresh install. */
+    /** Third hub list saved on a fresh install. */
     public static final String DCHUBLIST_URL = "https://dchublist.org/hublist.xml.bz2";
     private static final String PREF_HUBLIST_URLS = "saved_hublist_urls";
     private static final String PREF_SELECTED_HUBLIST_URL = "selected_hublist_url";
+    /** Set once the uhub list has been put first in lists saved by an older version, so deleting it later sticks. */
+    private static final String PREF_UHUB_LIST_ADDED = "uhub_hublist_added";
 
     public static class PublicHub {
         public String name = "";
@@ -126,6 +130,10 @@ public class PublicHubsDialog {
 
     private List<String> getSavedUrls() {
         SharedPreferences prefs = activity.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
+        if (!prefs.getBoolean(PREF_UHUB_LIST_ADDED, false)) { // first use after an update
+            putUhubListFirst(prefs);
+            prefs.edit().putBoolean(PREF_UHUB_LIST_ADDED, true).apply();
+        }
         String savedString = prefs.getString(PREF_HUBLIST_URLS, "");
         List<String> list = new ArrayList<>();
         if (!savedString.isEmpty()) {
@@ -138,11 +146,24 @@ public class PublicHubsDialog {
             }
         }
         if (list.isEmpty()) {
+            list.add(UHUB_HUBLIST_URL);
             list.add(DEFAULT_HUBLIST_URL);
             list.add(DCHUBLIST_URL);
             saveUrls(list);
         }
         return list;
+    }
+
+    /** After a settings restore: puts the uhub list at the top of the restored lists, keeping the others in order. */
+    static void putUhubListFirst(SharedPreferences prefs) {
+        String saved = prefs.getString(PREF_HUBLIST_URLS, "");
+        if (saved.trim().isEmpty()) return; // none saved: getSavedUrls() adds the defaults
+        StringBuilder sb = new StringBuilder(UHUB_HUBLIST_URL);
+        for (String s : saved.split("\n")) {
+            String url = s.trim();
+            if (!url.isEmpty() && !url.equals(UHUB_HUBLIST_URL)) sb.append("\n").append(url);
+        }
+        prefs.edit().putString(PREF_HUBLIST_URLS, sb.toString()).commit();
     }
 
     private void saveUrls(List<String> urls) {

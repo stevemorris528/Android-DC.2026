@@ -233,7 +233,11 @@ public final class SettingsBackup {
             JSONObject root = new JSONObject(new String(data, "UTF-8"));
             JSONObject main = root.optJSONObject("main");
             JSONObject settings = root.optJSONObject("settings");
-            if (main != null) load(c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE), main);
+            if (main != null) {
+                SharedPreferences mainPrefs = c.getSharedPreferences(Constants.PREFS_NAME, Context.MODE_PRIVATE);
+                load(mainPrefs, main);
+                PublicHubsDialog.putUhubListFirst(mainPrefs);
+            }
             if (settings != null) load(c.getSharedPreferences(SETTINGS_PREFS, Context.MODE_PRIVATE), settings);
             setChecked(c);
             Log.i(TAG, "Restored settings and saved hubs from " + f.getPath() + " (after a reinstall)");
