@@ -645,7 +645,7 @@ public final class AdcHubConnection implements HubConnection {
         boolean active = myInfo.active();
         // ADCS (encrypted transfers) with our keyprint when the app can do TLS transfers here.
         String kp = myInfo.keyprint();
-        String su = (active ? "TCP4" : "") + (kp != null ? (active ? "," : "") + "ADCS" : "");
+        String su = (active ? "TCP4" : "") + (kp != null ? (active ? "," : "") + "ADC0,ADCS" : "");
         now.put("SU", su);
         now.put("KP", kp != null ? kp : "");
         now.put("I4", active ? "0.0.0.0" : "");
